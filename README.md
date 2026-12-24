@@ -20,7 +20,7 @@ After an edit, run `node tools/build.mjs`. New Spanish lines also need recording
 
 New recordings land in the smaller `extra-*` packs, so phones don't download everything again.
 
-Everything runs on the phone. Lists, progress, recordings and menu photos are never sent anywhere. Dish names go to Wikimedia Commons to find example pictures.
+Everything runs on the phone. Lists, progress, recordings and menu photos are never sent anywhere. Dish names go to Wikimedia Commons to find example pictures, and to Google when "Search Google" is tapped.
 
 ## Credits
 

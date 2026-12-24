@@ -80,6 +80,7 @@ mark{background:none;color:inherit;border-bottom:3px solid #ffb31a}
 .dish .t{padding:18px 0}.dish .t::after{content:"";display:block;clear:both}.dish .plate{float:right;width:min(34%,150px);aspect-ratio:1;margin:0 0 8px 14px}.dish .es{font-size:22px}.cost{display:block;font:600 17px var(--title);margin-top:6px}.what b{font-weight:600;color:var(--soft)}.what,.has{display:block;font-size:16px;margin-top:8px}.has{font-size:15px;color:var(--soft)}.has b{font-weight:600}
 .hero{margin:0 0 16px}.hero .plate{aspect-ratio:4/3;max-height:36vh;width:100%;border-radius:14px}.hero figcaption{font-size:13px;color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
 .hero figcaption button{font-weight:600;text-decoration:underline;min-height:44px;padding:0 4px;color:var(--ink)}
+.google{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--fill);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.google svg{width:19px;height:19px}.row.dish{display:block}.dish .t{width:100%;padding-bottom:10px}.dish .google{margin-bottom:18px}.dish.on .google{background:var(--bg)}#detail>.google{margin-top:14px}
 .wait i{display:block;height:104px;border-radius:12px;background:var(--fill);margin-top:16px;animation:pulse 1.2s infinite alternate}.wait i+i{animation-delay:.4s}@keyframes pulse{to{opacity:.4}}
 .look{position:fixed;inset:0;overflow:auto;background:#170d1e;display:grid;place-items:center}.look img{max-width:100%;display:block}
 a{color:var(--say)}

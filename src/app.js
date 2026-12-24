@@ -181,6 +181,7 @@ function drawMenu() {
 function openDish(name) {
   const d = dishes.get(name), order = entries.get(d.order);
   showDetail(order, `${hero(d)}<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span>
+  ${google(d.es, d)}
   <div class="acts" data-say="${esc(d.es)}"><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
   <h2>Likely ingredients</h2><p class="facts">${d.made.map(x => `<span>${esc(caps(x))}</span>`).join('')}<span>${d.heat ? heat(d) : ''}${HEAT[d.heat]}</span></p>
   ${orderBox(order)}`, name, () => openDish(name)); fillHero();
@@ -239,9 +240,14 @@ function about(d) {
   const k = dishes.get(d.dish), n = dishes.get(d.near), printed = d.printed.filter(x => !k?.made.some(y => y.includes(x)));
   return { k, what: k ? k.en : n ? `Comes with ${n.es}: ${n.en[0].toLowerCase() + n.en.slice(1)}` : '', gloss: d.en ? caps(d.en) : k ? '' : 'A house name I don\'t know', has: [...printed, ...(k?.made || [])] };
 }
+// Google search for a dish. "Pastor" under a Tacos heading is searched as "tacos pastor"; a house name goes with what the menu prints under it.
+function google(es, k, section, more = '') {
+  const lead = k?.es.split(' ')[0], name = lead && !fold(es).includes(fold(lead).slice(0, 4)) ? `${lead} ${es}` : `${es} ${more}`.trim(), drink = (k ? k.group : section) === 'Drinks';
+  return `<a class="google" href="https://www.google.com/search?q=${encodeURIComponent(`${name} ${drink ? 'Mexican drink' : 'Mexican dish'}`)}" target="_blank" rel="noopener" aria-label="Search Google for ${esc(es)}">${icon('magnifying-glass')}Search Google</a>`;
+}
 const scanRow = (d, i) => {
   const { k, what, gloss, has } = about(d);
-  return `<div class="row dish" data-es="${esc(d.es)}"><button class="t" data-scan="${i}">${plate(k)}<span class="es" lang="es-MX">${esc(d.es)} ${k ? heat(k) : ''}</span><span class="ph">${ph(d.es)}</span>${d.price ? `<span class="cost">$${esc(d.price)}</span>` : ''}${gloss ? `<span class="what">${k ? '' : '<b>Word by word:</b> '}${esc(gloss)}</span>` : ''}${what ? `<span class="what">${esc(what)}</span>` : ''}${has.length ? `<span class="has"><b>${k ? 'Likely in it' : 'Named on the menu'}:</b> ${esc(has.join(', '))}</span>` : ''}</button></div>`;
+  return `<div class="row dish" data-es="${esc(d.es)}"><button class="t" data-scan="${i}">${plate(k)}<span class="es" lang="es-MX">${esc(d.es)} ${k ? heat(k) : ''}</span><span class="ph">${ph(d.es)}</span>${d.price ? `<span class="cost">$${esc(d.price)}</span>` : ''}${gloss ? `<span class="what">${k ? '' : '<b>Word by word:</b> '}${esc(gloss)}</span>` : ''}${what ? `<span class="what">${esc(what)}</span>` : ''}${has.length ? `<span class="has"><b>${k ? 'Likely in it' : 'Named on the menu'}:</b> ${esc(has.join(', '))}</span>` : ''}</button>${google(d.es, k, d.section, k || d.en ? '' : d.note)}</div>`;
 };
 function drawFound(m) {
   if (route[0] !== 'menu' || route[1] !== m.id || !$('#found')) return;
@@ -265,6 +271,7 @@ function openScan(i) {
   const d = menuById(route[1])?.dishes[i]; if (!d) return;
   const { k, what, gloss, has } = about(d), order = k && !d.en ? entries.get(k.order) : { es: `¿Me da ${d.es[0].toLowerCase() + d.es.slice(1)}, por favor?`, en: 'Could I have this one, please?' };
   showDetail(order, `${hero(k)}<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span>${gloss ? `<span class="en">${esc(gloss)}</span>` : ''}${what ? `<p style="margin-top:12px;font-size:17px">${esc(what)}</p>` : ''}
+  ${google(d.es, k, d.section, k || d.en ? '' : d.note)}
   ${d.note ? `<p class="tip"><b>The menu says:</b> <span lang="es-MX">${esc(d.note)}</span></p>` : ''}
   <h2>${k ? 'Likely ingredients' : 'Named on the menu'}</h2><p class="facts">${has.map(x => `<span>${esc(caps(x))}</span>`).join('') || '<span>Nothing listed</span>'}${k ? `<span>${k.heat ? heat(k) : ''}${HEAT[k.heat]}</span>` : ''}</p>
   ${orderBox(order)}`, d.es, () => openScan(i)); fillHero();
@@ -466,7 +473,7 @@ function settings() {
   <p class="set">Phonetics</p>${o('style', Object.entries(STYLES).map(([k, v]) => [k, v.label]))}
   <p class="set">Speaking check</p>${o('level', [['forgiving', 'Forgiving'], ['strict', 'Strict']])}
   <p class="set">Offline</p><p class="note" style="margin-top:4px">${offline.state.done ? 'Everything is saved on this phone.' : 'Still saving. Keep the app open on wifi.'}</p>
-<p class="note">Your lists, progress, recordings and menu photos never leave this phone. Dish names go to Wikimedia Commons to find example pictures.</p><div class="stack"><button class="btn dark" data-act="shut">Done</button></div>`);
+<p class="note">Your lists, progress, recordings and menu photos never leave this phone. Dish names go to Wikimedia Commons to find example pictures, and to Google when you tap Search Google.</p><div class="stack"><button class="btn dark" data-act="shut">Done</button></div>`);
 }
 
 // ---------- one click handler for everything ----------
@@ -508,6 +515,8 @@ const A = {
 };
 document.addEventListener('click', e => {
   if (e.target === dialog) return closeDialog();
+  const web = e.target.closest('a.google');
+  if (web) { if (innerWidth < 600 && !detail.hidden && !detail.contains(web)) { e.preventDefault(); return closeDetail(); } if (!navigator.onLine) { e.preventDefault(); toast('Google needs signal. Try again when you have some.'); } return; }
   const b = e.target.closest('[data-go],[data-swap],[data-dish],[data-scan],[data-page],[data-price],[data-filter],[data-dgroup],[data-open],[data-play],[data-act],[data-part],[data-group],[data-toggle],[data-set]');
   if (!b) { if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(e.target)) closeDetail(); return; }
   if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(b) && !b.closest('#toast')) return closeDetail();
