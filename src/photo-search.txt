@@ -1,0 +1,79 @@
+# What to search Wikimedia Commons for when the dish's own name finds the wrong thing. dish|search
+gringas|gringa taco pastor flour tortilla
+alambre|alambre Mexican food tacos
+torta|torta mexicana sandwich
+dorado|mahi mahi dish plate
+robalo|robalo pescado platillo
+volcán|volcanes tacos queso
+menudo|menudo soup Mexican
+pancita|menudo soup bowl
+paloma|paloma cocktail
+paleta|paletas mexicanas ice pop
+nieve|nieves Oaxaca helado
+elote|elote Mexican street corn
+sope|sopes Mexican food
+flautas|flautas Mexican food
+conchas|conchas pan dulce
+campechana|campechana seafood cocktail
+estofado|estofado oaxaqueño
+segueza|segueza Oaxaca
+birria|birria de res Mexican
+barbacoa|barbacoa de borrego
+molcajete|molcajete food meat
+gordita|gorditas Mexican food
+sincronizada|sincronizada Mexican food
+milanesa|milanesa plate
+consomé|consomé barbacoa
+cecina|cecina Mexican meat
+ponche|ponche navideño mexicano
+bacalao|bacalao a la vizcaína
+langosta|lobster grilled plate
+langostinos|langostinos plate
+ostiones|oysters half shell plate
+almejas|clams plate cooked
+huachinango|red snapper fried plate
+hot dogs|hot dog mexicano tocino
+refresco|Mexican soda bottles
+cerveza|Mexican beer glass
+chelada|chelada beer salt rim
+tequila|tequila glass
+margarita|margarita cocktail
+sangría|sangria drink glass
+clamato|clamato michelada
+avena|oatmeal bowl cinnamon
+helado|ice cream cup
+gelatina|gelatina mexicana
+jugo verde|green juice glass
+agua mineral|sparkling water glass
+omelette|omelette plate
+filete empanizado|breaded fish fillet plate
+filete de pescado|fish fillet plate
+camarones para pelar|boiled shrimp plate
+camarones empanizados|breaded shrimp plate
+camarones a la mantequilla|butter garlic shrimp
+camarones al ajillo|gambas al ajillo
+pulpo a las brasas|pulpo a la parrilla
+pulpo al ajillo|pulpo ajillo
+atún sellado|seared tuna
+sashimi de atún|tuna sashimi
+piña rellena|pineapple stuffed seafood
+arroz con mariscos|arroz con mariscos plate
+costra de queso|costra de queso taco
+café con leche|café con leche
+té de manzanilla|chamomile tea cup
+plato de fruta|fruit plate papaya melon
+fruta con granola|fruit yogurt granola bowl
+nachos|nachos plate
+papas a la francesa|french fries plate
+hamburguesa|hamburger plate
+pay de queso|cheesecake slice
+pay de limón|key lime pie slice
+pastel de chocolate|chocolate cake slice
+pastel de elote|pan de elote
+coco frío|coconut drink straw
+tacos de tripa|tacos de tripa
+costilla enchilada|costillas adobadas cerdo
+chuleta de cerdo|pork chop plate
+pechuga de pollo|grilled chicken breast plate
+pechuga rellena|stuffed chicken breast
+pechuga empanizada|breaded chicken breast

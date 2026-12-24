@@ -1,96 +1,314 @@
-# Menu decoder. Name | how to order it (after "Me da", or a full ¿question?) | what it is | what's in it (comma list) | heat 0-3 | group
+# The dish list for reading menus and the dish guide. Name | how to order it (after "Me da", or a full ¿question?) | what it is | diet flags (comma list, for the guide's filters) | heat 0-3 | group | likely ingredients
 # Heat: 0 mild, 1 a little, 2 spicy, 3 very spicy. Contents are what's usual; recipes vary.
-tacos al pastor|unos tacos al pastor|Marinated pork shaved off a spit, with pineapple, onion and cilantro|pork|1|Tacos
-tacos de suadero|unos tacos de suadero|Slow-cooked, silky beef, crisped on the griddle. A Mexico City classic|beef|0|Tacos
-tacos de carnitas|unos tacos de carnitas|Pork simmered in its own fat until tender|pork|0|Tacos
-tacos de barbacoa|unos tacos de barbacoa|Lamb or beef, steamed slowly in a pit|lamb, beef|0|Tacos
-tacos de canasta|unos tacos de canasta|Soft steamed tacos sold from a basket, filled with beans, potato or pork|pork, lard|0|Tacos
-tacos de pescado|unos tacos de pescado|Battered fried fish with cabbage and cream|fish, wheat, dairy|0|Tacos
-tacos de camarón|unos tacos de camarón|Shrimp, often battered and fried|shellfish, wheat|0|Tacos
-tacos de lengua|unos tacos de lengua|Very tender beef tongue|beef|0|Tacos
-tacos de tripa|unos tacos de tripa|Beef intestine, usually fried crisp|beef|0|Tacos
-tacos de cecina|unos tacos de cecina|Thin salted beef; in Oaxaca, cecina enchilada is chili-rubbed pork|beef, pork|1|Tacos
-gringas|una gringa|Al pastor pork and melted cheese in a flour tortilla|pork, dairy, wheat|1|Tacos
-quesadilla|una quesadilla con queso|Folded tortilla. In Mexico City, say "con queso" if you want cheese|dairy|0|Street food
-tlacoyo|un tlacoyo|Thick blue-corn oval stuffed with beans, topped with cactus and cheese|vegetarian, dairy|1|Street food
-sope|unos sopes|Small thick tortilla with a rim, topped with beans, meat, cream and cheese|dairy, lard|1|Street food
-huarache|un huarache|Long sandal-shaped corn base with beans and toppings|dairy, beef|1|Street food
-gordita|una gordita|Thick corn pocket, stuffed. Often with pork cracklings|pork, dairy|1|Street food
-flautas|unas flautas|Rolled, crisp-fried tortillas with chicken or beef, cream and salsa|chicken, dairy|1|Street food
-elote|un elote|Corn on the cob with mayonnaise, cheese, lime and chili|vegetarian, dairy, egg|1|Street food
-esquites|unos esquites|The same as elote, off the cob and in a cup|vegetarian, dairy, egg|1|Street food
-torta|una torta de jamón|Sandwich on a soft roll with beans and avocado|wheat, dairy|0|Street food
-torta ahogada|una torta ahogada|Pork sandwich drowned in chili sauce|pork, wheat|3|Street food
-cemita|una cemita|Puebla sandwich on a sesame roll with breaded meat, cheese and avocado|wheat, dairy, sesame|1|Street food
-guajolota|una guajolota|A tamale inside a bread roll. Mexico City breakfast on the go|wheat, lard|1|Street food
-tamal oaxaqueño|un tamal oaxaqueño|Tamale steamed in banana leaf, usually chicken with mole|chicken, lard, nuts|1|Street food
-tamal de rajas|un tamal de rajas|Tamale with green chili strips and cheese|dairy, lard|2|Street food
-tlayuda|una tlayuda|Giant crisp tortilla with beans, string cheese and meat. The Oaxacan late dinner|dairy, lard, beef|1|Oaxaca
-mole negro|el mole negro|Dark, silky sauce of chilies, nuts, spices and chocolate, over chicken or turkey|chicken, nuts, sesame, wheat|1|Oaxaca
-mole coloradito|el mole coloradito|Brick-red, slightly sweet mole|chicken, nuts, sesame|1|Oaxaca
-mole amarillo|el mole amarillo|Lighter, herby yellow mole with vegetables|chicken|2|Oaxaca
-tasajo|el tasajo|Thin, salted, grilled beef|beef|0|Oaxaca
-quesillo|un quesillo|Stretchy string cheese that melts beautifully|dairy, vegetarian|0|Oaxaca
-chapulines|unos chapulines|Toasted grasshoppers with lime, garlic and salt. Crunchy|insects|1|Oaxaca
-memelas|unas memelas|Thick griddled tortillas with beans and cheese|dairy, lard|1|Oaxaca
-caldo de piedra|un caldo de piedra|Fish and shrimp soup cooked with red-hot stones|fish, shellfish|1|Oaxaca
-tejate|un tejate|Cool, foamy drink of corn and cacao|vegetarian|0|Oaxaca
-ceviche|un ceviche|Raw fish cured in lime with tomato, onion and cilantro|fish, raw|1|Seafood
-aguachile|un aguachile|Raw shrimp in fierce lime and green chili|shellfish, raw|3|Seafood
-tostada de atún|una tostada de atún|Raw tuna on a crisp tortilla with chipotle mayonnaise|fish, raw, egg|1|Seafood
-coctel de camarón|un coctel de camarón|Cold shrimp in a tangy tomato sauce|shellfish|0|Seafood
-pescado a la talla|un pescado a la talla|Whole fish split, rubbed with chili and grilled over coals|fish|1|Seafood
-pescado zarandeado|un pescado zarandeado|Butterflied fish, marinated and grilled|fish|1|Seafood
-pescado al mojo de ajo|un pescado al mojo de ajo|Fish in golden garlic sauce|fish|0|Seafood
-camarones a la diabla|unos camarones a la diabla|Shrimp in a very hot red chili sauce|shellfish|3|Seafood
-camarones al coco|unos camarones al coco|Coconut-crusted fried shrimp|shellfish, wheat, egg|0|Seafood
-pulpo a las brasas|un pulpo a las brasas|Octopus charred over coals|shellfish|0|Seafood
-vuelve a la vida|un vuelve a la vida|Mixed seafood cocktail, famous as a hangover cure|shellfish, raw|1|Seafood
-chilaquiles verdes|unos chilaquiles verdes|Tortilla chips in green salsa with cream and cheese. Add egg or chicken|dairy|2|Breakfast
-chilaquiles rojos|unos chilaquiles rojos|The same with red salsa, often milder. Ask which is hotter|dairy|1|Breakfast
-huevos rancheros|unos huevos rancheros|Fried eggs on tortillas with tomato salsa|egg, vegetarian|1|Breakfast
-huevos divorciados|unos huevos divorciados|Two fried eggs, one in red salsa and one in green|egg, vegetarian|2|Breakfast
-huevos a la mexicana|unos huevos a la mexicana|Scrambled eggs with tomato, onion and green chili|egg, vegetarian|1|Breakfast
-molletes|unos molletes|Open toasted rolls with beans and melted cheese|wheat, dairy|0|Breakfast
-enfrijoladas|unas enfrijoladas|Tortillas in a smooth bean sauce with cheese|dairy|0|Breakfast
-conchas|una concha|Soft sweet bread with a sugar-shell top|wheat, egg, dairy|0|Breakfast
-enchiladas verdes|unas enchiladas verdes|Rolled tortillas with chicken in green salsa and cream|chicken, dairy|2|Mains
-enchiladas suizas|unas enchiladas suizas|Green enchiladas baked under creamy cheese|chicken, dairy|1|Mains
-enmoladas|unas enmoladas|Enchiladas covered in mole|chicken, nuts, dairy, sesame|1|Mains
-chile relleno|un chile relleno|Poblano pepper stuffed with cheese or meat, in egg batter|egg, dairy|1|Mains
-chiles en nogada|un chile en nogada|Stuffed poblano in walnut cream with pomegranate. Mostly August and September|beef, pork, nuts, dairy|0|Mains
-cochinita pibil|una cochinita pibil|Yucatán pork slow-roasted with achiote and orange. The habanero comes on the side|pork|1|Mains
-arrachera|una arrachera|Grilled skirt steak|beef|0|Mains
-milanesa|una milanesa|Thin breaded and fried cutlet|beef, wheat, egg|0|Mains
-albóndigas|unas albóndigas|Meatballs in tomato and chipotle sauce|beef, pork, egg|1|Mains
-alambre|un alambre|Grilled beef with peppers, onion, bacon and melted cheese|beef, pork, dairy|0|Mains
-molcajete|un molcajete|Bubbling stone bowl of grilled meats, cactus and cheese, to share|beef, chicken, dairy|2|Mains
-nopales|unos nopales|Grilled or stewed cactus paddles|vegetarian|0|Mains
-huitlacoche|un huitlacoche|Earthy, truffle-like fungus that grows on corn|vegetarian|0|Mains
-pozole|un pozole|Hominy and pork soup you finish with lettuce, radish, oregano and lime|pork|1|Soups
-sopa de tortilla|una sopa de tortilla|Tomato broth with crisp tortilla strips, avocado and cheese|chicken, dairy|1|Soups
-sopa azteca|una sopa azteca|Another name for tortilla soup|chicken, dairy|1|Soups
-caldo tlalpeño|un caldo tlalpeño|Smoky chicken soup with chickpeas and chipotle|chicken|2|Soups
-caldo de camarón|un caldo de camarón|Shrimp broth, often a free starter in cantinas|shellfish|2|Soups
-menudo|un menudo|Beef tripe soup, a weekend morning cure|beef|1|Soups
-consomé|un consomé|Rich broth from the barbacoa pit|lamb|0|Soups
-guacamole|un guacamole|Mashed avocado with lime, onion and cilantro|vegetarian|1|Starters
-queso fundido|un queso fundido|Melted cheese to scoop into tortillas, often with chorizo|dairy, pork|0|Starters
-chicharrón|un chicharrón|Crisp fried pork skin|pork|0|Starters
-salsa macha|¿Tiene salsa macha?|Oily, crunchy salsa of dried chilies, nuts and seeds|nuts, sesame|3|Salsas
-salsa de habanero|¿Tiene salsa de habanero?|Fruity and extremely hot. Try one drop first|vegetarian|3|Salsas
-salsa verde|¿Tiene salsa verde?|Tomatillo and green chili, raw or cooked. Often hotter than red|vegetarian|2|Salsas
-pico de gallo|¿Tiene pico de gallo?|Chopped tomato, onion, cilantro and green chili|vegetarian|1|Salsas
-flan|un flan|Baked caramel custard|egg, dairy|0|Sweets
-churros|unos churros|Fried dough in cinnamon sugar, with chocolate for dipping|wheat|0|Sweets
-tres leches|un pastel de tres leches|Sponge cake soaked in three kinds of milk|wheat, egg, dairy|0|Sweets
-arroz con leche|un arroz con leche|Cool rice pudding with cinnamon|dairy|0|Sweets
-nieve|una nieve de limón|Fruit ice, hand-churned. In Oaxaca, try leche quemada|vegetarian|0|Sweets
-marquesita|una marquesita|Crisp rolled wafer with cheese and chocolate spread|wheat, dairy, nuts|0|Sweets
-agua de jamaica|un agua de jamaica|Cold hibiscus drink, tart and ruby red|vegetarian|0|Drinks
-horchata|una horchata|Sweet rice and cinnamon drink, sometimes made with milk|dairy|0|Drinks
-michelada|una michelada|Beer with lime, salt, sauces and chili|alcohol|1|Drinks
-paloma|una paloma|Tequila with grapefruit soda and lime|alcohol|0|Drinks
-mezcal|un mezcal|Smoky agave spirit. Sip it with orange slices, never as a shot|alcohol|0|Drinks
-pulque|un pulque|Milky, lightly sour fermented agave drink|alcohol|0|Drinks
-champurrado|un champurrado|Thick hot chocolate made with corn|vegetarian|0|Drinks
+tacos al pastor|unos tacos al pastor|Marinated pork shaved off a spit, with pineapple, onion and cilantro|pork|1|Tacos|pork, dried chili, achiote, pineapple, onion, cilantro, corn tortilla
+tacos de suadero|unos tacos de suadero|Slow-cooked, silky beef, crisped on the griddle. A Mexico City classic|beef|0|Tacos|beef brisket cut, corn tortilla, onion, cilantro, lime
+tacos de carnitas|unos tacos de carnitas|Pork simmered in its own fat until tender|pork|0|Tacos|pork, lard, corn tortilla, onion, cilantro, salsa
+tacos de barbacoa|unos tacos de barbacoa|Lamb or beef, steamed slowly in a pit|lamb, beef|0|Tacos|lamb or beef, agave leaves, corn tortilla, onion, cilantro
+tacos de canasta|unos tacos de canasta|Soft steamed tacos sold from a basket, filled with beans, potato or pork|pork, lard|0|Tacos|corn tortilla, potato, beans, pork crackling, oil
+tacos de pescado|unos tacos de pescado|Battered fried fish with cabbage and cream|fish, wheat, dairy|0|Tacos|white fish, flour batter, cabbage, cream, tortilla, lime
+tacos de camarón|unos tacos de camarón|Shrimp, often battered and fried|shellfish, wheat|0|Tacos|shrimp, flour batter, cabbage, cream, tortilla, lime
+tacos de lengua|unos tacos de lengua|Very tender beef tongue|beef|0|Tacos|beef tongue, corn tortilla, onion, cilantro, salsa
+tacos de tripa|unos tacos de tripa|Beef intestine, usually fried crisp|beef|0|Tacos|beef intestine, corn tortilla, onion, cilantro, lime
+tacos de cecina|unos tacos de cecina|Thin salted beef; in Oaxaca, cecina enchilada is chili-rubbed pork|beef, pork|1|Tacos|salted beef or chili pork, corn tortilla, onion, avocado
+gringas|una gringa|Al pastor pork and melted cheese in a flour tortilla|pork, dairy, wheat|1|Tacos|flour tortilla, al pastor pork, melted cheese, pineapple
+quesadilla|una quesadilla con queso|Folded tortilla. In Mexico City, say "con queso" if you want cheese|dairy|0|Street food|corn tortilla, string cheese, filling of your choice
+tlacoyo|un tlacoyo|Thick blue-corn oval stuffed with beans, topped with cactus and cheese|vegetarian, dairy|1|Street food|blue corn dough, beans or fava, cactus, onion, fresh cheese
+sope|unos sopes|Small thick tortilla with a rim, topped with beans, meat, cream and cheese|dairy, lard|1|Street food|corn dough, beans, lettuce, meat, cream, cheese
+huarache|un huarache|Long sandal-shaped corn base with beans and toppings|dairy, beef|1|Street food|corn dough, beans, beef, cheese, salsa, onion
+gordita|una gordita|Thick corn pocket, stuffed. Often with pork cracklings|pork, dairy|1|Street food|corn dough, pork crackling, onion, cilantro, cheese
+flautas|unas flautas|Rolled, crisp-fried tortillas with chicken or beef, cream and salsa|chicken, dairy|1|Street food|corn tortilla, chicken or beef, lettuce, cream, cheese
+elote|un elote|Corn on the cob with mayonnaise, cheese, lime and chili|vegetarian, dairy, egg|1|Street food|corn, mayonnaise, dry cheese, chili powder, lime
+esquites|unos esquites|The same as elote, off the cob and in a cup|vegetarian, dairy, egg|1|Street food|corn, mayonnaise, dry cheese, chili powder, lime, epazote herb
+torta|una torta de jamón|Sandwich on a soft roll with beans and avocado|wheat, dairy|0|Street food|bread roll, beans, avocado, tomato, ham or other meat
+torta ahogada|una torta ahogada|Pork sandwich drowned in chili sauce|pork, wheat|3|Street food|crusty roll, pork, beans, tomato sauce, árbol chili, onion
+cemita|una cemita|Puebla sandwich on a sesame roll with breaded meat, cheese and avocado|wheat, dairy, sesame|1|Street food|sesame roll, breaded cutlet, string cheese, avocado, chipotle, pápalo herb
+guajolota|una guajolota|A tamale inside a bread roll. Mexico City breakfast on the go|wheat, lard|1|Street food|bread roll, corn dough tamale, salsa or mole
+tamal oaxaqueño|un tamal oaxaqueño|Tamale steamed in banana leaf, usually chicken with mole|chicken, lard, nuts|1|Street food|corn dough, mole negro, chicken, banana leaf, lard
+tamal de rajas|un tamal de rajas|Tamale with green chili strips and cheese|dairy, lard|2|Street food|corn dough, green chili strips, cheese, tomato, lard
+tlayuda|una tlayuda|Giant crisp tortilla with beans, string cheese and meat. The Oaxacan late dinner|dairy, lard, beef|1|Oaxaca|large tortilla, beans, pork fat, string cheese, cabbage, meat
+mole negro|el mole negro|Dark, silky sauce of chilies, nuts, spices and chocolate, over chicken or turkey|chicken, nuts, sesame, wheat|1|Oaxaca|chilhuacle chili, chocolate, nuts, sesame, plantain, spices, chicken
+mole coloradito|el mole coloradito|Brick-red, slightly sweet mole|chicken, nuts, sesame|1|Oaxaca|ancho chili, tomato, sesame, almonds, cinnamon, chocolate, chicken
+mole amarillo|el mole amarillo|Lighter, herby yellow mole with vegetables|chicken|2|Oaxaca|yellow and guajillo chili, corn dough, hoja santa herb, green beans, chicken
+tasajo|el tasajo|Thin, salted, grilled beef|beef|0|Oaxaca|thin salted beef, lime
+quesillo|un quesillo|Stretchy string cheese that melts beautifully|dairy, vegetarian|0|Oaxaca|cow's milk, salt
+chapulines|unos chapulines|Toasted grasshoppers with lime, garlic and salt. Crunchy|insects|1|Oaxaca|grasshoppers, garlic, lime, salt, chili
+memelas|unas memelas|Thick griddled tortillas with beans and cheese|dairy, lard|1|Oaxaca|corn dough, pork fat, beans, fresh cheese
+caldo de piedra|un caldo de piedra|Fish and shrimp soup cooked with red-hot stones|fish, shellfish|1|Oaxaca|fish, shrimp, tomato, onion, cilantro, epazote herb, chili
+tejate|un tejate|Cool, foamy drink of corn and cacao|vegetarian|0|Oaxaca|toasted corn, cacao, mamey seed, cacao flower, water
+ceviche|un ceviche|Raw fish cured in lime with tomato, onion and cilantro|fish, raw|1|Seafood|raw fish or shrimp, lime, tomato, onion, cilantro, chili
+aguachile|un aguachile|Raw shrimp in fierce lime and green chili|shellfish, raw|3|Seafood|raw shrimp, lime, green chili, cucumber, red onion, cilantro
+tostada de atún|una tostada de atún|Raw tuna on a crisp tortilla with chipotle mayonnaise|fish, raw, egg|1|Seafood|raw tuna, crisp tortilla, chipotle mayonnaise, avocado, fried leek
+coctel de camarón|un coctel de camarón|Cold shrimp in a tangy tomato sauce|shellfish|0|Seafood|shrimp, tomato sauce, lime, onion, cilantro, avocado
+pescado a la talla|un pescado a la talla|Whole fish split, rubbed with chili and grilled over coals|fish|1|Seafood|butterflied fish, dried chili, mayonnaise, garlic, lime
+pescado zarandeado|un pescado zarandeado|Butterflied fish, marinated and grilled|fish|1|Seafood|butterflied fish, dried chili, garlic, soy sauce, lime
+pescado al mojo de ajo|un pescado al mojo de ajo|Fish in golden garlic sauce|fish|0|Seafood|fish, garlic, butter or oil, lime
+camarones a la diabla|unos camarones a la diabla|Shrimp in a very hot red chili sauce|shellfish|3|Seafood|shrimp, árbol and chipotle chili, tomato, garlic
+camarones al coco|unos camarones al coco|Coconut-crusted fried shrimp|shellfish, wheat, egg|0|Seafood|shrimp, coconut, flour, egg, sweet dipping sauce
+pulpo a las brasas|un pulpo a las brasas|Octopus charred over coals|shellfish|0|Seafood|octopus, garlic, dried chili, oil, potato
+vuelve a la vida|un vuelve a la vida|Mixed seafood cocktail, famous as a hangover cure|shellfish, raw|1|Seafood|shrimp, oysters, octopus, tomato sauce, lime, onion
+chilaquiles verdes|unos chilaquiles verdes|Tortilla chips in green salsa with cream and cheese. Add egg or chicken|dairy|2|Breakfast|tortilla chips, tomatillo, green chili, cream, cheese, onion
+chilaquiles rojos|unos chilaquiles rojos|The same with red salsa, often milder. Ask which is hotter|dairy|1|Breakfast|tortilla chips, tomato, dried chili, cream, cheese, onion
+huevos rancheros|unos huevos rancheros|Fried eggs on tortillas with tomato salsa|egg, vegetarian|1|Breakfast|fried eggs, corn tortilla, tomato salsa, beans
+huevos divorciados|unos huevos divorciados|Two fried eggs, one in red salsa and one in green|egg, vegetarian|2|Breakfast|fried eggs, green salsa, red salsa, beans, tortilla
+huevos a la mexicana|unos huevos a la mexicana|Scrambled eggs with tomato, onion and green chili|egg, vegetarian|1|Breakfast|eggs, tomato, onion, green chili
+molletes|unos molletes|Open toasted rolls with beans and melted cheese|wheat, dairy|0|Breakfast|bread roll, beans, melted cheese, tomato, onion, chili
+enfrijoladas|unas enfrijoladas|Tortillas in a smooth bean sauce with cheese|dairy|0|Breakfast|corn tortilla, black bean sauce, cream, cheese, onion
+conchas|una concha|Soft sweet bread with a sugar-shell top|wheat, egg, dairy|0|Breakfast|wheat flour, sugar, butter, egg, yeast
+enchiladas verdes|unas enchiladas verdes|Rolled tortillas with chicken in green salsa and cream|chicken, dairy|2|Mains|corn tortilla, chicken, tomatillo, green chili, cream, cheese
+enchiladas suizas|unas enchiladas suizas|Green enchiladas baked under creamy cheese|chicken, dairy|1|Mains|corn tortilla, chicken, creamy green salsa, melted cheese
+enmoladas|unas enmoladas|Enchiladas covered in mole|chicken, nuts, dairy, sesame|1|Mains|corn tortilla, chicken, mole sauce, cheese, sesame
+chile relleno|un chile relleno|Poblano pepper stuffed with cheese or meat, in egg batter|egg, dairy|1|Mains|poblano pepper, cheese or ground meat, egg batter, tomato sauce
+chiles en nogada|un chile en nogada|Stuffed poblano in walnut cream with pomegranate. Mostly August and September|beef, pork, nuts, dairy|0|Mains|poblano pepper, ground meat, fruit, walnut cream, pomegranate
+cochinita pibil|una cochinita pibil|Yucatán pork slow-roasted with achiote and orange. The habanero comes on the side|pork|1|Mains|pork, achiote, sour orange, banana leaf, pickled red onion
+arrachera|una arrachera|Grilled skirt steak|beef|0|Mains|skirt steak, lime, garlic, salt
+milanesa|una milanesa|Thin breaded and fried cutlet|beef, wheat, egg|0|Mains|beef or chicken, breadcrumbs, egg, oil
+albóndigas|unas albóndigas|Meatballs in tomato and chipotle sauce|beef, pork, egg|1|Mains|ground beef or pork, rice, egg, tomato, chipotle
+alambre|un alambre|Grilled beef with peppers, onion, bacon and melted cheese|beef, pork, dairy|0|Mains|beef, bacon, bell pepper, onion, melted cheese
+molcajete|un molcajete|Bubbling stone bowl of grilled meats, cactus and cheese, to share|beef, chicken, dairy|2|Mains|grilled beef, chicken, cactus, cheese, spring onion, salsa
+nopales|unos nopales|Grilled or stewed cactus paddles|vegetarian|0|Mains|cactus paddles, onion, salt, lime
+huitlacoche|un huitlacoche|Earthy, truffle-like fungus that grows on corn|vegetarian|0|Mains|corn mushroom, onion, garlic, epazote herb
+pozole|un pozole|Hominy and pork soup you finish with lettuce, radish, oregano and lime|pork|1|Soups|hominy corn, pork or chicken, dried chili, lettuce, radish, oregano
+sopa de tortilla|una sopa de tortilla|Tomato broth with crisp tortilla strips, avocado and cheese|chicken, dairy|1|Soups|tortilla strips, tomato, dried chili, avocado, cream, cheese
+sopa azteca|una sopa azteca|Another name for tortilla soup|chicken, dairy|1|Soups|tortilla strips, tomato, dried chili, avocado, cream, cheese
+caldo tlalpeño|un caldo tlalpeño|Smoky chicken soup with chickpeas and chipotle|chicken|2|Soups|chicken, chickpeas, chipotle, rice, avocado
+caldo de camarón|un caldo de camarón|Shrimp broth, often a free starter in cantinas|shellfish|2|Soups|shrimp, dried chili, potato, carrot, lime
+menudo|un menudo|Beef tripe soup, a weekend morning cure|beef|1|Soups|beef tripe, dried chili, hominy corn, onion, oregano, lime
+consomé|un consomé|Rich broth from the barbacoa pit|lamb|0|Soups|lamb or chicken broth, chickpeas, rice, onion, cilantro
+guacamole|un guacamole|Mashed avocado with lime, onion and cilantro|vegetarian|1|Starters|avocado, onion, tomato, cilantro, green chili, lime
+queso fundido|un queso fundido|Melted cheese to scoop into tortillas, often with chorizo|dairy, pork|0|Starters|melted cheese, chorizo or mushrooms, tortillas
+chicharrón|un chicharrón|Crisp fried pork skin|pork|0|Starters|pork skin, salt
+salsa macha|¿Tiene salsa macha?|Oily, crunchy salsa of dried chilies, nuts and seeds|nuts, sesame|3|Salsas|dried chili, peanuts, sesame, garlic, oil
+salsa de habanero|¿Tiene salsa de habanero?|Fruity and extremely hot. Try one drop first|vegetarian|3|Salsas|habanero chili, onion, lime or sour orange, salt
+salsa verde|¿Tiene salsa verde?|Tomatillo and green chili, raw or cooked. Often hotter than red|vegetarian|2|Salsas|tomatillo, green chili, garlic, cilantro
+pico de gallo|¿Tiene pico de gallo?|Chopped tomato, onion, cilantro and green chili|vegetarian|1|Salsas|tomato, onion, cilantro, green chili, lime
+flan|un flan|Baked caramel custard|egg, dairy|0|Sweets|egg, condensed milk, vanilla, caramel
+churros|unos churros|Fried dough in cinnamon sugar, with chocolate for dipping|wheat|0|Sweets|wheat flour, sugar, cinnamon, oil
+tres leches|un pastel de tres leches|Sponge cake soaked in three kinds of milk|wheat, egg, dairy|0|Sweets|sponge cake, evaporated milk, condensed milk, cream
+arroz con leche|un arroz con leche|Cool rice pudding with cinnamon|dairy|0|Sweets|rice, milk, cinnamon, sugar, raisins
+nieve|una nieve de limón|Fruit ice, hand-churned. In Oaxaca, try leche quemada|vegetarian|0|Sweets|fruit, water or milk, sugar
+marquesita|una marquesita|Crisp rolled wafer with cheese and chocolate spread|wheat, dairy, nuts|0|Sweets|crisp crepe, edam cheese, caramel or chocolate spread
+agua de jamaica|un agua de jamaica|Cold hibiscus drink, tart and ruby red|vegetarian|0|Drinks|hibiscus flowers, water, sugar
+horchata|una horchata|Sweet rice and cinnamon drink, sometimes made with milk|dairy|0|Drinks|rice, cinnamon, sugar, water or milk
+michelada|una michelada|Beer with lime, salt, sauces and chili|alcohol|1|Drinks|beer, lime, chili, savory sauces, salt
+paloma|una paloma|Tequila with grapefruit soda and lime|alcohol|0|Drinks|tequila, grapefruit soda, lime, salt
+mezcal|un mezcal|Smoky agave spirit. Sip it with orange slices, never as a shot|alcohol|0|Drinks|roasted agave
+pulque|un pulque|Milky, lightly sour fermented agave drink|alcohol|0|Drinks|fermented agave sap
+champurrado|un champurrado|Thick hot chocolate made with corn|vegetarian|0|Drinks|corn dough, chocolate, cinnamon, cane sugar, water or milk
+tacos de bistec|unos tacos de bistec|Thin griddled beef, chopped, with onion and cilantro|beef|0|Tacos|beef steak, corn tortilla, onion, cilantro, lime
+tacos de arrachera|unos tacos de arrachera|Grilled marinated skirt steak, juicy and smoky|beef|0|Tacos|skirt steak, corn tortilla, onion, cilantro, lime
+tacos de chorizo|unos tacos de chorizo|Crumbled spiced pork sausage, crisp at the edges|pork|1|Tacos|pork sausage, dried chili, vinegar, corn tortilla, onion
+tacos campechanos|unos tacos campechanos|Mixed taco: beef with chorizo and often crushed pork crackling|beef, pork|1|Tacos|beef, chorizo, pork crackling, corn tortilla, onion
+tacos de cabeza|unos tacos de cabeza|Meltingly soft steamed beef from the head|beef|0|Tacos|beef cheek and head meat, corn tortilla, onion, cilantro
+tacos de birria|unos tacos de birria|Chili-stewed beef or goat, often fried in its own fat, with broth to dip|beef, goat|1|Tacos|beef or goat, dried chili, corn tortilla, onion, broth
+tacos dorados|unos tacos dorados|Rolled or folded tacos fried until crisp, with cream, cheese and salsa|chicken, dairy|1|Tacos|corn tortilla, chicken or potato, lettuce, cream, cheese
+tacos de guisado|unos tacos de guisado|Soft tacos filled from pots of home-style stews. You point at the one you want|pork, chicken|1|Tacos|corn tortilla, rice, stewed meat or vegetables
+tacos de cochinita|unos tacos de cochinita|Slow-cooked orange and achiote pork with pink pickled onion|pork|1|Tacos|pork, achiote, sour orange, pickled red onion
+tacos árabes|unos tacos árabes|Spit-roasted pork in a thick flour flatbread, Puebla style|pork, wheat|1|Tacos|pork, flour flatbread, chipotle salsa, lime
+tacos gobernador|unos tacos gobernador|Shrimp and melted cheese in a griddled tortilla|shellfish, dairy|1|Tacos|shrimp, melted cheese, poblano or bell pepper, onion, tortilla
+tacos de pulpo|unos tacos de pulpo|Grilled or sautéed octopus in a warm tortilla|shellfish|1|Tacos|octopus, garlic, chili, corn tortilla, lime
+tacos de chicharrón|unos tacos de chicharrón|Pork crackling, often stewed soft in green salsa|pork|1|Tacos|pork crackling, green salsa, corn tortilla
+tacos de longaniza|unos tacos de longaniza|Long, spiced pork sausage, chopped on the griddle|pork|1|Tacos|pork sausage, dried chili, corn tortilla, onion
+tacos de rib eye|unos tacos de rib eye|Grilled rib eye steak, sliced into a tortilla|beef|0|Tacos|rib eye beef, corn tortilla, onion, salsa
+tacos de rajas|unos tacos de rajas|Strips of roasted poblano pepper in cream|vegetarian, dairy|1|Tacos|poblano pepper, cream, corn, onion, corn tortilla
+tacos de hongos|unos tacos de hongos|Sautéed mushrooms, often with garlic and epazote herb|vegetarian|0|Tacos|mushrooms, garlic, onion, epazote herb, corn tortilla
+tacos de papa|unos tacos de papa|Mashed potato tacos, usually fried crisp|vegetarian, dairy|0|Tacos|potato, corn tortilla, lettuce, cream, cheese
+costra de queso|una costra de queso|A shell of crisp griddled cheese wrapped around taco meat|dairy, beef|0|Tacos|griddled cheese, taco meat, tortilla
+volcán|un volcán|Crisp flat tortilla with melted cheese and taco meat|dairy, beef|0|Tacos|crisp corn tortilla, melted cheese, taco meat
+burrito|un burrito|Flour tortilla rolled around meat and beans. More northern than central|wheat, beef|0|Street food|flour tortilla, beans, meat, cheese
+sincronizada|una sincronizada|Ham and melted cheese between two flour tortillas|pork, dairy, wheat|0|Street food|flour tortilla, ham, melted cheese
+tostada de tinga|una tostada de tinga|Crisp tortilla with shredded chicken in smoky chipotle tomato|chicken, dairy|1|Street food|crisp tortilla, shredded chicken, chipotle, tomato, onion, cream
+tostada de pata|una tostada de pata|Crisp tortilla with pickled cow's foot, soft and jelly-like|beef, dairy|0|Street food|crisp tortilla, pickled cow's foot, lettuce, cream, cheese
+tostada de pollo|una tostada de pollo|Crisp tortilla piled with chicken, beans, lettuce and cream|chicken, dairy|0|Street food|crisp tortilla, chicken, beans, lettuce, cream, cheese
+tinga de pollo|una tinga de pollo|Shredded chicken in smoky chipotle and tomato sauce|chicken|1|Mains|chicken, chipotle, tomato, onion
+pambazo|un pambazo|Bread roll dipped in red chili sauce and fried, stuffed with potato and chorizo|pork, wheat, dairy|1|Street food|bread roll, guajillo chili, potato, chorizo, lettuce, cream
+quesadilla de flor de calabaza|una quesadilla de flor de calabaza|Folded tortilla filled with squash blossoms|vegetarian, dairy|0|Street food|corn tortilla, squash blossoms, cheese, onion
+quesadilla de huitlacoche|una quesadilla de huitlacoche|Folded tortilla with earthy, black corn mushroom|vegetarian, dairy|0|Street food|corn tortilla, corn mushroom, onion, cheese
+tamal de mole|un tamal de mole|Steamed corn dough filled with dark chili and spice sauce|chicken, lard, nuts|1|Street food|corn dough, mole sauce, chicken or pork
+tamal verde|un tamal verde|Steamed corn dough with pork or chicken in green salsa|pork, lard|2|Street food|corn dough, green salsa, pork or chicken
+tamal de dulce|un tamal de dulce|Sweet pink tamale, often with raisins|lard|0|Street food|corn dough, sugar, raisins
+tamal de chepil|un tamal de chepil|Oaxacan tamale flavored with chepil, a mild green herb|lard|0|Oaxaca|corn dough, chepil herb, lard, salsa
+torta cubana|una torta cubana|Overloaded sandwich with several meats, cheese and egg|pork, wheat, dairy, egg|1|Street food|bread roll, breaded meat, ham, sausage, cheese, egg, avocado
+torta de milanesa|una torta de milanesa|Sandwich with a thin breaded, fried cutlet|beef, wheat, dairy|0|Street food|bread roll, breaded beef or chicken, beans, avocado, tomato
+torta de pierna|una torta de pierna|Sandwich with roasted, seasoned pork leg|pork, wheat|0|Street food|bread roll, roast pork, beans, avocado, onion
+torta de chilaquiles|una torta de chilaquiles|Bread roll stuffed with saucy tortilla chips. A Mexico City breakfast|wheat, dairy|2|Street food|bread roll, tortilla chips, salsa, cream, cheese, chicken cutlet
+hamburguesa|una hamburguesa|Burger, often with ham, cheese and pickled jalapeño|beef, wheat, dairy|0|Street food|beef patty, bun, cheese, ham, avocado, jalapeño
+hot dogs|un hot dog|Bacon-wrapped sausage with onion, tomato and jalapeño|pork, wheat|1|Street food|sausage, bacon, bun, onion, tomato, jalapeño
+papas a la francesa|unas papas a la francesa|French fries|vegetarian|0|Starters|potato, oil, salt
+nachos|unos nachos|Tortilla chips with melted cheese and toppings|dairy|1|Starters|tortilla chips, cheese, beans, jalapeño
+totopos|unos totopos|Crisp tortilla chips, or in Oaxaca large baked corn crackers|vegetarian|0|Starters|corn tortilla, salt
+mole rojo|el mole rojo|Red sauce of dried chilies, tomato, nuts and spices, over meat|chicken, nuts, sesame|1|Oaxaca|dried chilies, tomato, sesame, peanuts, chocolate, chicken
+mole verde|el mole verde|Fresh green mole of herbs, green chili and tomatillo|chicken, pork|1|Oaxaca|herbs, tomatillo, green chili, corn dough, chicken or pork
+mole poblano|el mole poblano|Puebla's thick, dark, slightly sweet chili and chocolate sauce over chicken|chicken, nuts, sesame|1|Mains|dried chilies, chocolate, nuts, sesame, cinnamon, chicken
+mole chichilo|el mole chichilo|Rare, smoky and slightly bitter Oaxacan mole made with charred chilies|beef|2|Oaxaca|charred chilies, tortilla ash, avocado leaf, beef, vegetables
+manchamanteles|un manchamanteles|"Tablecloth stainer": a red, fruity mole with pineapple and plantain|chicken, pork, nuts|1|Oaxaca|dried chilies, pineapple, plantain, apple, chicken or pork
+estofado|un estofado|Mild Oaxacan stew of tomato, almonds, olives and raisins|chicken, nuts, sesame|0|Oaxaca|chicken or pork, tomato, almonds, olives, raisins, capers
+segueza|una segueza|Oaxacan stew thickened with coarsely ground toasted corn|chicken, pork|1|Oaxaca|toasted corn, chili, hoja santa herb, chicken or pork
+cecina enchilada|una cecina enchilada|Thin pork rubbed with chili and grilled|pork|1|Oaxaca|pork, guajillo chili, garlic, vinegar
+tlayuda con tasajo|una tlayuda con tasajo|Giant crisp tortilla with beans, string cheese and thin grilled beef|beef, dairy, lard|1|Oaxaca|large tortilla, beans, pork fat, string cheese, salted beef, cabbage
+tlayuda mixta|una tlayuda mixta|Giant crisp tortilla with beans, cheese and a mix of grilled meats|beef, pork, dairy, lard|1|Oaxaca|large tortilla, beans, string cheese, salted beef, chili pork, chorizo
+parrillada|una parrillada|Mixed grill to share, usually with tortillas and salsas|beef, pork|1|Mains|beef, chorizo, pork, spring onions, cactus, tortillas
+sopa de guías|una sopa de guías|Light Oaxacan soup of squash vines, blossoms and corn|vegetarian|0|Oaxaca|squash vines, squash, squash blossoms, corn, herbs
+garnachas|unas garnachas|Small fried tortillas topped with shredded beef, cheese and pickled cabbage|beef, dairy|1|Oaxaca|small tortillas, shredded beef, dry cheese, tomato salsa, pickled cabbage
+empanada de amarillo|una empanada de amarillo|Folded corn tortilla filled with yellow mole and chicken, cooked on the griddle|chicken|1|Oaxaca|corn dough, yellow mole, chicken, hoja santa herb
+tetelas|unas tetelas|Triangles of corn dough stuffed with beans|vegetarian, dairy|0|Oaxaca|blue or white corn dough, beans, cheese, cream
+molotes|unos molotes|Torpedo-shaped fried corn dough stuffed with chorizo and potato|pork, dairy|1|Oaxaca|corn dough, chorizo, potato, beans, cheese
+piedrazos|unos piedrazos|Hard bread soaked in chili vinegar, with pickled vegetables|wheat, dairy|2|Oaxaca|hard bread, chili vinegar, onion, carrot, string cheese
+tostada de chapulines|una tostada de chapulines|Crisp tortilla with toasted grasshoppers, guacamole or beans|insects, dairy|1|Oaxaca|crisp tortilla, grasshoppers, avocado, beans, cheese
+chile de agua relleno|un chile de agua relleno|Oaxaca's own hot green pepper, stuffed with meat or cheese|pork, egg, dairy|3|Oaxaca|chile de agua pepper, pork or cheese, egg batter, tomato
+costilla enchilada|una costilla enchilada|Pork ribs in red chili marinade|pork|1|Oaxaca|pork ribs, dried chili, garlic, vinegar
+higaditos|unos higaditos|Fluffy egg and chicken dish in broth, served at Oaxacan fiestas|chicken, egg|1|Oaxaca|egg, chicken, chicken liver, tomato, saffron or cumin
+pan de yema|un pan de yema|Soft, sweet egg-yolk bread for dunking in hot chocolate|wheat, egg|0|Oaxaca|wheat flour, egg yolk, sugar, anise, sesame
+chocolate de agua|un chocolate de agua|Hot chocolate made with water, frothed by hand, the Oaxacan way|nuts|0|Oaxaca|cacao, sugar, cinnamon, almonds, water
+chocolate caliente|un chocolate caliente|Hot chocolate with cinnamon, made with milk or water|dairy|0|Drinks|cacao, sugar, cinnamon, milk
+atole|un atole|Thick, warm, sweet corn drink|dairy|0|Drinks|corn dough, milk or water, sugar, cinnamon
+chocolateatole|un chocolateatole|Warm white corn drink under a mound of cold chocolate foam|dairy|0|Oaxaca|corn, cacao, cinnamon, sugar
+camarones al ajillo|unos camarones al ajillo|Shrimp sautéed with garlic and mild dried chili|shellfish|1|Seafood|shrimp, garlic, guajillo chili, oil or butter
+camarones al mojo de ajo|unos camarones al mojo de ajo|Shrimp in plenty of toasted garlic and butter|shellfish, dairy|0|Seafood|shrimp, garlic, butter, lime
+camarones a la mantequilla|unos camarones a la mantequilla|Shrimp sautéed in butter|shellfish, dairy|0|Seafood|shrimp, butter, garlic
+camarones empanizados|unos camarones empanizados|Breaded, fried shrimp|shellfish, wheat, egg|0|Seafood|shrimp, breadcrumbs, egg, lime
+camarones momia|unos camarones momia|Shrimp stuffed with cheese and wrapped in bacon|shellfish, pork, dairy|0|Seafood|shrimp, bacon, cheese
+camarones para pelar|unos camarones para pelar|Boiled shrimp in the shell, to peel yourself|shellfish|0|Seafood|shrimp, salt, lime
+camarones zarandeados|unos camarones zarandeados|Butterflied shrimp grilled with a red chili marinade|shellfish|1|Seafood|shrimp, dried chili, garlic, soy sauce, lime
+pescado frito|un pescado frito|Whole fish, fried crisp. It arrives with head and tail|fish|0|Seafood|whole fish, garlic, lime, oil
+mojarra frita|una mojarra frita|Whole tilapia-like fish, fried crisp|fish|0|Seafood|whole mojarra fish, garlic, lime, salad
+huachinango|un huachinango|Red snapper, often served whole|fish|0|Seafood|red snapper, garlic, lime
+pescado a la veracruzana|un pescado a la veracruzana|Fish in tomato sauce with olives and capers|fish|1|Seafood|fish, tomato, olives, capers, mild pickled peppers
+pescado empapelado|un pescado empapelado|Fish baked in foil with vegetables, moist and mild|fish, dairy|0|Seafood|fish, tomato, onion, epazote herb, butter
+filete de pescado|un filete de pescado|Boneless fish fillet, cooked the way you choose|fish|0|Seafood|fish fillet, garlic or breadcrumbs, lime
+filete empanizado|un filete empanizado|Breaded, fried fish fillet|fish, wheat, egg|0|Seafood|fish fillet, breadcrumbs, egg
+tiritas de pescado|unas tiritas de pescado|Raw fish strips cured in lime with red onion. A Pacific coast snack|fish|2|Seafood|raw fish, lime, red onion, green chili, oregano
+atún sellado|un atún sellado|Seared tuna, still pink in the middle|fish, sesame|0|Seafood|tuna, sesame, soy sauce
+sashimi de atún|un sashimi de atún|Thin slices of raw tuna|fish|0|Seafood|raw tuna, soy sauce, lime
+dorado|un dorado|Mahi-mahi, a firm, mild white fish common on the Oaxacan coast|fish|0|Seafood|mahi-mahi, garlic, lime
+robalo|un robalo|Snook or sea bass: tender white fish|fish|0|Seafood|sea bass, garlic, lime
+langosta|una langosta|Lobster, usually split and grilled with butter|shellfish, dairy|0|Seafood|lobster, butter, garlic
+langostinos|unos langostinos|Large prawns or crayfish|shellfish|0|Seafood|prawns, garlic, butter
+ostiones|unos ostiones|Oysters, usually raw on the half shell|shellfish|0|Seafood|raw oysters, lime, hot sauce
+almejas|unas almejas|Clams, raw or steamed|shellfish|0|Seafood|clams, lime, onion, hot sauce
+coctel de pulpo|un coctel de pulpo|Cold octopus in a sweet-tangy tomato sauce|shellfish|1|Seafood|octopus, tomato sauce, onion, cilantro, avocado, lime
+campechana|una campechana|Cold cocktail of mixed seafood in tomato sauce. Elsewhere, a flaky pastry|shellfish|1|Seafood|shrimp, octopus, oysters, tomato sauce, avocado, onion
+ceviche de camarón|un ceviche de camarón|Shrimp cured in lime with tomato, onion and cilantro|shellfish|1|Seafood|shrimp, lime, tomato, onion, cilantro, chili
+ceviche de pescado|un ceviche de pescado|Raw fish cured in lime with tomato, onion and cilantro|fish|1|Seafood|fish, lime, tomato, onion, cilantro, chili
+ceviche de pulpo|un ceviche de pulpo|Octopus in lime with tomato, onion and cilantro|shellfish|1|Seafood|octopus, lime, tomato, onion, cilantro, chili
+cazuela de mariscos|una cazuela de mariscos|Rich seafood stew in a clay pot|shellfish, fish|1|Seafood|shrimp, clams, crab, fish, tomato, dried chili
+arroz con mariscos|un arroz con mariscos|Rice cooked with mixed seafood, a little like paella|shellfish|0|Seafood|rice, shrimp, octopus, clams, peppers
+sopa de mariscos|una sopa de mariscos|Tomato and chili soup full of seafood|shellfish, fish|1|Seafood|shrimp, fish, clams, crab, tomato, dried chili
+pulpo enamorado|un pulpo enamorado|Octopus in a creamy chipotle sauce|shellfish, dairy, egg|1|Seafood|octopus, chipotle, mayonnaise or cream, onion
+pulpo al ajillo|un pulpo al ajillo|Octopus sautéed with garlic and dried chili|shellfish|1|Seafood|octopus, garlic, guajillo chili, oil
+empanadas de camarón|unas empanadas de camarón|Fried turnovers stuffed with shrimp|shellfish, wheat|0|Seafood|corn or wheat dough, shrimp, tomato, onion
+piña rellena|una piña rellena|Hollowed pineapple filled with seafood and melted cheese|shellfish, dairy|0|Seafood|pineapple, shrimp, octopus, cream, melted cheese
+huevos revueltos|unos huevos revueltos|Scrambled eggs, plain or with ham, bacon or chorizo|egg|0|Breakfast|eggs, ham, bacon or chorizo, beans
+huevos estrellados|unos huevos estrellados|Fried eggs, sunny side up|egg|0|Breakfast|eggs, oil, beans
+huevos motuleños|unos huevos motuleños|Yucatán fried eggs on a tortilla with ham, peas, cheese and plantain|egg, pork, dairy|1|Breakfast|eggs, tortilla, beans, ham, peas, tomato salsa, plantain
+huevos al gusto|unos huevos al gusto|Eggs any way you like. They will ask how|egg|0|Breakfast|eggs, ham, bacon, chorizo or vegetables
+huevos con jamón|unos huevos con jamón|Scrambled eggs with ham|egg, pork|0|Breakfast|eggs, ham, beans
+huevos con chorizo|unos huevos con chorizo|Scrambled eggs with spiced pork sausage|egg, pork|1|Breakfast|eggs, chorizo, beans
+huevos ahogados|unos huevos ahogados|Eggs poached in salsa|egg|1|Breakfast|eggs, tomato or green salsa, cactus
+machaca con huevo|una machaca con huevo|Dried, shredded beef scrambled with egg|beef, egg|1|Breakfast|dried beef, eggs, tomato, onion, chili
+omelette|un omelette|Omelet with the filling of your choice|egg, dairy|0|Breakfast|eggs, cheese, ham, mushrooms or spinach
+chilaquiles|unos chilaquiles|Tortilla chips simmered in salsa, with cream, cheese and onion|dairy|2|Breakfast|tortilla chips, green or red salsa, cream, cheese, onion, chicken or egg
+enchiladas potosinas|unas enchiladas potosinas|Small chili-dough turnovers filled with cheese|dairy|1|Breakfast|chili corn dough, cheese, onion, cream
+entomatadas|unas entomatadas|Tortillas bathed in mild tomato sauce, with cheese|dairy|0|Breakfast|corn tortilla, tomato sauce, cheese, cream, onion
+hot cakes|unos hot cakes|Pancakes with syrup or caramel|wheat, egg, dairy|0|Breakfast|flour, egg, milk, butter, syrup
+pan francés|un pan francés|French toast|wheat, egg, dairy|0|Breakfast|bread, egg, milk, cinnamon, syrup
+fruta con granola|una fruta con granola|Cut fruit with yogurt, granola and honey|dairy, nuts|0|Breakfast|papaya, melon, banana, yogurt, granola, honey
+plato de fruta|un plato de fruta|Plate of fresh cut fruit|vegetarian|0|Breakfast|papaya, melon, watermelon, pineapple
+pan dulce|un pan dulce|Sweet bread rolls and pastries. Choose from the tray|wheat, egg, dairy|0|Breakfast|flour, sugar, egg, butter
+avena|una avena|Oatmeal, usually with milk and cinnamon|dairy|0|Breakfast|oats, milk, cinnamon, sugar
+enchiladas de mole|unas enchiladas de mole|Tortillas filled with chicken and covered in mole|chicken, nuts, sesame, dairy|1|Mains|corn tortilla, chicken, mole sauce, cheese, onion
+enchiladas rojas|unas enchiladas rojas|Tortillas filled with chicken in red chili sauce|chicken, dairy|1|Mains|corn tortilla, chicken, dried chili sauce, cream, cheese
+carne asada|una carne asada|Thin grilled beef, with tortillas and salsa|beef|0|Mains|beef, lime, onion, tortillas, guacamole
+carne a la tampiqueña|una carne a la tampiqueña|Grilled beef strip with an enchilada, beans and guacamole|beef, dairy|1|Mains|beef, enchilada, beans, guacamole, pepper strips
+puntas de filete|unas puntas de filete|Beef tips in tomato and chili sauce|beef|1|Mains|beef tenderloin tips, tomato, onion, chili
+bistec a la mexicana|un bistec a la mexicana|Chopped beef with tomato, onion and green chili|beef|1|Mains|beef, tomato, onion, green chili
+cecina|una cecina|Thin salted beef, grilled. In Oaxaca it is chili-rubbed pork|beef, pork|0|Mains|salted beef or pork, cream, tortillas, avocado
+chuleta de cerdo|una chuleta de cerdo|Pork chop|pork|0|Mains|pork chop, garlic, beans or salad
+costillas de cerdo|unas costillas de cerdo|Pork ribs, often in green or barbecue sauce|pork|1|Mains|pork ribs, green salsa or barbecue sauce
+costillas en salsa verde|unas costillas en salsa verde|Pork ribs simmered in tangy green salsa|pork|1|Mains|pork ribs, tomatillo, green chili, cilantro
+puerco en salsa verde|un puerco en salsa verde|Pork stewed in tangy green salsa|pork|1|Mains|pork, tomatillo, green chili, purslane or cactus
+carnitas|unas carnitas|Pork simmered in its own fat until tender and golden|pork|0|Mains|pork, lard, orange, salt, tortillas
+barbacoa|una barbacoa|Lamb steamed slowly in a pit, wrapped in agave leaves|lamb|0|Mains|lamb, agave leaves, broth, onion, cilantro
+mixiote|un mixiote|Chili-marinated meat steamed in a parcel|lamb, chicken|1|Mains|lamb, chicken or rabbit, dried chili, avocado leaf
+birria|una birria|Goat or beef slowly stewed in dried chilies|goat, beef|1|Mains|goat or beef, dried chilies, spices, onion, cilantro
+pollo asado|un pollo asado|Grilled or roast chicken|chicken|0|Mains|chicken, garlic, lime, tortillas
+pechuga de pollo|una pechuga de pollo|Chicken breast, grilled, breaded or stuffed|chicken|0|Mains|chicken breast, vegetables or salad
+pechuga rellena|una pechuga rellena|Chicken breast stuffed, often with ham and cheese or squash blossoms|chicken, dairy|0|Mains|chicken breast, cheese, ham or squash blossoms, cream sauce
+pechuga empanizada|una pechuga empanizada|Breaded, fried chicken breast|chicken, wheat, egg|0|Mains|chicken breast, breadcrumbs, egg
+pollo a la mexicana|un pollo a la mexicana|Chicken with tomato, onion and green chili|chicken|1|Mains|chicken, tomato, onion, green chili
+fajitas|unas fajitas|Sizzling strips of meat with peppers and onion|beef, chicken|0|Mains|beef, chicken or shrimp, bell pepper, onion, tortillas
+pipián|un pipián|Meat in a nutty pumpkin-seed sauce, green or red|chicken, pork|1|Mains|pumpkin seeds, green chili, herbs, chicken or pork
+romeritos|unos romeritos|Rosemary-like greens in mole with shrimp patties. A Christmas dish|shellfish, nuts, egg|1|Mains|seepweed greens, mole, potato, cactus, dried shrimp patties
+bacalao|un bacalao|Salt cod with tomato, olives and almonds. A Christmas dish|fish, nuts|0|Mains|salt cod, tomato, olives, almonds, potato, mild peppers
+ensalada de nochebuena|una ensalada de nochebuena|Christmas Eve salad of beet, fruit and peanuts|vegetarian, nuts|0|Mains|beet, orange, jicama, apple, peanuts
+tortitas de papa|unas tortitas de papa|Fried potato and cheese patties|vegetarian, dairy, egg|0|Mains|potato, cheese, egg, salsa
+rajas con crema|unas rajas con crema|Roasted poblano strips in cream with corn|vegetarian, dairy|1|Mains|poblano pepper, cream, corn, onion
+chile relleno de queso|un chile relleno de queso|Poblano pepper stuffed with cheese, battered and fried|vegetarian, dairy, egg|1|Mains|poblano pepper, cheese, egg batter, tomato sauce
+calabacitas|unas calabacitas|Zucchini with corn, tomato and cheese|vegetarian, dairy|0|Mains|zucchini, corn, tomato, onion, cheese
+verdolagas|unas verdolagas|Purslane, a lemony green, often with pork in green salsa|pork|1|Mains|purslane, pork, tomatillo, green chili
+arroz a la mexicana|un arroz a la mexicana|Red rice cooked in tomato, with peas and carrot|chicken|0|Sides|rice, tomato, peas, carrot, chicken broth
+frijoles refritos|unos frijoles refritos|Mashed, fried beans|lard|0|Sides|beans, onion, lard or oil
+frijoles charros|unos frijoles charros|Brothy beans with bacon, sausage and chili|pork|1|Sides|pinto beans, bacon, sausage, tomato, chili
+frijoles de la olla|unos frijoles de la olla|Beans in their own broth|vegetarian|0|Sides|beans, onion, epazote herb
+cebollitas cambray|unas cebollitas cambray|Grilled spring onions with lime|vegetarian|0|Sides|spring onions, lime, salt
+ensalada césar|una ensalada césar|Caesar salad, invented in Tijuana|dairy, egg, fish, wheat|0|Starters|romaine, parmesan, croutons, anchovy, egg
+ensalada mixta|una ensalada mixta|Mixed green salad|vegetarian|0|Starters|lettuce, tomato, cucumber, onion
+ensalada de nopales|una ensalada de nopales|Cactus salad with tomato, onion and cheese|vegetarian, dairy|0|Starters|cactus, tomato, onion, cilantro, cheese
+sopa de fideo|una sopa de fideo|Thin noodles in tomato broth|wheat, chicken|0|Soups|noodles, tomato, chicken broth, cream
+fideo seco|un fideo seco|Thin noodles cooked dry in chili-tomato sauce, with cream and avocado|wheat, dairy|1|Soups|noodles, chipotle, tomato, cream, cheese, avocado
+crema de elote|una crema de elote|Creamy sweet corn soup|vegetarian, dairy|0|Soups|corn, cream, milk, onion
+sopa de lima|una sopa de lima|Yucatán chicken broth with lime and tortilla strips|chicken|0|Soups|chicken, lime, tomato, tortilla strips
+sopa de hongos|una sopa de hongos|Mushroom soup, often with epazote herb|vegetarian|1|Soups|mushrooms, garlic, onion, chili, epazote herb
+caldo de res|un caldo de res|Beef and vegetable broth with big pieces of each|beef|0|Soups|beef shank, corn, potato, carrot, cabbage
+caldo de pollo|un caldo de pollo|Chicken broth with vegetables and rice|chicken|0|Soups|chicken, carrot, potato, rice, cilantro
+mole de olla|un mole de olla|Beef and vegetable soup with dried chili. Not a thick mole|beef|1|Soups|beef, corn, green beans, squash, dried chili
+crema de calabaza|una crema de calabaza|Creamy squash or zucchini soup|vegetarian, dairy|0|Soups|squash, cream, onion
+pancita|una pancita|Beef tripe in red chili broth. The same dish as menudo|beef|1|Soups|beef tripe, dried chili, onion, oregano, lime
+tuétano|un tuétano|Roasted bone marrow, to scoop into tortillas|beef|0|Starters|beef marrow bones, salt, tortillas, salsa
+esquites con tuétano|unos esquites con tuétano|Cup of corn cooked with bone marrow|beef, dairy|1|Starters|corn, bone marrow, mayonnaise, chili, lime
+tostada de aguacate|una tostada de aguacate|Avocado on a crisp tortilla|vegetarian|0|Starters|crisp tortilla, avocado, lime, salt
+queso asado|un queso asado|Grilled slab of firm cheese|vegetarian, dairy|0|Starters|firm cheese, salsa, tortillas
+choriqueso|un choriqueso|Melted cheese with chorizo, scooped into tortillas|pork, dairy|1|Starters|melted cheese, chorizo, tortillas
+escamoles|unos escamoles|Ant larvae sautéed in butter. Nutty, prized and pricey|insects, dairy|0|Starters|ant larvae, butter, onion, epazote herb
+gusanos de maguey|unos gusanos de maguey|Crisp-fried agave worms, eaten in tortillas|insects|0|Starters|agave worms, oil, guacamole, tortillas
+cacahuates|unos cacahuates|Peanuts, often with chili and lime|nuts|1|Starters|peanuts, chili, lime, garlic
+pastel de chocolate|un pastel de chocolate|Chocolate cake|wheat, egg, dairy|0|Sweets|chocolate, flour, egg, butter
+pastel de elote|un pastel de elote|Moist, sweet corn cake|wheat, egg, dairy|0|Sweets|corn, egg, butter, condensed milk
+pay de queso|un pay de queso|Cheesecake|dairy, egg, wheat|0|Sweets|cream cheese, egg, cookie crust
+pay de limón|un pay de limón|Creamy lime pie|dairy, wheat|0|Sweets|lime, condensed milk, cookie crust
+plátanos fritos|unos plátanos fritos|Fried sweet plantains with cream or condensed milk|vegetarian, dairy|0|Sweets|plantain, cream, condensed milk
+crepas de cajeta|unas crepas de cajeta|Thin pancakes in goat's-milk caramel with nuts|dairy, wheat, egg, nuts|0|Sweets|crepes, goat's-milk caramel, pecans
+buñuelos|unos buñuelos|Thin, crisp fritters with cane syrup. Popular at Christmas in Oaxaca|wheat, egg|0|Sweets|flour, egg, cane sugar syrup, cinnamon
+helado|un helado|Ice cream|dairy|0|Sweets|milk or cream, sugar, fruit or chocolate
+paleta|una paleta|Ice pop, made with fruit or milk|vegetarian|0|Sweets|fruit, sugar, water or milk
+gelatina|una gelatina|Jello, often with milk|dairy|0|Sweets|gelatin, sugar, milk or fruit
+capirotada|una capirotada|Mexican bread pudding with cane syrup and cheese|wheat, dairy, nuts|0|Sweets|bread, cane sugar syrup, cheese, raisins, peanuts
+rosca de reyes|una rosca de reyes|Ring-shaped sweet bread for January 6, with a tiny figure hidden inside|wheat, egg, dairy|0|Sweets|flour, egg, butter, candied fruit
+agua fresca|un agua fresca|Cold, lightly sweet fruit water. Ask what flavors there are today|vegetarian|0|Drinks|fruit, water, sugar
+agua de tamarindo|un agua de tamarindo|Sweet-sour tamarind water|vegetarian|0|Drinks|tamarind, water, sugar
+agua mineral|un agua mineral|Sparkling water|vegetarian|0|Drinks|carbonated water
+limonada|una limonada|Limeade, with still or sparkling water|vegetarian|0|Drinks|lime, water, sugar
+naranjada|una naranjada|Orangeade, with still or sparkling water|vegetarian|0|Drinks|orange juice, water, sugar
+jugo de naranja|un jugo de naranja|Fresh orange juice|vegetarian|0|Drinks|oranges
+jugo verde|un jugo verde|Green juice of cactus, pineapple, celery and orange|vegetarian|0|Drinks|cactus, pineapple, celery, parsley, orange juice
+licuado|un licuado|Milkshake-like blend of fruit and milk|dairy|0|Drinks|milk, banana or other fruit, sugar
+refresco|un refresco|Soft drink|vegetarian|0|Drinks|carbonated water, sugar
+café de olla|un café de olla|Coffee simmered with cinnamon and raw cane sugar|vegetarian|0|Drinks|coffee, cinnamon, cane sugar
+café americano|un café americano|Black coffee|vegetarian|0|Drinks|coffee, water
+café con leche|un café con leche|Coffee with hot milk|dairy|0|Drinks|coffee, milk
+capuchino|un capuchino|Cappuccino|dairy|0|Drinks|espresso, frothed milk
+té de manzanilla|un té de manzanilla|Chamomile tea|vegetarian|0|Drinks|chamomile, hot water
+ponche|un ponche|Hot Christmas fruit punch, with or without liquor|vegetarian|0|Drinks|tejocote fruit, guava, cane sugar, cinnamon, hibiscus
+cerveza|una cerveza|Beer. "Clara" is light, "oscura" is dark|wheat|0|Drinks|barley malt, hops, water
+chelada|una chelada|Beer with lime juice and a salted rim|wheat|0|Drinks|beer, lime, salt
+margarita|una margarita|Tequila, lime and orange liqueur|vegetarian|0|Drinks|tequila, lime, orange liqueur, salt
+mezcalita|una mezcalita|Margarita made with smoky mezcal, often with fruit|vegetarian|1|Drinks|mezcal, lime, fruit, worm or chili salt
+tequila|un tequila|Agave spirit. "Blanco" is unaged, "reposado" and "añejo" are aged|vegetarian|0|Drinks|blue agave
+carajillo|un carajillo|Espresso shaken with sweet herbal liqueur over ice|vegetarian|0|Drinks|espresso, Licor 43
+piña colada|una piña colada|Rum, pineapple and coconut, blended|dairy|0|Drinks|rum, pineapple, coconut cream
+mojito|un mojito|Rum, mint, lime and soda|vegetarian|0|Drinks|rum, mint, lime, sugar, sparkling water
+clamato|un clamato|Tomato and clam juice with lime and hot sauce, often with beer|shellfish|1|Drinks|tomato and clam juice, lime, hot sauce, beer
+vino tinto|un vino tinto|Red wine|vegetarian|0|Drinks|grapes
+vino blanco|un vino blanco|White wine|vegetarian|0|Drinks|grapes
+sangría|una sangría|Red wine with lime or fruit|vegetarian|0|Drinks|red wine, lime, sugar, fruit
+coco frío|un coco frío|Cold coconut to drink from, then eat|vegetarian|0|Drinks|coconut
+tascalate|un tascalate|Cold drink of toasted corn, cacao and achiote, from Chiapas|vegetarian|0|Drinks|toasted corn, cacao, achiote, cinnamon, sugar

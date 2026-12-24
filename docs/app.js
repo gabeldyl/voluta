@@ -4,6 +4,9 @@ import { variants, slots, pick } from './lib/swap.js';
 import { LEVELS, choices } from './lib/prices.js';
 import * as offline from './lib/offline.js';
 import * as speech from './lib/speech.js';
+import * as ocr from './lib/ocr.js';
+import { maker } from './lib/menu.js';
+import * as photos from './lib/photos.js';
 import { ICONS } from './icons.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -25,7 +28,7 @@ const dishes = new Map(data.dishes.map(d => [d.es, d]));
 data.dishes.forEach(d => addEntry({ es: d.order, en: d.order[0] === '¿' ? `Do you have ${d.es}?` : `I'll have the ${d.es}, please` }, 'restaurant'));
 
 const KEY = 'voluta';
-const S = Object.assign({ lists: [{ id: 'l1', name: 'Favorites', items: [] }], done: {}, talks: {}, price: {}, set: {} }, read());
+const S = Object.assign({ lists: [{ id: 'l1', name: 'Favorites', items: [] }], done: {}, talks: {}, price: {}, menus: [], set: {} }, read());
 S.set = Object.assign({ voice: 'b', style: 'caps', level: 'forgiving', help: true }, S.set);
 function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('This phone is out of space, so that was not saved.'); } }
@@ -55,7 +58,7 @@ function render(keep) {
   closeDetail(true); speech.cancel();
   const [a, b] = route;
   $('#tabs').innerHTML = TABS.map(([id, ic, t]) => `<button data-go="${id}" ${(id || 's') === (a || 's') || (id === '' && a === 's') || (id === 'practice' && ['talks', 'price'].includes(a)) || (id === 'find' && a === 'menu') ? 'aria-current="page"' : ''}>${icon(ic)}${t}</button>`).join('');
-  const f = { s: situation, lists: b ? oneList : lists, find, practice: b ? practice : decks, talks: b ? talk : talks, price, menu }[a] || home;
+  const f = { s: situation, lists: b ? oneList : lists, find, practice: b ? practice : decks, talks: b ? talk : talks, price, menu: b === 'guide' ? guide : b ? oneMenu : menu }[a] || home;
   f(b, route[2]);
   scrollTo(0, keep ? y : scroll[path] || 0); shown = path;
 }
@@ -93,7 +96,7 @@ function situation(id) {
 function extras(c) {
   const t = data.talks.filter(x => x.art === c.id), menu = ['restaurant', 'street'].includes(c.id);
   if (!t.length && !menu) return '';
-  return `<div class="extras">${t.map(x => `<button data-go="talks/${x.id}">${icon('chats-circle')}<span><b>Rehearse it</b>${esc(x.name)}</span></button>`).join('')}${menu ? `<button data-go="menu">${icon('pepper')}<span><b>Menu decoder</b>What a dish is and how to order it</span></button>` : ''}</div>`;
+  return `<div class="extras">${t.map(x => `<button data-go="talks/${x.id}">${icon('chats-circle')}<span><b>Rehearse it</b>${esc(x.name)}</span></button>`).join('')}${menu ? `<button data-go="menu">${icon('pepper')}<span><b>Read a menu</b>Photograph it and see every dish explained</span></button>` : ''}</div>`;
 }
 
 // ---------- lists ----------
@@ -144,7 +147,7 @@ function hits() {
   if (!q.trim()) {
     const g = data.words.find(x => x.name === group);
     el.innerHTML = g ? `<div class="top" style="margin:18px 0 4px"><button class="round f" data-group="" aria-label="Back to topics">${icon('caret-left')}</button><h2 style="font-size:24px">${esc(g.name)}</h2></div>${g.items.map(row).join('')}`
-      : `<p class="note">${entries.size.toLocaleString('en-US')} words and phrases, all offline.</p><button class="feature" data-go="menu" style="background:#2a4bd7;color:#fff"><span><b>Menu decoder</b>${data.dishes.length} dishes: what's in them and how hot</span><img src="art/menu.svg" alt=""></button><p class="note">Or browse words by topic:</p><div class="chips">${data.words.map(x => `<button data-group="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>`;
+      : `<p class="note">${entries.size.toLocaleString('en-US')} words and phrases, all offline.</p><button class="feature" data-go="menu" style="background:#2a4bd7;color:#fff"><span><b>Read a menu</b>Photograph it and see every dish explained</span><img src="art/menu.svg" alt=""></button><p class="note">Or browse words by topic:</p><div class="chips">${data.words.map(x => `<button data-group="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>`;
     return;
   }
   const ds = findDishes(q).slice(0, 3), dish = ds.length ? `<h2 class="sec">On the menu</h2>${ds.map(dishRow).join('')}` : '';
@@ -154,7 +157,7 @@ function hits() {
     + `<p class="note">With signal, you can <a href="https://translate.google.com/?sl=auto&tl=es&op=translate&text=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--say)">check Google Translate</a>, then save the answer to one of your lists.</p>`;
 }
 
-// ---------- menu decoder ----------
+// ---------- dish guide (offline) ----------
 let mq = '', mg = '', mf = new Set();
 const NEAR = (a, b) => { const g = x => { const o = []; for (let i = 0; i < x.length - 1; i++) o.push(x.slice(i, i + 2)); return o; }, A = g(a), B = g(b); let n = 0; const p = [...B]; A.forEach(x => { const i = p.indexOf(x); if (i >= 0) { p.splice(i, 1); n++; } }); return 2 * n / (A.length + B.length || 1); };
 function findDishes(q) {
@@ -165,8 +168,8 @@ const HEAT = ['Not spicy', 'A little heat', 'Spicy', 'Very spicy'];
 const heat = d => `<span class="heat" role="img" aria-label="${HEAT[d.heat]}">${d.heat ? icon('pepper').repeat(d.heat) : ''}</span>`;
 const dishRow = d => `<div class="row" data-es="${esc(d.es)}"><button class="t" data-dish="${esc(d.es)}"><span class="es" lang="es-MX">${esc(d.es)} ${heat(d)}</span><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span></button><button class="round" data-play="${esc(d.es)}" aria-label="Listen to ${esc(d.es)}">${icon('speaker-high')}</button></div>`;
 const FILTERS = [['mild', 'Not spicy', d => d.heat === 0], ['veg', 'Vegetarian', d => d.has.includes('vegetarian')], ['nopork', 'No pork', d => !d.has.some(x => ['pork', 'lard'].includes(x))], ['nosea', 'No seafood', d => !d.has.some(x => ['fish', 'shellfish'].includes(x))]];
-function menu() {
-  view.innerHTML = `<div class="top"><button class="round f" data-act="up" aria-label="Back">${icon('caret-left')}</button><h1>Menu decoder</h1></div><div class="find">${icon('magnifying-glass')}<input id="mq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a dish" aria-label="Dish name" value="${esc(mq)}"><button class="round" data-act="mclear" aria-label="Clear">${icon('x')}</button></div><div id="dishes"></div>`;
+function guide() {
+  view.innerHTML = `<div class="top"><button class="round f" data-act="up" aria-label="Back">${icon('caret-left')}</button><h1>Dish guide</h1></div><div class="find">${icon('magnifying-glass')}<input id="mq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a dish" aria-label="Dish name" value="${esc(mq)}"><button class="round" data-act="mclear" aria-label="Clear">${icon('x')}</button></div><div id="dishes"></div>`;
   $('#mq').addEventListener('input', e => { mq = e.target.value; drawMenu(); }); drawMenu();
 }
 function drawMenu() {
@@ -177,13 +180,98 @@ function drawMenu() {
 }
 function openDish(name) {
   const d = dishes.get(name), order = entries.get(d.order);
-  showDetail(order, `<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span>
-  <p class="facts"><span>${d.heat ? heat(d) : ''}${HEAT[d.heat]}</span>${d.has.map(x => `<span>${esc(x[0].toUpperCase() + x.slice(1))}</span>`).join('')}</p>
+  showDetail(order, `${hero(d)}<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span>
   <div class="acts" data-say="${esc(d.es)}"><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
-  <h2>${d.order[0] === '¿' ? 'Ask for it' : 'Order it'}</h2><p class="es" style="font-size:22px;font-weight:600;margin-top:10px" lang="es-MX">${esc(order.es)}</p><span class="ph">${ph(order.es)}</span>
-  <div class="acts" data-say="${esc(order.es)}"><button class="btn main" data-act="say">${icon('microphone')}Say it</button><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
-  <h2>Before you order</h2>${['¿Es muy picoso?', '¿Qué trae este platillo?', '¿Esto lleva lácteos?'].map(e => row(entries.get(e))).join('')}`, name);
+  <h2>Likely ingredients</h2><p class="facts">${d.made.map(x => `<span>${esc(caps(x))}</span>`).join('')}<span>${d.heat ? heat(d) : ''}${HEAT[d.heat]}</span></p>
+  ${orderBox(order)}`, name, () => openDish(name)); fillHero();
 }
+
+// ---------- menus from a photo ----------
+// S.menus: [{ id, at, pics, part, dishes: [{ es, price, section, dish, near, en, note, printed }] }] (see lib/menu.js). Photos live in lib/photos.js.
+let job = null, understand = null;
+const when = t => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const count = n => `${n} ${n === 1 ? 'dish' : 'dishes'}`;
+const WHY = { nomodel: ['The menu reader is still downloading', 'It needs wifi once, then works offline. Your photo is kept.'], other: ['That photo could not be read', 'Try again, or take a new photo.'] };
+function menu() {
+  view.innerHTML = `<div class="top"><button class="round f" data-act="up" aria-label="Back">${icon('caret-left')}</button><h1>Read a menu</h1></div>
+  <div class="snap"><img src="art/menu.svg" alt=""><div><p>Photograph the menu and see every dish on it: what it is, what's likely in it, and what it may look like.</p>
+  <div class="stack"><label class="btn main">${icon('camera')}Take a photo<input type="file" accept="image/*" capture="environment" data-pics></label><label class="btn">${icon('images')}Choose photos<input type="file" accept="image/*" multiple data-pics></label></div><p class="note">Works offline. Hold the phone flat over the menu, fill the screen and avoid glare.</p></div></div>
+  ${S.menus.length ? `<h2 class="sec">Your menus</h2>${S.menus.map(m => `<button class="list" data-go="menu/${m.id}"><img data-pic="menu:${m.id}:0" src="art/menu.svg" alt=""><span><b>${count(m.dishes.length)}</b>${when(m.at)}</span>${icon('caret-right')}</button>`).join('')}` : ''}
+  <button class="list" data-go="menu/guide" style="margin-top:20px;border:0"><span><b>Dish guide</b>Look up ${data.dishes.length} dishes by name</span>${icon('caret-right')}</button>`;
+  pics(view); ocr.warm().catch(() => {});
+}
+const pics = el => el.querySelectorAll('img[data-pic]').forEach(async i => { const p = await photos.saved(i.dataset.pic).catch(() => null); if (p) i.src = p.src; });
+async function takePics(files) {
+  files = files.slice(0, 6); if (!files.length) return;
+  const m = { id: 'm' + Date.now().toString(36), at: Date.now(), pics: files.length, dishes: [] };
+  toast('Opening the photo…', 0);
+  try { for (const [i, f] of files.entries()) await photos.keep(`menu:${m.id}:${i}`, await photos.shrink(f)); }
+  catch (e) { console.error(e); dropPics(m); return toast('That photo could not be opened. Choose a different one.', 4000); }
+  $('#toast').classList.remove('on');
+  S.menus.unshift(m); for (const old of S.menus.splice(20)) dropPics(old);
+  save(); go('menu/' + m.id); readMenu(m);
+}
+const dropPics = m => { for (let i = 0; i < m.pics; i++) photos.drop(`menu:${m.id}:${i}`); };
+async function readMenu(m) {
+  if (job === m) return; job = m; m.dishes = []; m.part = 'other'; save(); drawFound(m);
+  try {
+    understand ||= maker(data);
+    for (let i = 0; i < m.pics; i++) {
+      const { src } = await photos.saved(`menu:${m.id}:${i}`), blob = await (await fetch(src)).blob();
+      for (const d of understand(await ocr.lines(blob))) if (!m.dishes.some(x => x.es === d.es && x.price === d.price)) m.dishes.push(d);
+      if (i < m.pics - 1) drawFound(m);
+    }
+    delete m.part;
+  } catch (e) { console.warn(e); m.part = WHY[e.message] ? e.message : 'other'; }
+  if (job === m) job = null; save(); drawFound(m);
+}
+const menuById = id => S.menus.find(m => m.id === id);
+function oneMenu(id) {
+  const m = menuById(id); if (!m) return go('menu');
+  view.innerHTML = `<div class="top"><button class="round f" data-act="menus" aria-label="Back to menus">${icon('caret-left')}</button><h1>The menu</h1><button class="round" data-act="dropmenu" aria-label="Delete this menu">${icon('trash')}</button></div>
+  <div class="pages">${Array.from({ length: m.pics }, (_, i) => `<button data-page="menu:${m.id}:${i}" aria-label="See your photo${m.pics > 1 ? ' ' + (i + 1) : ''}"><img data-pic="menu:${m.id}:${i}" alt=""></button>`).join('')}<p id="count" role="status"></p></div><div id="found"></div>`;
+  pics(view); drawFound(m);
+}
+const caps = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const plate = k => k ? `<span class="plate" data-photo="${esc(k.es)}"><img src="art/menu.svg" alt=""></span>` : '';
+// What to say about a line: the list's description, or a word-by-word reading when the dish isn't on the list.
+function about(d) {
+  const k = dishes.get(d.dish), n = dishes.get(d.near), printed = d.printed.filter(x => !k?.made.some(y => y.includes(x)));
+  return { k, what: k ? k.en : n ? `Comes with ${n.es}: ${n.en[0].toLowerCase() + n.en.slice(1)}` : '', gloss: d.en ? caps(d.en) : k ? '' : 'A house name I don\'t know', has: [...printed, ...(k?.made || [])] };
+}
+const scanRow = (d, i) => {
+  const { k, what, gloss, has } = about(d);
+  return `<div class="row dish" data-es="${esc(d.es)}"><button class="t" data-scan="${i}">${plate(k)}<span class="es" lang="es-MX">${esc(d.es)} ${k ? heat(k) : ''}</span><span class="ph">${ph(d.es)}</span>${d.price ? `<span class="cost">$${esc(d.price)}</span>` : ''}${gloss ? `<span class="what">${k ? '' : '<b>Word by word:</b> '}${esc(gloss)}</span>` : ''}${what ? `<span class="what">${esc(what)}</span>` : ''}${has.length ? `<span class="has"><b>${k ? 'Likely in it' : 'Named on the menu'}:</b> ${esc(has.join(', '))}</span>` : ''}</button></div>`;
+};
+function drawFound(m) {
+  if (route[0] !== 'menu' || route[1] !== m.id || !$('#found')) return;
+  const live = job === m, n = m.dishes.length, e = WHY[m.part], box = (h, p, more = '') => `<div class="res none" style="margin-top:18px"><h3>${h}</h3><p>${p}</p><div class="two">${more}<button data-act="reread">Try again</button></div></div>`;
+  $('#count').innerHTML = live ? '<b>Reading your menu…</b>This takes a few seconds.' : `<b>${count(n)}</b>${when(m.at)}`;
+  $('#found').innerHTML = m.dishes.map((d, i) => (d.section && d.section !== m.dishes[i - 1]?.section ? `<h2 class="sec">${esc(d.section)}</h2>` : '') + scanRow(d, i)).join('')
+    + (live ? '<div class="wait"><i></i><i></i></div>' : e ? box(...e) : n ? `<p class="note">Descriptions and ingredients are what's usual, and pictures show a typical version. Recipes vary, so ask if something matters.</p>` : box('No dishes found', 'Get closer, hold the phone flat over the menu and avoid glare.', '<button data-go="menu">New photo</button>'));
+  $('#found').querySelectorAll('.plate').forEach(p => watch.observe(p));
+}
+const watch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { watch.unobserve(e.target); fillPlate(e.target); } }), { rootMargin: '500px' });
+async function fillPlate(p) {
+  let f = null; try { f = await photos.dish(dishes.get(p.dataset.photo)); } catch (e) { console.warn(e); }
+  if (f) { $('img', p).src = f.src; p.classList.add('real'); }
+  return f;
+}
+const hero = k => k ? `<figure class="hero">${plate(k)}<figcaption></figcaption></figure>` : '';
+function fillHero() {
+  const p = $('.hero .plate', detail); if (p) fillPlate(p).then(f => { const c = p.nextElementSibling; c.innerHTML = f ? `A typical version. Photo: <a href="${esc(f.page)}" target="_blank" rel="noopener">${esc([f.by, f.lic].filter(Boolean).join(', ') || 'Wikimedia Commons')}</a>${f.page && navigator.onLine ? ' <button data-act="otherpic">Wrong dish? Try another</button>' : ''}` : navigator.onLine ? 'No example photo found.' : 'The example photo needs signal the first time.'; });
+}
+function openScan(i) {
+  const d = menuById(route[1])?.dishes[i]; if (!d) return;
+  const { k, what, gloss, has } = about(d), order = k && !d.en ? entries.get(k.order) : { es: `¿Me da ${d.es[0].toLowerCase() + d.es.slice(1)}, por favor?`, en: 'Could I have this one, please?' };
+  showDetail(order, `${hero(k)}<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span>${gloss ? `<span class="en">${esc(gloss)}</span>` : ''}${what ? `<p style="margin-top:12px;font-size:17px">${esc(what)}</p>` : ''}
+  ${d.note ? `<p class="tip"><b>The menu says:</b> <span lang="es-MX">${esc(d.note)}</span></p>` : ''}
+  <h2>${k ? 'Likely ingredients' : 'Named on the menu'}</h2><p class="facts">${has.map(x => `<span>${esc(caps(x))}</span>`).join('') || '<span>Nothing listed</span>'}${k ? `<span>${k.heat ? heat(k) : ''}${HEAT[k.heat]}</span>` : ''}</p>
+  ${orderBox(order)}`, d.es, () => openScan(i)); fillHero();
+}
+const orderBox = order => `<h2>${order.es.startsWith('¿Tiene') ? 'Ask for it' : 'Order it'}</h2><p class="es" style="font-size:22px;font-weight:600;margin-top:10px" lang="es-MX">${esc(order.es)}</p><span class="ph">${ph(order.es)}</span>
+  <div class="acts" data-say="${esc(order.es)}"><button class="btn main" data-act="say">${icon('microphone')}Say it</button><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
+  <h2>Before you order</h2>${['¿Es muy picoso?', '¿Qué trae este platillo?', '¿Esto lleva lácteos?'].map(e => row(entries.get(e))).join('')}`;
 
 // ---------- conversations ----------
 let tk = null;
@@ -303,9 +391,9 @@ function swapTo(k, n) {
   const y = [...detail.querySelectorAll('.chips')].map(c => c.scrollLeft), es = pick(cur, p).es; speech.cancel(); openDetail(es);
   detail.querySelectorAll('.chips').forEach((c, j) => { c.scrollLeft = y[j]; }); $(`.chips [data-swap="${k}"][aria-pressed=true]`, detail)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); play(es);
 }
-let dishOpen = null;
-function showDetail(item, html, mark) {
-  const was = !detail.hidden, es = item.es; cur = item; dishOpen = dishes.has(mark) ? mark : null;
+let redo = null;
+function showDetail(item, html, mark, again) {
+  const was = !detail.hidden, es = item.es; cur = item; redo = again;
   const saved = S.lists.some(l => l.items.some(i => i.es === es));
   detail.innerHTML = `<div class="bar2"><button class="round" data-act="close" aria-label="Close">${icon('x')}</button><span><button class="round" data-act="show" aria-label="Show it full screen">${icon('arrows-out')}</button><button class="round" data-act="keep" aria-label="Save to a list">${icon(saved ? 'bookmark-simple-fill' : 'bookmark-simple')}</button></span></div>${html}`;
   detail.hidden = false; if (!was) detail.scrollTop = 0; document.body.classList.add('split');
@@ -313,7 +401,7 @@ function showDetail(item, html, mark) {
   document.querySelectorAll('#view .row').forEach(r => r.classList.toggle('on', r.dataset.es === mark || r.dataset.es === es));
   if (offline.state.done || offline.has('model')) speech.warm().catch(() => {});
 }
-const reopen = es => dishOpen ? openDish(dishOpen) : openDetail(es);
+const reopen = es => redo ? redo() : openDetail(es);
 function closeDetail(silent) {
   if (detail.hidden) return; speech.cancel(); detail.hidden = true; cur = null; document.body.classList.remove('split');
   document.querySelectorAll('.row.on').forEach(r => r.classList.remove('on'));
@@ -378,7 +466,7 @@ function settings() {
   <p class="set">Phonetics</p>${o('style', Object.entries(STYLES).map(([k, v]) => [k, v.label]))}
   <p class="set">Speaking check</p>${o('level', [['forgiving', 'Forgiving'], ['strict', 'Strict']])}
   <p class="set">Offline</p><p class="note" style="margin-top:4px">${offline.state.done ? 'Everything is saved on this phone.' : 'Still saving. Keep the app open on wifi.'}</p>
-  <p class="note">Your lists, progress and recordings never leave this phone.</p><div class="stack"><button class="btn dark" data-act="shut">Done</button></div>`);
+<p class="note">Your lists, progress, recordings and menu photos never leave this phone. Dish names go to Wikimedia Commons to find example pictures.</p><div class="stack"><button class="btn dark" data-act="shut">Done</button></div>`);
 }
 
 // ---------- one click handler for everything ----------
@@ -393,7 +481,7 @@ const A = {
   makelist: () => {
     const name = $('#name').value.trim(); if (!name) return $('#name').focus();
     const l = { id: 'l' + Date.now().toString(36), name, items: [] }; if (cur) l.items.push({ es: cur.es, en: cur.en, ...(cur.tip && { tip: cur.tip }) });
-    S.lists.push(l); save(); closeDialog(); if (cur) { toast(`Saved to ${esc(name)}`); openDetail(cur.es); } else go('lists/' + l.id);
+    S.lists.push(l); save(); closeDialog(); if (cur) { toast(`Saved to ${esc(name)}`); reopen(cur.es); } else go('lists/' + l.id);
   },
   editlist: () => nameDialog('Edit list', listById(route[1]).name, 'renamelist', `<button class="btn" data-act="droplist" style="color:var(--red)">${icon('trash')}Delete list</button>`),
   renamelist: () => { const n = $('#name').value.trim(); if (!n) return; listById(route[1]).name = n; save(); closeDialog(); render(true); },
@@ -410,28 +498,37 @@ const A = {
   hearthem: b => play(tk.t.turns[tk.at].hear.es, false, b, other()), skipturn: () => { speech.cancel(); nextTurn(false, tk.t.turns[tk.at].say[0]); },
   retalk: () => { S.set.help = false; save(); const { t } = tk; tk = null; talk(t.id); },
   pagain: b => play(pr.items[pr.at].es, false, b, pr.voice), pslow: b => play(pr.items[pr.at].es, true, b, pr.voice), pnext: () => { pr.at++; newPrice(); scrollTo(0, 0); }, reprice: () => price(pr.lv.id),
+  otherpic: async b => { const k = $('.hero .plate', detail).dataset.photo; b.disabled = true; try { await photos.other(dishes.get(k)); } catch { return toast('No signal, or no other photo right now.'); } document.querySelectorAll('.plate').forEach(p => { if (p.dataset.photo === k) fillPlate(p); }); fillHero(); },
+  menus: () => go('menu'), reread: () => readMenu(menuById(route[1])),
+  dropmenu: () => {
+    const i = S.menus.findIndex(m => m.id === route[1]), [m] = S.menus.splice(i, 1); save(); go('menu');
+    const t = setTimeout(() => dropPics(m), 7500); toast('Menu deleted <button data-act="undo">Undo</button>', 7000); A.undo = () => { clearTimeout(t); S.menus.splice(i, 0, m); save(); toast('Menu restored'); render(); };
+  },
   up: () => history.length > 1 ? history.back() : go('find'), mclear: () => { mq = ''; drawMenu(); $('#mq').value = ''; $('#mq').focus(); },
 };
 document.addEventListener('click', e => {
   if (e.target === dialog) return closeDialog();
-  const b = e.target.closest('[data-go],[data-swap],[data-dish],[data-price],[data-filter],[data-dgroup],[data-open],[data-play],[data-act],[data-part],[data-group],[data-toggle],[data-set]');
+  const b = e.target.closest('[data-go],[data-swap],[data-dish],[data-scan],[data-page],[data-price],[data-filter],[data-dgroup],[data-open],[data-play],[data-act],[data-part],[data-group],[data-toggle],[data-set]');
   if (!b) { if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(e.target)) closeDetail(); return; }
   if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(b) && !b.closest('#toast')) return closeDetail();
   const d = b.dataset;
   if ('go' in d) { if (location.hash.replace(/^#\/?/, '') === d.go) render(); else go(d.go); }
-  else if (d.swap) swapTo(+d.swap, d.n); else if (d.dish) openDish(d.dish);
+  else if (d.swap) swapTo(+d.swap, d.n); else if (d.dish) openDish(d.dish); else if (d.scan) openScan(+d.scan);
+  else if (d.page) photos.saved(d.page).then(p => { if (p) { dialog.innerHTML = `<button class="look" data-act="shut" aria-label="Close"><img src="${p.src}" alt="Your menu photo"></button>`; dialog.hidden = false; } });
   else if (d.price) { pr.got = +d.price; pr.res[pr.at] = pr.got === pr.items[pr.at].n; navigator.vibrate?.(pr.res[pr.at] ? [40, 60, 40] : 120); drawPrice(); }
   else if (d.filter) { mf.has(d.filter) ? mf.delete(d.filter) : mf.add(d.filter); drawMenu(); } else if ('dgroup' in d) { const x = b.parentElement.scrollLeft; mg = d.dgroup; drawMenu(); $('.slide').scrollLeft = x; }
   else if (d.open) openDetail(d.open); else if (d.play) play(d.play, false, b);
   else if (d.part) { part[route[1]] = d.part; const top = $('.seg').offsetTop; render(true); if (scrollY > top) scrollTo(0, top); }
   else if ('group' in d) { group = d.group || null; hits(); scrollTo(0, 0); }
   else if (d.toggle) { const l = listById(d.toggle), i = l.items.findIndex(x => x.es === cur.es); if (i >= 0) l.items.splice(i, 1); else l.items.push({ es: cur.es, en: cur.en, ...(cur.tip && { tip: cur.tip }) }); save(); keepDialog(); }
-  else if (d.set) { const [k, v] = d.set.split(':'); S.set[k] = v; save(); settings(); if (k === 'voice') play('Buenos días'); if (k === 'style') { const es = cur?.es; render(true); if (es) openDetail(es); } }
+  else if (d.set) { const [k, v] = d.set.split(':'); S.set[k] = v; save(); settings(); if (k === 'voice') play('Buenos días'); if (k === 'style') { const es = cur?.es, f = redo; render(true); if (es) f ? f() : openDetail(es); } }
   else if (d.act === 'shut') { const es = cur?.es; closeDialog(); if (es && !detail.hidden) { const r = $('.res', detail); if (!r) reopen(es); else $('[data-act=keep]', detail).innerHTML = icon(S.lists.some(l => l.items.some(i => i.es === es)) ? 'bookmark-simple-fill' : 'bookmark-simple'); } if (route[0] === 'lists') { const y = es; render(true); if (y) openDetail(y); } }
   else A[d.act]?.(b);
 });
+document.addEventListener('change', e => { if ('pics' in e.target.dataset) { const f = [...e.target.files]; e.target.value = ''; takePics(f); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!dialog.hidden) closeDialog(); else closeDetail(); } if (e.key === 'Enter' && e.target.id === 'name') $('.box .btn.dark').click(); if (e.key === 'Enter' && ['q', 'mq'].includes(e.target.id)) e.target.blur(); });
 
 offline.onupdate(() => toast('A new version is ready <button data-act="update">Restart</button>', 0));
 speech.setup(offline);
+offline.onchange(() => { if (offline.state.done) setTimeout(() => photos.fill(data.dishes), 4000); });
 render(); offline.start();
