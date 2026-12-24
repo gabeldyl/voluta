@@ -384,7 +384,7 @@ function drawCard() {
     return;
   }
   view.innerHTML = `${top}${dots}<div class="card"><img src="${d.art}" alt=""><p class="q">${esc(i.en)}</p>
-  ${d.open ? `<p class="es" lang="es-MX" style="font-size:25px;font-weight:700;margin-top:12px">${esc(i.es)}</p><span class="ph" style="font-size:19px">${ph(i.es)}</span>` : ''}
+  ${d.open ? `<p class="es" lang="es-MX" style="font-size:25px;font-weight:700;margin-top:12px">${esc(i.es)}</p><span class="ph">${ph(i.es)}</span>` : ''}
   <div class="acts" data-say="${esc(i.es)}" data-ctx="card"><button class="btn main" data-act="say">${icon('microphone')}Say it in Spanish</button>${d.open ? `<button class="btn" data-act="listen">${icon('speaker-high')}Listen</button>` : `<button class="btn" data-act="reveal">Show me how</button>`}<button class="btn" data-act="next">${d.res[d.at] === undefined ? 'Skip' : 'Next'}</button></div></div>`;
 }
 

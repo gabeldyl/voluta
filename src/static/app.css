@@ -39,7 +39,8 @@ main{padding:calc(env(safe-area-inset-top) + 20px) var(--g) calc(var(--tab) + en
 /* phrase rows */
 .row{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .row .t{flex:1;padding:13px 8px 13px 0;display:block}
-.row .es{font-size:20px;font-weight:600;display:block}.ph{color:var(--say);display:block;font-size:16px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}.ph b{font-weight:800}
+.row .es{font-size:20px;font-weight:600;display:block}/* The capitals make phonetics look bigger than they are, so they sit just under the description size. */
+.ph{color:var(--say);display:block;font-size:14.5px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}.ph b{font-weight:700}
 .en{color:var(--soft);display:block;font-size:15px;margin-top:2px}
 .row .round{margin-right:-8px}.row .round svg{width:26px;height:26px}.row.on{background:var(--fill);margin:0 -10px;padding:0 10px}
 .ok{display:inline-block;width:16px;height:16px;vertical-align:-1px;margin-left:6px;color:var(--jade)}.playing{color:var(--pink)}
@@ -48,7 +49,7 @@ main{padding:calc(env(safe-area-inset-top) + 20px) var(--g) calc(var(--tab) + en
 #detail[hidden],#dialog[hidden]{display:none}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 #detail .bar2{display:flex;justify-content:space-between;margin:0 -10px 4px}#detail .bar2 span{display:flex}
-#detail>.es{font-size:clamp(27px,8.4vw,36px);font-weight:700}#detail>.ph{font-size:21px;line-height:1.3;margin-top:10px}#detail>.en{font-size:18px;color:var(--ink);margin-top:10px}
+#detail>.es{font-size:clamp(27px,8.4vw,36px);font-weight:700}#detail>.ph,.card .ph{font-size:16px;margin-top:8px}#detail>.en{font-size:18px;color:var(--ink);margin-top:10px}
 .tip{background:var(--fill);border-radius:10px;padding:11px 14px;margin-top:14px;font-size:15px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .btn{min-height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:17px;background:var(--fill);padding:0 18px;text-align:center}
@@ -88,7 +89,7 @@ a{color:var(--say)}
 .mini{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--soft)}.mini svg{width:20px;height:20px}
 .chat{display:grid;gap:10px}.bub{border-radius:16px;padding:12px 15px;background:var(--fill);max-width:88%}.bub .es{font-size:20px;font-weight:600;display:block}.bub.you{justify-self:end;background:var(--jadefill);border-bottom-right-radius:4px}.bub.them{border-bottom-left-radius:4px}.bub.old{padding:8px 13px;opacity:.75}.bub.old .es{font-size:16px}.bub.old .en{font-size:14px;margin:0}
 .now{display:grid;grid-template-columns:52px 1fr 48px;gap:10px;align-items:end;margin-top:6px}.now img{width:52px;height:52px;border-radius:50%;object-fit:cover}.now .bub{max-width:none;background:#ffb31a;color:#1c1024}.now .ph,.now .en{color:#1c1024}.peek{min-height:44px;font-weight:600;text-decoration:underline}
-.opt-line{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.opt-line .t{flex:1}.opt-line b{font-weight:600;font-size:16px;color:var(--soft)}.opt-line .es{display:block;font-size:21px;font-weight:600;margin-top:2px}.opt-line .ph b{color:inherit;font:inherit;font-weight:800}
+.opt-line{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.opt-line .t{flex:1}.opt-line b{font-weight:600;font-size:16px;color:var(--soft)}.opt-line .es{display:block;font-size:21px;font-weight:600;margin-top:2px}.opt-line .ph b{color:inherit;font:inherit;font-weight:700}
 /* prices */
 .bills{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bills button{position:relative;background:var(--c);color:#1c1024;border-radius:12px;height:118px;font:700 34px var(--title);text-align:center;box-shadow:inset 0 0 0 6px var(--c),inset 0 0 0 8px #1c1024}.bills .dim{opacity:.3}.bills .right{background:#0aa57c;color:#fff;--c:#0aa57c!important}.bills .wrong{background:#e2371f;color:#fff;--c:#e2371f!important}.bills svg{position:absolute;right:16px;top:16px}
 /* lists */
