@@ -462,16 +462,6 @@ Creo que hay un error = I think there's a mistake
 En pesos, por favor = In pesos, please
 El cajero se tragó mi tarjeta = The ATM swallowed my card
 ## Numbers
-* uno = 1
-* dos = 2
-* tres = 3
-* cuatro = 4
-* cinco = 5
-* seis = 6
-* siete = 7
-* ocho = 8
-* nueve = 9
-* diez = 10
 * once = 11
 * doce = 12
 * trece = 13
