@@ -6,7 +6,7 @@ An installable Mexican Spanish phrasebook that works with no signal: pick a situ
 - `src/talks.txt`: practice conversations. `src/dishes.txt`: the offline dish guide. `src/lib/prices.js`: price ear training.
 - `src/lib/phonetics.js`: writes "KWAHN-toh KWEHS-tah". Styles and exceptions are at the top.
 - `src/lib/score.js`: how forgiving the speaking check is.
-- `src/lib/ocr.js`, `src/lib/ocr.worker.js`: read the text in a menu photo on the phone. `src/lib/menu.js`: turns that text into dishes, prices and ingredients. `src/menu-words.txt`: food words for dishes that aren't on the list. `src/lib/photos.js`, `src/photo-search.txt`: example photos of dishes.
+- `src/lib/ocr.js`, `src/lib/ocr.worker.js`: read the text in a menu photo on the phone. `src/lib/menu.js`: turns that text into dishes, prices and ingredients. `src/menu-words.txt`: food words for dishes that aren't on the list. `src/lib/photos.js`, example photos of dishes. `src/photo-picks.json`: the exact Wikimedia Commons file chosen for a dish. `src/photo-search.txt`: search words for the rest.
 - `tools/art.mjs`: draws the block prints. `PALETTE` recolours them.
 - `src/static/app.css`: the look.
 - `docs/`: the finished app, served by GitHub Pages.

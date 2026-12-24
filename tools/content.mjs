@@ -43,10 +43,11 @@ export function load() {
     const m = l.slice(1).trim().match(/^(.*?) = (.*)$/), it = { es: m[1], en: m[2] };
     if (l[0] === '<') t.turns.push({ hear: it, say: [] }); else t.turns.at(-1).say.push(it);
   }
+  const pics = JSON.parse(fs.readFileSync(new URL('photo-picks.json', root), 'utf8'));
   const seek = Object.fromEntries(fs.readFileSync(new URL('photo-search.txt', root), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')));
   const dishes = fs.readFileSync(new URL('dishes.txt', root), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => {
     const [mark, order, what, has, heat, group, made] = l.split('|').map(x => x.trim()), name = mark.replace('~', '');
-    return { es: name, order: order[0] === '¿' ? order : `Me da ${order}, por favor`, en: what, has: has.split(',').map(x => x.trim()), heat: +heat, group, made: made.split(',').map(x => x.trim()), ...(mark[0] === '~' && { gen: 1 }), ...(seek[name] && { seek: seek[name] }) };
+    return { es: name, order: order[0] === '¿' ? order : `Me da ${order}, por favor`, en: what, has: has.split(',').map(x => x.trim()), heat: +heat, group, made: made.split(',').map(x => x.trim()), ...(mark[0] === '~' && { gen: 1 }), ...(seek[name] && { seek: seek[name] }), ...(pics[name] && { pic: pics[name] }) };
   });
   const gloss = fs.readFileSync(new URL('menu-words.txt', root), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const [es, en] = l.split(' ='); return [es.replace('~', '').trim(), en.trim(), l[0] === '~' ? 0 : 1]; });
   return { cats, words, talks, dishes, gloss };
