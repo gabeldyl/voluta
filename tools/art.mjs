@@ -214,6 +214,13 @@ const art = {
     g += rot(b, 9, 100, 22);
     return g + mir(line('M26 84 C20 98 18 112 20 126 M12 76 C4 96 2 114 5 134', P.chile, 5));
   }],
+  menu: [P.blue, bg => {
+    let g = rays(100, 100, 60, '#1532a6');
+    const pod = 'M100 48 C116 50 128 60 128 78 C130 112 112 150 62 184 C58 187 54 182 57 178 C78 148 78 116 74 84 C72 62 84 48 100 48Z', cap = 'M72 70 C74 50 86 40 100 40 C116 40 128 52 130 70 C122 62 116 62 112 70 C106 60 98 60 92 70 C86 62 78 62 72 70Z';
+    const stem = 'M100 44 C98 30 104 18 118 12', chile = (c, l) => line(stem, bg, 17) + solid(pod, bg, P.ink, 10) + `<g transform="translate(100 104) scale(.86 .9) translate(-100 -104)">${path(pod, c)}</g>` + path(cut(116, 92, 44, 6, 1.45) + cut(104, 128, 34, 5, 2) + cut(84, 158, 20, 4, 2.3), P.paper) + path([[92, 90], [90, 106], [88, 122], [84, 138]].map(([x, y]) => cut(x, y, 11, 3.4, .5)).join(''), l) + solid(cap, bg, P.ink, 4) + path(cut(86, 56, 16, 4, -1) + cut(100, 52, 13, 4, 1.57) + cut(115, 57, 16, 4, 1), P.jade) + line(stem, P.ink, 9) + line(stem, P.jade, 3.4);
+    g += `<g transform="translate(212 8) scale(-.98 .98)">${rot(chile(P.marigold, P.ink), 14)}</g>` + `<g transform="translate(-26 4)">${rot(chile(P.chile, P.ink), 8)}</g>`;
+    return g + flower(158, 168, 17, P.paper, P.marigold) + flower(38, 40, 12, P.pink, P.marigold);
+  }],
   voluta: [P.pink, bg => {
     let g = rays(100, 100, 40, '#c30a66');
     let sp = ''; for (let i = 0; i <= 90; i++) { const t = i / 90, a = 2.75 + t * 1.62 * Math.PI * 2, q = 50 * (1 - t * .84); sp += `L${r1(114 + Math.cos(a) * q)} ${r1(80 + Math.sin(a) * q)}`; }

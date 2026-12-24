@@ -1,0 +1,198 @@
+# Practice conversations. Edit, then run `npm run build`.
+# @id | Title | artwork | what happens
+# < what they say = English
+# > what you say = English     (several ">" lines in a row are choices; saying any one of them moves on)
+
+@tacos | At the taco stand | street | Order, choose a salsa and pay
+< Buenas noches, ¿qué les doy? = Good evening, what can I get you?
+> Me da dos de pastor, por favor = Two al pastor, please
+> Me da tres de suadero, por favor = Three suadero, please
+< ¿Con todo? = With everything?
+> Con todo = With everything
+> Sin cebolla = No onion
+< Claro. ¿Algo de tomar? = Sure. Something to drink?
+> Dos cervezas, por favor = Two beers, please
+> Un agua mineral, por favor = A sparkling water, please
+< Aquí tienen. Ahí están las salsas. = Here you go. The salsas are over there.
+> ¿Cuál salsa pica menos? = Which salsa is less spicy?
+< La verde pica menos. = The green one is less spicy.
+> Gracias = Thank you
+< ¿Algo más? = Anything else?
+> ¿Me cobra, por favor? = Can I pay, please?
+> ¿Cuánto le debo? = How much do I owe you?
+< Son ciento cuarenta pesos. = That's a hundred and forty pesos.
+> Aquí tiene, gracias = Here you are, thank you
+> Quédese con el cambio = Keep the change
+
+@dinner | A whole dinner out | restaurant | From the door to the check
+< Buenas noches, bienvenidos. = Good evening, welcome.
+> Buenas noches = Good evening
+> Una mesa para dos, por favor = A table for two, please
+< ¿Tienen reservación? = Do you have a reservation?
+> Tenemos una reservación = We have a reservation
+> No tenemos reservación = We don't have a reservation
+< Muy bien. ¿Adentro o afuera? = Very good. Inside or outside?
+> Afuera, por favor = Outside, please
+> Adentro, por favor = Inside, please
+< Síganme, por favor. ¿Qué van a tomar? = Follow me, please. What will you have to drink?
+> Me da un agua mineral, por favor = I'll have a sparkling water, please
+> Dos margaritas, por favor = Two margaritas, please
+< Enseguida. ¿Listos para ordenar? = Right away. Ready to order?
+> ¿Qué nos recomienda? = What do you recommend?
+< El mole está muy rico. = The mole is very good.
+> ¿Es muy picoso? = Is it very spicy?
+< No, pica un poquito. = No, it's a little spicy.
+> Para mí, el mole = For me, the mole
+> Para mí, los tacos de pescado = For me, the fish tacos
+< Perfecto. ¿Todo bien? = Perfect. Is everything okay?
+> Está delicioso = It's delicious
+< ¿Van a querer postre? = Will you want dessert?
+> No, gracias. La cuenta, por favor = No, thank you. The check, please
+< Claro. ¿Efectivo o tarjeta? = Of course. Cash or card?
+> Con tarjeta, por favor = By card, please
+> En efectivo = In cash
+< ¿Gusta dejar propina? = Would you like to leave a tip?
+> Sí, el quince por ciento = Yes, fifteen percent
+
+@cafe | Morning coffee | drinks | Two coffees and the wifi
+< Buenos días, ¿qué les sirvo? = Good morning, what can I get you?
+> Dos cafés para llevar = Two coffees to go
+> Un café con leche = A coffee with milk
+< ¿Caliente o frío? = Hot or cold?
+> Caliente, por favor = Hot, please
+> Frío, por favor = Cold, please
+< ¿De qué tamaño? = What size?
+> Grande, por favor = Large, please
+> Chico, por favor = Small, please
+< ¿Quiere pan dulce? = Would you like a sweet bread?
+> Sí, uno de estos = Yes, one of these
+> No, gracias = No, thank you
+< Son noventa y cinco pesos. = That's ninety-five pesos.
+> ¿Aceptan tarjeta? = Do you take cards?
+< Sí, claro. = Yes, of course.
+> ¿Cuál es la clave del wifi? = What's the wifi password?
+
+@taxi | Taking a taxi | taxi | Agree on a fare and get there
+< Buenas tardes. ¿A dónde van? = Good afternoon. Where are you going?
+> Vamos al centro = We're going downtown
+> Al aeropuerto, por favor = To the airport, please
+< Sí, súbanse. = Yes, get in.
+> ¿Cuánto cobra? = How much do you charge?
+< Ciento veinte pesos. = A hundred and twenty pesos.
+> Está bien = That's fine
+> ¿Puede ser en cien? = Could you do a hundred?
+< Está bien. Hay mucho tráfico. = All right. There's a lot of traffic.
+> ¿Cuánto tarda en llegar? = How long does it take to get there?
+< Como media hora. = About half an hour.
+> ¿Puede poner el aire acondicionado? = Can you turn on the air conditioning?
+> No hay problema = No problem
+< Ya llegamos. ¿Aquí los dejo? = We're here. Should I drop you here?
+> Aquí está bien, gracias = Here is fine, thanks
+> En la esquina, por favor = At the corner, please
+
+@checkin | Checking in | hotel | Get your key and settle in
+< Buenas tardes, bienvenidos al hotel. = Good afternoon, welcome to the hotel.
+> Tengo una reservación = I have a reservation
+< ¿A nombre de quién? = Under what name?
+> A mi nombre. Aquí está mi pasaporte = Under my name. Here is my passport
+< Gracias. ¿Cuántas noches? = Thank you. How many nights?
+> Tres noches = Three nights
+> Cuatro noches = Four nights
+< Su cuarto está en el tercer piso. = Your room is on the third floor.
+> ¿Está incluido el desayuno? = Is breakfast included?
+< Sí, de siete a diez. = Yes, from seven to ten.
+> ¿Cuál es la contraseña del wifi? = What's the wifi password?
+< Está en esta tarjeta. Aquí tiene su llave. = It's on this card. Here is your key.
+> Muchas gracias = Thank you very much
+< ¿Necesitan ayuda con las maletas? = Do you need help with your bags?
+> Sí, por favor = Yes, please
+> No, gracias = No, thank you
+
+@surf | Your surf lesson | surf | Meet the instructor and catch a wave
+< ¡Buenos días! ¿Listos para surfear? = Good morning! Ready to surf?
+> ¡Sí, vámonos! = Yes, let's go!
+< ¿Han surfeado antes? = Have you surfed before?
+> Nunca hemos surfeado = We've never surfed
+> Somos principiantes = We're beginners
+< No hay problema. ¿Saben nadar? = No problem. Do you know how to swim?
+> Sí, sabemos nadar = Yes, we know how to swim
+> Un poquito = A little
+< Muy bien. Acuéstate en la tabla. = Very good. Lie down on the board.
+> ¿Así está bien? = Is this right?
+< Sí, perfecto. Cuando te diga, ¡rema! = Yes, perfect. When I tell you, paddle!
+> ¿Cuándo me paro? = When do I stand up?
+< Cuando yo grite: ¡párate! = When I shout: stand up!
+> Entendido = Got it
+> ¿Me puede empujar? = Can you push me?
+< ¡Rema, rema! ¡Párate! = Paddle, paddle! Stand up!
+> ¡Lo logré! = I did it!
+< ¡Muy bien! ¿Otra vez? = Very good! Again?
+> Otra vez, por favor = Again, please
+> Necesito descansar = I need to rest
+
+@market | Bargaining at the market | shopping | Ask, compare and settle on a price
+< Pásele, pregunte sin compromiso. = Come in, ask away, no obligation.
+> Buenas tardes = Good afternoon
+> Sólo estoy viendo, gracias = I'm just looking, thanks
+< ¿Qué buscaba? = What were you looking for?
+> Estoy buscando un regalo = I'm looking for a gift
+< Mire, este está muy bonito. = Look, this one is very pretty.
+> ¿Está hecho a mano? = Is it handmade?
+< Sí, lo hace mi familia. = Yes, my family makes it.
+> Es hermoso. ¿Cuánto cuesta? = It's gorgeous. How much does it cost?
+> ¿Cuánto cuesta este? = How much is this one?
+< Trescientos cincuenta pesos. = Three hundred and fifty pesos.
+> ¿Me hace un descuento si llevo dos? = Will you give me a discount if I take two?
+> Es un poco caro para mí = It's a little expensive for me
+< Se lo dejo en trescientos. = I'll let you have it for three hundred.
+> Me lo llevo = I'll take it
+> Lo voy a pensar, gracias = I'll think about it, thanks
+
+@museum | A museum visit | museum | Tickets, bags and photos
+< Buenos días. ¿Cuántos boletos? = Good morning. How many tickets?
+> Dos boletos, por favor = Two tickets, please
+< Son doscientos pesos. ¿Son estudiantes? = That's two hundred pesos. Are you students?
+> No, somos turistas = No, we're tourists
+< Muy bien. Aquí tienen. = Very good. Here you go.
+> ¿Hay visitas guiadas en inglés? = Are there guided tours in English?
+> ¿A qué hora empieza la visita? = What time does the tour start?
+< Sí, a las once. = Yes, at eleven.
+> ¿Dónde puedo dejar mi mochila? = Where can I leave my backpack?
+< En paquetería, a la derecha. = At the bag check, on the right.
+> ¿Se pueden tomar fotos? = Are photos allowed?
+< Sí, pero sin flash. = Yes, but no flash.
+> Gracias, muy amable = Thank you, very kind
+
+@pharmacy | At the pharmacy | health | Explain what hurts and get help
+< Buenas noches, ¿en qué le puedo ayudar? = Good evening, how can I help you?
+> Me siento mal = I feel sick
+> ¿Tiene algo para el dolor de estómago? = Do you have something for a stomachache?
+< ¿Qué le duele? = What hurts?
+> Me duele el estómago = My stomach hurts
+< ¿Desde cuándo? = Since when?
+> Desde ayer = Since yesterday
+> Desde esta mañana = Since this morning
+< ¿Tiene fiebre? = Do you have a fever?
+> No, pero tengo náuseas = No, but I feel nauseous
+> No = No
+< ¿Es alérgico a algo? = Are you allergic to anything?
+> No, a nada = No, nothing
+< Tome esto, una cada ocho horas. = Take this, one every eight hours.
+> ¿Me lo puede escribir? = Can you write it down for me?
+> ¿Cuánto cuesta? = How much does it cost?
+
+@arrival | Landing in Mexico | airport | Immigration and a taxi
+< Buenas tardes. Pasaporte, por favor. = Good afternoon. Passport, please.
+> Aquí está mi pasaporte = Here is my passport
+< ¿Cuál es el motivo de su viaje? = What's the purpose of your trip?
+> Venimos de vacaciones = We're here on vacation
+< ¿Cuántos días se quedan? = How many days are you staying?
+> Nos quedamos una semana = We're staying a week
+> Nos quedamos diez días = We're staying ten days
+< ¿Dónde se van a hospedar? = Where will you be staying?
+> En un hotel en la Ciudad de México = At a hotel in Mexico City
+< Muy bien. Bienvenidos a México. = Very good. Welcome to Mexico.
+> Muchas gracias = Thank you very much
+< Pase por aquí. = Come through here.
+> ¿Dónde se recogen las maletas? = Where do we pick up our bags?
+> ¿Dónde tomo un taxi autorizado? = Where do I get an authorized taxi?

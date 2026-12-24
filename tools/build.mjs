@@ -5,23 +5,25 @@ import { load, allSpanish } from './content.mjs'; import { render, grounds } fro
 const [wavs, model, npm] = process.argv.slice(2), out = 'docs', hash = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 10);
 fs.mkdirSync(out + '/art', { recursive: true }); fs.mkdirSync(out + '/lib', { recursive: true });
 const w = (f, d) => fs.writeFileSync(path.join(out, f), d);
-const { cats, words } = load(); cats.forEach(c => { c.color = grounds[c.id]; });
-w('data.json', JSON.stringify({ cats, words }));
+const all = load(), { cats, words, talks, dishes } = all; cats.forEach(c => { c.color = grounds[c.id]; });
+w('data.json', JSON.stringify({ cats, words, talks, dishes }));
 for (const k in grounds) w(`art/${k}.svg`, render(k));
 for (const f of fs.readdirSync('src/static')) fs.copyFileSync('src/static/' + f, `${out}/${f}`);
 for (const f of ['app.js', 'icons.js', 'vosk.js']) if (fs.existsSync('src/' + f)) fs.copyFileSync('src/' + f, `${out}/${f}`);
 for (const f of fs.readdirSync('src/lib')) fs.copyFileSync('src/lib/' + f, `${out}/lib/${f}`);
 const files = fs.existsSync(out + '/files.json') ? JSON.parse(fs.readFileSync(out + '/files.json')) : {};
 const big = (key, name, ext, type, buf) => { const url = `${name}-${hash(buf)}.${ext}`; if (files[key] && files[key].url !== url) fs.rmSync(`${out}/${files[key].url}`, { force: true }); w(url, buf); files[key] = { url, size: buf.length, type }; };
+// Recordings go in an "extra" pack beside the first one, so phones only download what is new.
 if (wavs) for (const [k, dir] of [['b', 'claude-high'], ['a', 'ald-medium']]) {
-  const at = {}, parts = []; let o = 0;
-  for (const t of allSpanish({ cats, words })) { const b = fs.readFileSync(`${wavs}/${dir}/${crypto.createHash('sha1').update(t).digest('hex').slice(0, 12)}.mp3`); at[t] = [o, b.length]; parts.push(b); o += b.length; }
-  big('voice-' + k, 'voice-' + k, 'bin', 'application/octet-stream', Buffer.concat(parts)); w(`voice-${k}.json`, JSON.stringify(at));
+  const old = JSON.parse(fs.readFileSync(`${out}/voice-${k}.json`)), at = {}, parts = []; let o = 0;
+  for (const t of allSpanish(all)) { if (t in old) continue; const b = fs.readFileSync(`${wavs}/${dir}/${crypto.createHash('sha1').update(t).digest('hex').slice(0, 12)}.mp3`); at[t] = [o, b.length]; parts.push(b); o += b.length; }
+  big('extra-' + k, 'extra-' + k, 'bin', 'application/octet-stream', Buffer.concat(parts)); w(`extra-${k}.json`, JSON.stringify(at));
 }
 if (model) big('model', 'model', 'tar.gz', 'application/gzip', fs.readFileSync(model));
 if (npm) for (const f of ['vosk.wasm', 'vosk.worker.js']) fs.copyFileSync(`${npm}/@lichess-org/vosk-browser/dist/${f}`, `${out}/${f}`);
 w('files.json', JSON.stringify(files)); w('.nojekyll', '');
-const missing = allSpanish({ cats, words }).filter(t => !(t in JSON.parse(fs.readFileSync(out + '/voice-b.json')))); if (missing.length) console.warn('No recording yet for:', missing);
+const known = Object.assign({}, ...['voice-b', 'extra-b'].map(f => fs.existsSync(`${out}/${f}.json`) ? JSON.parse(fs.readFileSync(`${out}/${f}.json`)) : {}));
+const missing = allSpanish(all).filter(t => !(t in known)); if (missing.length) console.warn('No recording yet for:', missing);
 const bigs = new Set(Object.values(files).map(f => f.url)), list = [], h = crypto.createHash('sha256');
 const walk = d => fs.readdirSync(d).sort().forEach(f => { const p = path.join(d, f), r = path.relative(out, p); if (fs.statSync(p).isDirectory()) return walk(p); if (bigs.has(f) || f === 'sw.js' || f === '.nojekyll') return; list.push(r); h.update(r).update(fs.readFileSync(p)); }); walk(out);
 w('sw.js', fs.readFileSync('src/sw.template.js', 'utf8').replace('__VERSION__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(['./', ...list])));

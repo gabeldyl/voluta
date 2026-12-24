@@ -3,6 +3,7 @@
 # ## Section name
 # Spanish = English ; optional tip
 # < Spanish = English        something you may HEAR back
+# {dos|tres} = {two|three}  words that can be swapped; both sides list them in the same order
 # * Spanish = English        a single useful word
 # > Spanish = English        a likely reply to the phrase right above it
 
@@ -106,7 +107,7 @@ Nos vemos mañana = See you tomorrow
 
 @restaurant | Restaurant | fork-knife | red | Getting a table, ordering, paying
 ## Getting a table
-Una mesa para dos, por favor = A table for two, please
+Una mesa para {dos|tres|cuatro|cinco|seis}, por favor = A table for {two|three|four|five|six}, please
 > ¿Adentro o afuera? = Inside or outside?
 > ¿Tienen reservación? = Do you have a reservation?
 > Síganme, por favor = Follow me, please
@@ -120,8 +121,8 @@ Tenemos una reservación = We have a reservation
 ¿Qué nos recomienda? = What do you recommend?
 ¿Cuál es la especialidad de la casa? = What's the house specialty?
 ¿Qué es esto? = What is this?
-Para mí, los tacos de pescado = For me, the fish tacos
-Me da un agua mineral, por favor = I'll have a sparkling water, please ; "Me da" is the normal, polite way to order.
+Para mí, {los tacos de pescado|el pollo|el pescado|la ensalada|la sopa|las enchiladas|el mole} = For me, {the fish tacos|the chicken|the fish|the salad|the soup|the enchiladas|the mole}
+Me da {un agua mineral|una cerveza|un refresco|una limonada|un café|un jugo|una copa de vino}, por favor = I'll have {a sparkling water|a beer|a soda|a limeade|a coffee|a juice|a glass of wine}, please ; "Me da" is the normal, polite way to order.
 Vamos a compartir = We're going to share
 Todavía no estamos listos = We're not ready yet
 Ya estamos listos para pedir = We're ready to order
@@ -135,9 +136,7 @@ Con la salsa aparte, por favor = With the salsa on the side, please
 Lo mismo para mí = The same for me
 Término medio, por favor = Medium, please ; For steak.
 ## Food needs
-Tengo alergia a los cacahuates = I'm allergic to peanuts
-Tengo alergia a los mariscos = I'm allergic to shellfish
-Tengo alergia a las nueces = I'm allergic to nuts
+Tengo alergia {a los cacahuates|a los mariscos|a las nueces|a la leche|al huevo|al gluten} = I'm allergic to {peanuts|shellfish|nuts|milk|egg|gluten}
 ¿Esto tiene gluten? = Does this have gluten?
 ¿Esto lleva lácteos? = Does this have dairy?
 No como carne = I don't eat meat
@@ -146,8 +145,8 @@ No como carne = I don't eat meat
 ## During the meal
 Está delicioso = It's delicious
 ¿Nos trae más tortillas? = Could you bring us more tortillas?
-Otra cerveza, por favor = Another beer, please
-¿Me trae un tenedor? = Could you bring me a fork?
+Otra {cerveza|margarita|agua|orden de tortillas}, por favor = Another {beer|margarita|water|order of tortillas}, please
+¿Me trae {un tenedor|una cuchara|un cuchillo|un vaso|un plato|más hielo}? = Could you bring me {a fork|a spoon|a knife|a glass|a plate|more ice}?
 Más servilletas, por favor = More napkins, please
 Esto no es lo que pedí = This isn't what I ordered
 Provecho = Enjoy your meal ; Say it to nearby tables as you come and go.
@@ -200,14 +199,12 @@ Quédese con el cambio = Keep the change
 
 @street | Tacos & markets | pepper | orange | Street stands, stalls and mercados
 ## At the taco stand
-Me da dos de pastor, por favor = Two al pastor, please ; Order by number and filling. Nobody says "tacos."
+Me da {dos|tres|cuatro|cinco} de {pastor|suadero|bistec|carnitas|chorizo|barbacoa}, por favor = {Two|Three|Four|Five} {al pastor|suadero|steak|carnitas|chorizo|barbacoa}, please ; Order by number and filling. Nobody says "tacos."
 > ¿Con todo? = With everything?
 > ¿Con piña? = With pineapple?
-Tres de suadero = Three suadero ; Slow-cooked beef, a Mexico City favorite.
 Uno de cada uno = One of each
 Con todo = With everything ; Onion and cilantro.
-Sin cebolla = No onion
-Sin cilantro = No cilantro
+Sin {cebolla|cilantro|queso|crema|frijoles|picante} = No {onion|cilantro|cheese|cream|beans|spice}
 Con queso = With cheese
 ¿Cuál salsa pica menos? = Which salsa is less spicy?
 > La verde = The green one
@@ -221,10 +218,10 @@ Con queso = With cheese
 Fueron cinco tacos y dos refrescos = It was five tacos and two sodas
 ## At the market
 ¿A cómo el kilo? = How much per kilo?
-Medio kilo, por favor = Half a kilo, please
+{Medio kilo|Un kilo|Un cuarto de kilo|Dos kilos}, por favor = {Half a kilo|One kilo|A quarter kilo|Two kilos}, please
 ¿Puedo probar? = Can I try some?
 ¿Está maduro? = Is it ripe?
-Un jugo de naranja, por favor = An orange juice, please
+Un jugo de {naranja|piña|mango|sandía|papaya|zanahoria}, por favor = {An orange|A pineapple|A mango|A watermelon|A papaya|A carrot} juice, please
 ¿Está hecho con agua purificada? = Is it made with purified water?
 ¿Es hielo purificado? = Is it purified ice?
 Sin hielo, por favor = No ice, please
@@ -262,7 +259,7 @@ Sin hielo, por favor = No ice, please
 ## At the café
 Un café americano, por favor = A black coffee, please
 Un café con leche = A coffee with milk
-Dos cafés para llevar = Two coffees to go
+{Dos|Tres|Cuatro} cafés para llevar = {Two|Three|Four} coffees to go
 > ¿De qué tamaño? = What size?
 > ¿Con leche? = With milk?
 Con leche de avena = With oat milk
@@ -271,7 +268,7 @@ Descafeinado, por favor = Decaf, please
 Un café de olla = A spiced clay-pot coffee ; Cinnamon and raw sugar. Try it.
 ¿Cuál es la clave del wifi? = What's the wifi password?
 ## At the bar
-Dos cervezas, por favor = Two beers, please
+{Dos|Tres|Cuatro} {cervezas|margaritas|palomas|micheladas}, por favor = {Two|Three|Four} {beers|margaritas|palomas|micheladas}, please
 Una margarita sin sal = A margarita with no salt
 ¿Qué mezcal me recomienda? = Which mezcal do you recommend?
 Quiero algo suave = I want something smooth
@@ -309,9 +306,9 @@ Ya no quiero más, gracias = I don't want any more, thanks
 > Sí, súbanse = Yes, get in
 > No, estoy ocupado = No, I'm taken
 A esta dirección, por favor = To this address, please ; Show it on your phone.
-Al aeropuerto, por favor = To the airport, please
-Vamos a la Roma Norte = We're going to Roma Norte
-¿Cuánto cobra al centro? = How much do you charge to downtown? ; In Puerto Escondido there are no meters. Agree before you get in.
+{Al aeropuerto|Al centro|Al museo|A la playa|Al mercado|A la terminal de autobuses}, por favor = To {the airport|downtown|the museum|the beach|the market|the bus station}, please
+Vamos a {la Roma Norte|la Condesa|Coyoacán|Polanco|Zicatela|La Punta|Carrizalillo} = We're going to {Roma Norte|Condesa|Coyoacán|Polanco|Zicatela|La Punta|Carrizalillo}
+¿Cuánto cobra {al centro|al aeropuerto|a Zicatela|a La Punta|a la playa}? = How much do you charge to {downtown|the airport|Zicatela|La Punta|the beach}? ; In Puerto Escondido there are no meters. Agree before you get in.
 > Cien pesos = A hundred pesos
 > ¿A qué parte? = To which part?
 ¿Puede usar el taxímetro? = Can you use the meter?
@@ -332,9 +329,9 @@ Aquí está bien, gracias = Here is fine, thanks
 En la esquina, por favor = At the corner, please
 ¿Nos puede dejar en la entrada? = Can you drop us at the entrance?
 ¿Cuánto es? = How much is it?
-¿Tiene cambio de quinientos? = Do you have change for five hundred?
+¿Tiene cambio de {quinientos|doscientos|mil}? = Do you have change for {five hundred|two hundred|a thousand}?
 ¿Me da un recibo? = Can I have a receipt?
-¿Nos puede recoger a las nueve? = Can you pick us up at nine?
+¿Nos puede recoger a las {nueve|seis|siete|ocho|diez|once}? = Can you pick us up at {nine|six|seven|eight|ten|eleven}?
 ## Words
 * la calle = street
 * la avenida = avenue
@@ -351,10 +348,10 @@ En la esquina, por favor = At the corner, please
 
 @directions | Getting around | signpost | blue | On foot, metro and buses
 ## Finding it
-¿Cómo llego al centro? = How do I get downtown?
+¿Cómo llego {al centro|al museo|a la playa|al mercado|a esta dirección}? = How do I get to {downtown|the museum|the beach|the market|this address}?
 > Siga derecho = Keep going straight
 > Tome el metro = Take the metro
-¿Dónde está el metro? = Where is the metro?
+¿Dónde está {el metro|la salida|la entrada|el museo|la playa|el mercado}? = Where is {the metro|the exit|the entrance|the museum|the beach|the market}?
 ¿Está lejos? = Is it far?
 > No, está cerquita = No, it's really close
 > Sí, mejor tome un taxi = Yes, better take a taxi
@@ -402,13 +399,12 @@ Sólo estoy viendo, gracias = I'm just looking, thanks
 > Trescientos pesos = Three hundred pesos
 > Ese está en oferta = That one's on sale
 ¿Tiene otros colores? = Do you have other colors?
-¿Tiene una talla más grande? = Do you have a bigger size?
-¿Tiene una talla más chica? = Do you have a smaller size?
+¿Tiene una talla más {grande|chica}? = Do you have a {bigger|smaller} size?
 ¿Me lo puedo probar? = Can I try it on?
 ¿Dónde está el probador? = Where's the fitting room?
 Me queda bien = It fits me well
 Me queda grande = It's too big on me
-Estoy buscando un regalo = I'm looking for a gift
+Estoy buscando {un regalo|un sombrero|un vestido|un rebozo|una bolsa|unos aretes} = I'm looking for {a gift|a hat|a dress|a shawl|a bag|some earrings}
 ## Crafts and bargaining
 ¿Está hecho a mano? = Is it handmade?
 ¿Usted lo hizo? = Did you make it?
@@ -419,7 +415,7 @@ Es un poco caro para mí = It's a little expensive for me
 > Es lo menos = That's the lowest
 > Se lo dejo en doscientos = I'll let you have it for two hundred
 ¿Me hace un descuento si llevo dos? = Will you give me a discount if I take two?
-Le doy doscientos pesos = I'll give you two hundred pesos
+Le doy {doscientos|cien|ciento cincuenta|trescientos|cuatrocientos|quinientos} pesos = I'll give you {two hundred|a hundred|a hundred and fifty|three hundred|four hundred|five hundred} pesos
 ## Buying
 Me lo llevo = I'll take it
 ¿Puedo pagar con tarjeta? = Can I pay by card?
@@ -513,12 +509,11 @@ Una cama matrimonial, por favor = One double bed, please
 ## Fixing things
 El aire acondicionado no funciona = The air conditioning doesn't work
 No hay agua caliente = There's no hot water
-No sirve el wifi = The wifi isn't working
+No sirve {el wifi|la regadera|la luz|la televisión|la llave|el ventilador} = The {wifi|shower|light|TV|key|fan} isn't working
 El baño está tapado = The toilet is clogged
 Hay mucho ruido = There's a lot of noise
 Perdí mi llave = I lost my key
-¿Nos puede dar más toallas? = Can you give us more towels?
-¿Nos da más papel de baño? = Can we have more toilet paper?
+¿Nos puede dar más {toallas|almohadas|cobijas|papel de baño|jabón|agua}? = Can you give us more {towels|pillows|blankets|toilet paper|soap|water}?
 ¿Pueden limpiar el cuarto? = Can you clean the room?
 ¿Tiene un ventilador? = Do you have a fan?
 ## Checking out
@@ -552,7 +547,7 @@ Todo estuvo excelente = Everything was excellent
 @airport | Airport | airplane-tilt | sky | Immigration, bags and flights
 ## Arriving
 Venimos de vacaciones = We're here on vacation
-Nos quedamos diez días = We're staying ten days
+Nos quedamos {diez días|una semana|cinco días|dos semanas} = We're staying {ten days|a week|five days|two weeks}
 Venimos juntos = We're together
 Aquí está mi pasaporte = Here is my passport
 ¿Dónde se recogen las maletas? = Where do we pick up our bags?
@@ -673,7 +668,7 @@ Me pegué con la tabla = I hit myself with the board
 
 @museum | Museum & tours | bank | violet | Tickets, guides and exhibits
 ## Tickets
-Dos boletos, por favor = Two tickets, please
+{Dos|Tres|Cuatro} boletos, por favor = {Two|Three|Four} tickets, please
 > ¿Son estudiantes? = Are you students?
 > Son doscientos pesos = That's two hundred pesos
 ¿Cuánto cuesta la entrada? = How much is admission?
@@ -721,11 +716,7 @@ Es impresionante = It's impressive
 ## At the pharmacy
 ¿Dónde hay una farmacia? = Where is there a pharmacy? ; Many have a low-cost doctor next door.
 > A dos cuadras = Two blocks away
-¿Tiene algo para el dolor de estómago? = Do you have something for a stomachache?
-¿Tiene algo para la diarrea? = Do you have something for diarrhea?
-¿Tiene algo para el dolor de cabeza? = Do you have something for a headache?
-¿Tiene algo para la quemadura de sol? = Do you have something for sunburn?
-¿Tiene algo para las picaduras? = Do you have something for insect bites?
+¿Tiene algo para {el dolor de estómago|la diarrea|el dolor de cabeza|la quemadura de sol|las picaduras|la tos|el mareo}? = Do you have something for {a stomachache|diarrhea|a headache|sunburn|insect bites|a cough|dizziness}?
 Suero oral, por favor = Rehydration drink, please ; Best thing for an upset stomach in the heat.
 ¿Cada cuánto lo tomo? = How often do I take it?
 ¿Necesito receta? = Do I need a prescription?
@@ -736,7 +727,7 @@ Necesito un doctor = I need a doctor
 Me siento mal = I feel sick
 Mi esposa se siente mal = My wife feels sick
 Mi esposo se siente mal = My husband feels sick
-Me duele aquí = It hurts here ; Point.
+Me duele {aquí|la cabeza|el estómago|la garganta|el oído|la espalda|el pie} = {It hurts here|My head hurts|My stomach hurts|My throat hurts|My ear hurts|My back hurts|My foot hurts}
 Tengo fiebre = I have a fever
 Tengo náuseas = I feel nauseous
 Vomité = I threw up
@@ -780,8 +771,7 @@ Hubo un accidente = There's been an accident
 ## Something's wrong
 Me robaron = I've been robbed
 Me robaron el teléfono = My phone was stolen
-Perdí mi pasaporte = I lost my passport
-Perdí mi cartera = I lost my wallet
+Perdí mi {pasaporte|cartera|teléfono|llave|maleta} = I lost my {passport|wallet|phone|key|suitcase}
 No encuentro a mi esposa = I can't find my wife
 No encuentro a mi esposo = I can't find my husband
 Quiero hacer una denuncia = I want to file a report

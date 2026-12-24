@@ -5,9 +5,12 @@ export const setup = o => { off = o; };
 
 // ---------- playing ----------
 async function clip(es, voice) {
-  const p = packs[voice] ||= (async () => ({ blob: await off.blob('voice-' + voice), at: await (await fetch(`voice-${voice}.json`)).json() }))();
-  let v; try { v = await p; } catch (e) { delete packs[voice]; throw e; }
-  const a = v.at[es]; return a ? v.blob.slice(a[0], a[0] + a[1], 'audio/mpeg') : null;
+  let bad = null;
+  for (const name of ['voice-' + voice, 'extra-' + voice]) {
+    const p = packs[name] ||= (async () => ({ blob: await off.blob(name), at: await (await fetch(name + '.json')).json() }))();
+    try { const v = await p, a = v.at[es]; if (a) return v.blob.slice(a[0], a[0] + a[1], 'audio/mpeg'); } catch (e) { delete packs[name]; bad = e; }
+  }
+  if (bad) throw bad; return null;
 }
 function sound(blob, rate) {
   return new Promise((ok, no) => {
@@ -16,9 +19,9 @@ function sound(blob, rate) {
     a.done = end; a.onended = end; a.onerror = () => { end(); no(new Error('audio')); }; a.play().catch(e => { end(); e.name === 'AbortError' ? 0 : no(e); });
   });
 }
-export async function play(es, { voice, slow }) {
+export async function play(es, { voice, slow, rate }) {
   let b; try { b = await clip(es, voice); } catch (e) { b = await clip(es, voice === 'a' ? 'b' : 'a'); }
-  if (b) return sound(b, slow ? 0.62 : 1);
+  if (b) return sound(b, rate || (slow ? 0.62 : 1));
   if (!('speechSynthesis' in window)) throw new Error('novoice');
   let vs = speechSynthesis.getVoices(); if (!vs.length) { await new Promise(r => { speechSynthesis.onvoiceschanged = r; setTimeout(r, 1200); }); vs = speechSynthesis.getVoices(); }
   const sp = vs.filter(v => /^es/i.test(v.lang)), v = sp.find(v => v.localService && /MX|US/.test(v.lang)) || sp.find(v => v.localService) || sp[0]; if (!v) throw new Error('novoice');
@@ -84,7 +87,7 @@ export async function listen(target, decoys, on) {
     on.thinking(); const g = Math.min(12, 0.8 / peak); for (let i = 0; i < x.length; i++) x[i] *= g;
     if (mineUrl) URL.revokeObjectURL(mineUrl); mineUrl = URL.createObjectURL(wav(x));
     const c = await cp;
-    const free = recogniser(c), lim = recogniser(c, [clean(target), ...decoys.map(clean), '[unk]']);
+    const free = recogniser(c), lim = recogniser(c, [...target.map(clean), ...decoys.map(clean), '[unk]']);
     const pad = new Float32Array(4800);
     for (const r of [free, lim]) { r.feed(pad.slice()); for (let i = 0; i < x.length; i += 8000) r.feed(x.slice(i, i + 8000)); r.feed(pad.slice()); }
     const [f, l] = await Promise.all([free.end(), lim.end()]); return { free: f, limited: l };

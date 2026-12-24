@@ -1,5 +1,9 @@
 // Parses src/phrases.txt and src/words.txt into plain data.
 import fs from 'node:fs';
+import { LEVELS } from '../src/lib/prices.js';
+import { variants } from '../src/lib/swap.js';
+// "{dos|tres} mesas" -> ['', ['dos','tres'], ' mesas']
+const cut = t => t.split(/\{([^}]*)\}/).map((x, i) => i % 2 ? x.split('|') : x);
 const root = new URL('../src/', import.meta.url);
 export function load() {
   const cats = []; let cat, sec, last;
@@ -14,7 +18,12 @@ export function load() {
     const kind = '*<>'.includes(l[0]) ? l[0] : '';
     const m = (kind ? l.slice(1).trim() : l).match(/^(.*?) = (.*?)(?: ; (.*))?$/);
     if (!m) throw new Error('Cannot read line: ' + raw);
-    const it = { es: m[1], en: m[2] }; if (m[3]) it.tip = m[3];
+    const it = { es: m[1], en: m[2] };
+    if (it.es.includes('{')) {
+      it.swap = { es: cut(m[1]), en: cut(m[2]) };
+      it.swap.es.forEach((o, i) => { if (i % 2 && o.length !== it.swap.en[i]?.length) throw new Error('Swaps do not line up: ' + raw); });
+      Object.assign(it, variants(it)[0]);
+    } if (m[3]) it.tip = m[3];
     if (kind === '*') cat.words.push(it);
     else if (kind === '<') cat.hear.push(it);
     else if (kind === '>') (last.replies ||= []).push(it);
@@ -27,13 +36,27 @@ export function load() {
     if (!l.includes('|') || l[0] === '#') continue;
     const [en, es] = l.split('|'); words.at(-1).items.push({ en, es });
   }
-  return { cats, words };
+  const talks = []; let t;
+  for (const raw of fs.readFileSync(new URL('talks.txt', root), 'utf8').split('\n')) {
+    const l = raw.trim(); if (!l || l[0] === '#') continue;
+    if (l[0] === '@') { const [id, name, art, hint] = l.slice(1).split('|').map(x => x.trim()); talks.push(t = { id, name, art, hint, turns: [] }); continue; }
+    const m = l.slice(1).trim().match(/^(.*?) = (.*)$/), it = { es: m[1], en: m[2] };
+    if (l[0] === '<') t.turns.push({ hear: it, say: [] }); else t.turns.at(-1).say.push(it);
+  }
+  const dishes = fs.readFileSync(new URL('dishes.txt', root), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => {
+    const [name, order, what, has, heat, group] = l.split('|').map(x => x.trim());
+    return { es: name, order: order[0] === '¿' ? order : `Me da ${order}, por favor`, en: what, has: has.split(',').map(x => x.trim()), heat: +heat, group };
+  });
+  return { cats, words, talks, dishes };
 }
-export function allSpanish({ cats, words }) {
+export function allSpanish({ cats, words, talks, dishes }) {
   const s = new Set();
-  const add = i => { s.add(i.es); (i.replies || []).forEach(add); };
+  const add = i => { variants(i).forEach(v => s.add(v.es)); (i.replies || []).forEach(add); };
   for (const c of cats) { c.sections.forEach(x => x.items.forEach(add)); c.words.forEach(add); c.hear.forEach(add); }
   words.forEach(g => g.items.forEach(add));
+  talks.forEach(t => t.turns.forEach(u => { add(u.hear); u.say.forEach(add); }));
+  dishes.forEach(d => { s.add(d.es); s.add(d.order); });
+  LEVELS.forEach(l => l.items.forEach(i => s.add(i.es)));
   return [...s];
 }
 if (process.argv[2] === 'list') { console.log(JSON.stringify(allSpanish(load()))); }

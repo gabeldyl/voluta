@@ -1,5 +1,7 @@
 import { phoneticWord, phonetic, STYLES } from './lib/phonetics.js';
 import { score } from './lib/score.js';
+import { variants, slots, pick } from './lib/swap.js';
+import { LEVELS, choices } from './lib/prices.js';
 import * as offline from './lib/offline.js';
 import * as speech from './lib/speech.js';
 import { ICONS } from './icons.js';
@@ -12,13 +14,19 @@ const view = $('#view'), detail = $('#detail'), dialog = $('#dialog');
 // ---------- data and saved state (stays on this phone) ----------
 const data = await (await fetch('data.json')).json();
 const entries = new Map();
-const addEntry = (i, from) => { if (!entries.has(i.es)) entries.set(i.es, { ...i, from }); (i.replies || []).forEach(r => addEntry(r, from)); };
+const addEntry = (i, from) => {
+  for (const v of variants(i)) { const old = entries.get(v.es); if (!old) entries.set(v.es, { ...i, ...v, from, base: i.es }); else if (i.swap && !old.swap) Object.assign(old, { swap: i.swap, picks: v.picks }); }
+  (i.replies || []).forEach(r => addEntry(r, from));
+};
 for (const c of data.cats) { c.sections.forEach(s => s.items.forEach(i => addEntry(i, c.id))); c.words.forEach(i => addEntry(i, c.id)); c.hear.forEach(i => addEntry(i, c.id)); }
 data.words.forEach(g => g.items.forEach(i => addEntry(i, null)));
+data.talks.forEach(t => t.turns.forEach(u => [u.hear, ...u.say].forEach(i => addEntry(i, t.art))));
+const dishes = new Map(data.dishes.map(d => [d.es, d]));
+data.dishes.forEach(d => addEntry({ es: d.order, en: d.order[0] === '¿' ? `Do you have ${d.es}?` : `I'll have the ${d.es}, please` }, 'restaurant'));
 
 const KEY = 'voluta';
-const S = Object.assign({ lists: [{ id: 'l1', name: 'Favorites', items: [] }], done: {}, set: {} }, read());
-S.set = Object.assign({ voice: 'b', style: 'caps', level: 'forgiving' }, S.set);
+const S = Object.assign({ lists: [{ id: 'l1', name: 'Favorites', items: [] }], done: {}, talks: {}, price: {}, set: {} }, read());
+S.set = Object.assign({ voice: 'b', style: 'caps', level: 'forgiving', help: true }, S.set);
 function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('This phone is out of space, so that was not saved.'); } }
 
@@ -27,12 +35,13 @@ const ph = t => esc(phonetic(t, S.set.style)).replace(/[A-Z]{1,}(?:[A-Z']*)/g, m
 const lite = c => ['#2a4bd7', '#e2371f', '#0aa57c', '#ea1a82'].includes(c);
 let toastT; function toast(html, ms = 2600) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); if (ms) toastT = setTimeout(() => t.classList.remove('on'), ms); }
 const passed = es => S.done[es]?.p > 0;
-const row = i => `<div class="row" data-es="${esc(i.es)}"><button class="t" data-open="${esc(i.es)}"><span class="es" lang="es-MX">${esc(i.es)}${passed(i.es) ? `<svg class="ok" viewBox="0 0 256 256" fill="currentColor" role="img" aria-label="Passed">${ICONS['check-circle']}</svg>` : ''}</span><span class="ph">${ph(i.es)}</span><span class="en">${esc(i.en)}</span></button><button class="round" data-play="${esc(i.es)}" aria-label="Listen to ${esc(i.es)}">${icon('speaker-high')}</button></div>`;
+const spanish = i => i.swap && i.picks !== undefined || i.swap ? i.swap.es.map((p, k) => k % 2 ? `<mark>${esc(p[(i.picks || [])[(k - 1) / 2] || 0])}</mark>` : esc(p)).join('') : esc(i.es);
+const row = i => `<div class="row" data-es="${esc(i.es)}"><button class="t" data-open="${esc(i.es)}"><span class="es" lang="es-MX">${spanish(i)}${passed(i.es) ? `<svg class="ok" viewBox="0 0 256 256" fill="currentColor" role="img" aria-label="Passed">${ICONS['check-circle']}</svg>` : ''}</span><span class="ph">${ph(i.es)}</span><span class="en">${esc(i.en)}</span></button><button class="round" data-play="${esc(i.es)}" aria-label="Listen to ${esc(i.es)}">${icon('speaker-high')}</button></div>`;
 
-async function play(es, slow, btn) {
+async function play(es, slow, btn, voice = S.set.voice, quiet) {
   btn?.classList.add('playing');
-  try { await speech.play(es, { voice: S.set.voice, slow }); }
-  catch (e) { toast(e.message === 'novoice' ? 'This phone has no Spanish voice for words you added. The phonetics still work.' : 'The voices are still downloading. Try again in a moment.'); }
+  try { await speech.play(es, { voice, slow }); }
+  catch (e) { if (!quiet) toast(e.message === 'novoice' ? 'This phone has no Spanish voice for words you added. The phonetics still work.' : 'The voices are still downloading. Try again in a moment.'); }
   btn?.classList.remove('playing');
 }
 
@@ -43,10 +52,10 @@ const go = h => { location.hash = '#/' + h; };
 function render(keep) {
   const path = location.hash.replace(/^#\/?/, ''); const y = scrollY;
   route = path.split('/').map(decodeURIComponent);
-  closeDetail(true);
+  closeDetail(true); speech.cancel();
   const [a, b] = route;
-  $('#tabs').innerHTML = TABS.map(([id, ic, t]) => `<button data-go="${id}" ${(id || 's') === (a || 's') || (id === '' && a === 's') ? 'aria-current="page"' : ''}>${icon(ic)}${t}</button>`).join('');
-  const f = { s: situation, lists: b ? oneList : lists, find, practice: b ? practice : decks }[a] || home;
+  $('#tabs').innerHTML = TABS.map(([id, ic, t]) => `<button data-go="${id}" ${(id || 's') === (a || 's') || (id === '' && a === 's') || (id === 'practice' && ['talks', 'price'].includes(a)) || (id === 'find' && a === 'menu') ? 'aria-current="page"' : ''}>${icon(ic)}${t}</button>`).join('');
+  const f = { s: situation, lists: b ? oneList : lists, find, practice: b ? practice : decks, talks: b ? talk : talks, price, menu }[a] || home;
   f(b, route[2]);
   scrollTo(0, keep ? y : scroll[path] || 0); shown = path;
 }
@@ -77,8 +86,14 @@ function situation(id) {
   const p = part[id] || 'say';
   view.innerHTML = `<header class="head ${lite(c.color) ? 'lite' : ''}" style="background:${c.color}"><button class="round" data-go="" aria-label="Back to situations">${icon('caret-left')}</button><div><h1>${esc(c.name)}</h1><p>${esc(c.hint)}</p></div><img src="art/${c.id}.svg" alt=""></header>
   <div class="seg" role="group" aria-label="Show">${[['say', 'To say'], ['words', 'Words'], ['hear', "You'll hear"]].filter(([k]) => k === 'say' || c[k].length).map(([k, t]) => `<button data-part="${k}" aria-pressed="${k === p}">${t}</button>`).join('')}</div>
-  ${p === 'say' ? c.sections.map(s => `<h2 class="sec">${esc(s.name)}</h2>${s.items.map(row).join('')}`).join('') + `<div class="stack"><button class="btn dark" data-go="practice/s-${c.id}">${icon('microphone')}Practice these</button></div>`
+  ${p === 'say' ? extras(c) : ''}${p === 'say' ? c.sections.map(s => `<h2 class="sec">${esc(s.name)}</h2>${s.items.map(row).join('')}`).join('') + `<div class="stack"><button class="btn dark" data-go="practice/s-${c.id}">${icon('microphone')}Practice these</button></div>`
     : p === 'words' ? c.words.map(row).join('') : `<p class="note">What people may say to you. Tap one to hear it.</p>` + c.hear.map(row).join('')}`;
+}
+
+function extras(c) {
+  const t = data.talks.filter(x => x.art === c.id), menu = ['restaurant', 'street'].includes(c.id);
+  if (!t.length && !menu) return '';
+  return `<div class="extras">${t.map(x => `<button data-go="talks/${x.id}">${icon('chats-circle')}<span><b>Rehearse it</b>${esc(x.name)}</span></button>`).join('')}${menu ? `<button data-go="menu">${icon('pepper')}<span><b>Menu decoder</b>What a dish is and how to order it</span></button>` : ''}</div>`;
 }
 
 // ---------- lists ----------
@@ -98,6 +113,7 @@ function oneList(id) {
 // ---------- look up ----------
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const index = [...entries.values()].map(e => ({ e, en: fold(e.en), es: fold(e.es) }));
+const onePerPhrase = () => { const seen = new Set(); return x => { const k = x[1].base || x[1].es; return !seen.has(k) && seen.add(k); }; };
 const bare = s => s.replace(/^(to|the|a|an|el|la|los|las|un|una) (?=.)/, '');
 const root = w => w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/([^s])s$/, '$1') : w;
 function search(q) {
@@ -114,7 +130,7 @@ function search(q) {
     }
     if (best) out.push([best, x.e]);
   }
-  return out.sort((a, b) => b[0] - a[0]).slice(0, 40).map(x => x[1]);
+  return out.sort((a, b) => b[0] - a[0]).filter(onePerPhrase()).slice(0, 40).map(x => x[1]);
 }
 const SKIP = new Set('i a an the to is are am be do does it of my me you we in on at for and please can have'.split(' '));
 let q = '', group = null;
@@ -128,20 +144,120 @@ function hits() {
   if (!q.trim()) {
     const g = data.words.find(x => x.name === group);
     el.innerHTML = g ? `<div class="top" style="margin:18px 0 4px"><button class="round f" data-group="" aria-label="Back to topics">${icon('caret-left')}</button><h2 style="font-size:24px">${esc(g.name)}</h2></div>${g.items.map(row).join('')}`
-      : `<p class="note">${entries.size.toLocaleString('en-US')} words and phrases, all offline. Or browse by topic:</p><div class="chips">${data.words.map(x => `<button data-group="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>`;
+      : `<p class="note">${entries.size.toLocaleString('en-US')} words and phrases, all offline.</p><button class="feature" data-go="menu" style="background:#2a4bd7;color:#fff"><span><b>Menu decoder</b>${data.dishes.length} dishes: what's in them and how hot</span><img src="art/menu.svg" alt=""></button><p class="note">Or browse words by topic:</p><div class="chips">${data.words.map(x => `<button data-group="${esc(x.name)}">${esc(x.name)}</button>`).join('')}</div>`;
     return;
   }
-  if (h.length) { el.innerHTML = `<div style="margin-top:10px">${h.map(row).join('')}</div>`; return; }
+  const ds = findDishes(q).slice(0, 3), dish = ds.length ? `<h2 class="sec">On the menu</h2>${ds.map(dishRow).join('')}` : '';
+  if (h.length || dish) { el.innerHTML = `${dish}${h.length ? `${dish ? '<h2 class="sec">Words and phrases</h2>' : '<div style="height:10px"></div>'}${h.map(row).join('')}` : ''}`; return; }
   const parts = fold(q).split(' ').filter(w => !SKIP.has(w)).map(w => search(w)[0]).filter(Boolean);
   el.innerHTML = (parts.length ? `<p class="note">No exact match, but these words are in it:</p>${[...new Set(parts)].map(row).join('')}` : `<div class="empty"><img src="art/voluta.svg" alt=""><p>“${esc(q)}” isn't in the offline library. Try a simpler word.</p></div>`)
     + `<p class="note">With signal, you can <a href="https://translate.google.com/?sl=auto&tl=es&op=translate&text=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:var(--say)">check Google Translate</a>, then save the answer to one of your lists.</p>`;
+}
+
+// ---------- menu decoder ----------
+let mq = '', mg = '', mf = new Set();
+const NEAR = (a, b) => { const g = x => { const o = []; for (let i = 0; i < x.length - 1; i++) o.push(x.slice(i, i + 2)); return o; }, A = g(a), B = g(b); let n = 0; const p = [...B]; A.forEach(x => { const i = p.indexOf(x); if (i >= 0) { p.splice(i, 1); n++; } }); return 2 * n / (A.length + B.length || 1); };
+function findDishes(q) {
+  const f = fold(q); if (f.length < 3) return [];
+  return data.dishes.map(d => { const n = fold(d.es); return [n === f ? 3 : (' ' + n).includes(' ' + f) ? 2 : f.length > 4 ? Math.max(NEAR(n, f), ...n.split(' ').map(w => w.length > 4 ? NEAR(w, f) : 0)) : 0, d]; }).filter((x, _, all) => x[0] > .62 && (x[0] >= 2 || !all.some(y => y[0] >= 2))).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+const HEAT = ['Not spicy', 'A little heat', 'Spicy', 'Very spicy'];
+const heat = d => `<span class="heat" role="img" aria-label="${HEAT[d.heat]}">${d.heat ? icon('pepper').repeat(d.heat) : ''}</span>`;
+const dishRow = d => `<div class="row" data-es="${esc(d.es)}"><button class="t" data-dish="${esc(d.es)}"><span class="es" lang="es-MX">${esc(d.es)} ${heat(d)}</span><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span></button><button class="round" data-play="${esc(d.es)}" aria-label="Listen to ${esc(d.es)}">${icon('speaker-high')}</button></div>`;
+const FILTERS = [['mild', 'Not spicy', d => d.heat === 0], ['veg', 'Vegetarian', d => d.has.includes('vegetarian')], ['nopork', 'No pork', d => !d.has.some(x => ['pork', 'lard'].includes(x))], ['nosea', 'No seafood', d => !d.has.some(x => ['fish', 'shellfish'].includes(x))]];
+function menu() {
+  view.innerHTML = `<div class="top"><button class="round f" data-act="up" aria-label="Back">${icon('caret-left')}</button><h1>Menu decoder</h1></div><div class="find">${icon('magnifying-glass')}<input id="mq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a dish" aria-label="Dish name" value="${esc(mq)}"><button class="round" data-act="mclear" aria-label="Clear">${icon('x')}</button></div><div id="dishes"></div>`;
+  $('#mq').addEventListener('input', e => { mq = e.target.value; drawMenu(); }); drawMenu();
+}
+function drawMenu() {
+  const groups = [...new Set(data.dishes.map(d => d.group))], ok = d => FILTERS.every(([k, , f]) => !mf.has(k) || f(d));
+  const list = mq.trim().length > 2 ? findDishes(mq).filter(ok) : data.dishes.filter(d => ok(d) && (!mg || d.group === mg));
+  $('#dishes').innerHTML = `<div class="chips">${FILTERS.map(([k, t]) => `<button data-filter="${k}" aria-pressed="${mf.has(k)}">${t}</button>`).join('')}</div>${mq.trim().length > 2 ? '' : `<div class="chips slide">${['', ...groups].map(g => `<button data-dgroup="${esc(g)}" aria-pressed="${mg === g}">${esc(g || 'All dishes')}</button>`).join('')}</div>`}
+  ${list.length ? list.map(dishRow).join('') : `<div class="empty"><img src="art/menu.svg" alt=""><p>No match. Try fewer letters, or ask: <button data-open="¿Qué trae este platillo?" style="color:var(--say);font-weight:700;text-decoration:underline">¿Qué trae este platillo?</button></p></div>`}<p class="note">Usual ingredients. Recipes vary, so ask if something matters.</p>`;
+}
+function openDish(name) {
+  const d = dishes.get(name), order = entries.get(d.order);
+  showDetail(order, `<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span><span class="en">${esc(d.en)}</span>
+  <p class="facts"><span>${d.heat ? heat(d) : ''}${HEAT[d.heat]}</span>${d.has.map(x => `<span>${esc(x[0].toUpperCase() + x.slice(1))}</span>`).join('')}</p>
+  <div class="acts" data-say="${esc(d.es)}"><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
+  <h2>${d.order[0] === '¿' ? 'Ask for it' : 'Order it'}</h2><p class="es" style="font-size:22px;font-weight:600;margin-top:10px" lang="es-MX">${esc(order.es)}</p><span class="ph">${ph(order.es)}</span>
+  <div class="acts" data-say="${esc(order.es)}"><button class="btn main" data-act="say">${icon('microphone')}Say it</button><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button></div>
+  <h2>Before you order</h2>${['¿Es muy picoso?', '¿Qué trae este platillo?', '¿Esto lleva lácteos?'].map(e => row(entries.get(e))).join('')}`, name);
+}
+
+// ---------- conversations ----------
+let tk = null;
+const other = () => S.set.voice === 'b' ? 'a' : 'b';
+function talks() {
+  view.innerHTML = `<div class="top"><button class="round f" data-go="practice" aria-label="Back to practice">${icon('caret-left')}</button><h1>Conversations</h1></div><p class="note" style="margin-top:0">They speak, you answer out loud. It moves on when a local would have understood you.</p>
+  ${data.talks.map(t => `<button class="list" data-go="talks/${t.id}"><img src="art/${t.art}.svg" alt="" loading="lazy"><span><b>${esc(t.name)}</b>${S.talks[t.id] ? `Best: ${S.talks[t.id]} of ${t.turns.length} lines` : esc(t.hint)}</span>${icon('caret-right')}</button>`).join('')}`;
+}
+function talk(id) {
+  const t = data.talks.find(x => x.id === id); if (!t) return go('talks');
+  if (tk?.t !== t || tk.at >= t.turns.length) tk = { t, at: 0, log: [], ok: 0, tried: false };
+  drawTalk(true);
+}
+function drawTalk(speak) {
+  const { t, at, log } = tk, u = t.turns[at], h = S.set.help;
+  const top = `<div class="top"><button class="round f" data-go="talks" aria-label="Back to conversations">${icon('caret-left')}</button><h1 style="font-size:25px">${esc(t.name)}</h1>${u ? `<button class="mini" data-act="help">${icon(h ? 'eye-slash' : 'eye')}${h ? 'Hide Spanish' : 'Show Spanish'}</button>` : ''}</div>`;
+  if (!u) {
+    S.talks[t.id] = Math.max(S.talks[t.id] || 0, tk.ok); save();
+    view.innerHTML = `${top}<div class="card"><img src="art/${t.art}.svg" alt=""><p class="big" style="margin-top:20px">${tk.ok} of ${t.turns.length}</p><p style="font-size:18px;margin-top:6px">${tk.ok === t.turns.length ? 'You carried the whole conversation.' : 'lines passed. Run it again and pick up the rest.'}</p><div class="stack"><button class="btn dark" data-act="retalk">${icon('arrow-clockwise')}${h ? 'Again, without the Spanish' : 'Again'}</button><button class="btn" data-go="talks">More conversations</button></div></div>`;
+    return;
+  }
+  const said = (i, cls, sm) => `<div class="bub ${cls}">${sm || h || tk.peek ? `<span class="es" lang="es-MX">${esc(i.es)}</span>${sm ? '' : `<span class="ph">${ph(i.es)}</span>`}<span class="en">${esc(i.en)}</span>` : `<button data-act="peek" class="peek">Show what they said</button>`}</div>`;
+  view.innerHTML = `${top}<div class="dots" aria-hidden="true">${t.turns.map((_, n) => `<i class="${n === at ? 'c' : n < at ? (log[n].ok ? 'y' : 'n') : ''}"></i>`).join('')}</div>
+  <div class="chat">${log.slice(-1).map((l, n) => said(t.turns[at - 1].hear, 'them old', 1) + said(l.i, 'you old', 1)).join('')}
+  <div class="now"><img src="art/${t.art}.svg" alt="">${said(u.hear, 'them')}<button class="round f" data-act="hearthem" aria-label="Hear them again">${icon('speaker-high')}</button></div></div>
+  <h2 class="sec">${u.say.length > 1 ? 'Say one of these' : 'Your turn'}</h2>
+  ${u.say.map(i => `<div class="opt-line"><span class="t"><b>${esc(i.en)}</b>${h || tk.show ? `<span class="es" lang="es-MX">${esc(i.es)}</span><span class="ph">${ph(i.es)}</span>` : ''}</span><button class="round" data-play="${esc(i.es)}" aria-label="Listen to ${esc(i.es)}">${icon('speaker-high')}</button></div>`).join('')}
+  <div class="acts" id="turn" data-say="${esc(u.say[0].es)}"><button class="btn main" data-act="say">${icon('microphone')}Answer</button>${h || tk.show ? '' : `<button class="btn" data-act="hint">Show me how</button>`}<button class="btn" data-act="skipturn" ${h || tk.show ? 'style="grid-column:1/-1"' : ''}>Skip this line</button></div>`;
+  const box = $('#turn'), mine = at;
+  box._opts = u.say.map(i => i.es);
+  box._after = (s, es) => {
+    if (!s.pass) { tk.tried = true; return; }
+    setTimeout(() => { if (tk?.t === t && tk.at === mine && box.isConnected) nextTurn(true, u.say.find(i => i.es === es)); }, 1500);
+  };
+  if (speak) { scrollTo(0, 0); play(u.hear.es, false, null, other(), true); }
+}
+function nextTurn(ok, i) { tk.log.push({ i, ok }); if (ok) tk.ok++; tk.at++; tk.tried = tk.peek = tk.show = false; drawTalk(true); }
+
+// ---------- catch the price ----------
+let pr = null;
+const COLORS = ['#ffb31a', '#25bccb', '#a98bf0', '#ff7a2b'];
+function price(id) {
+  const lv = LEVELS.find(l => l.id === id);
+  if (!lv) {
+    view.innerHTML = `<div class="top"><button class="round f" data-go="practice" aria-label="Back to practice">${icon('caret-left')}</button><h1>Catch the price</h1></div><p class="note" style="margin-top:0">Hear a price at normal speed, then tap the right amount.</p>
+    ${LEVELS.map((l, i) => `<button class="list" data-go="price/${l.id}"><img src="art/${['street', 'shopping', 'restaurant'][i]}.svg" alt=""><span><b>${l.name}</b>${l.hint}${S.price[l.id] !== undefined ? `. Best: ${S.price[l.id]} of 10` : ''}</span>${icon('caret-right')}</button>`).join('')}`;
+    return;
+  }
+  if (pr?.lv !== lv || pr.at >= 10) pr = { lv, at: 0, res: [], items: [...lv.items].sort(() => Math.random() - .5).slice(0, 10) };
+  newPrice();
+}
+function newPrice() { const i = pr.items[pr.at]; if (i) { pr.opts = choices(i.n, pr.lv); pr.got = null; pr.voice = Math.random() < .5 ? 'a' : 'b'; } drawPrice(); if (i) play(i.es, false, null, pr.voice, true); }
+const money = n => '$' + n.toLocaleString('en-US');
+function drawPrice() {
+  const i = pr.items[pr.at], done = pr.got !== null;
+  const top = `<div class="top"><button class="round f" data-go="price" aria-label="Back to levels">${icon('caret-left')}</button><h1 style="font-size:26px">${pr.lv.name}</h1></div>`;
+  if (!i) {
+    const ok = pr.res.filter(Boolean).length; S.price[pr.lv.id] = Math.max(S.price[pr.lv.id] || 0, ok); save();
+    view.innerHTML = `${top}<div class="card"><img src="art/money.svg" alt=""><p class="big" style="margin-top:20px">${ok} of 10</p><p style="font-size:18px;margin-top:6px">${ok === 10 ? 'Nobody is overcharging you.' : ok > 6 ? 'Your ear is getting quick.' : 'Slow ones first, then try again at full speed.'}</p><div class="stack"><button class="btn dark" data-act="reprice">${icon('arrow-clockwise')}Ten more</button><button class="btn" data-go="price">Change level</button></div></div>`;
+    return;
+  }
+  view.innerHTML = `${top}<div class="dots" aria-hidden="true">${pr.items.map((_, n) => `<i class="${n === pr.at && !done ? 'c' : pr.res[n] === true ? 'y' : pr.res[n] === false ? 'n' : ''}"></i>`).join('')}</div>
+  <div class="acts" style="margin:0 0 16px"><button class="btn" data-act="pagain">${icon('speaker-high')}Again</button><button class="btn" data-act="pslow">${icon('speaker-low')}Slowly</button></div>
+  <div class="bills">${pr.opts.map((n, k) => `<button data-price="${n}" style="--c:${COLORS[k]}" class="${done ? (n === i.n ? 'right' : n === pr.got ? 'wrong' : 'dim') : ''}" ${done ? 'disabled' : ''}>${money(n)}${done && n === i.n ? icon('check-circle') : ''}</button>`).join('')}</div>
+  <div aria-live="polite">${done ? `<div class="res ${pr.got === i.n ? 'pass' : 'fail'}" style="margin-top:16px"><h3>${pr.got === i.n ? '¡Eso!' : `It was ${money(i.n)}`}</h3><p class="es" style="font-size:20px;font-weight:600;margin-top:8px" lang="es-MX">${esc(i.es)}</p><span class="ph">${ph(i.es)}</span></div><button class="btn dark" data-act="pnext" style="width:100%;margin-top:12px">Next price</button>` : ''}</div>`;
 }
 
 // ---------- practice ----------
 let deck = null;
 function decks() {
   const ls = S.lists.filter(l => l.items.length);
-  view.innerHTML = `<div class="top"><h1>Practice</h1></div><p class="note" style="margin-top:0">Pick a set. You'll see ten in English and say each one in Spanish.</p>
+  view.innerHTML = `<div class="top"><h1>Practice</h1></div><button class="feature" data-go="talks" style="background:#ea1a82;color:#fff"><span><b>Conversations</b>Rehearse a whole exchange, out loud</span><img src="art/smalltalk.svg" alt=""></button>
+  <button class="feature" data-go="price" style="background:#0aa57c;color:#fff"><span><b>Catch the price</b>Hear it fast, tap the amount</span><img src="art/money.svg" alt=""></button>
+  <h2 class="sec">Phrase drills</h2><p class="note" style="margin-top:4px">Ten at a time. You see the English and say the Spanish.</p>
   ${ls.length ? `<h2 class="sec">My lists</h2>${ls.map(l => `<button class="list" data-go="practice/l-${l.id}"><img src="${cover(l)}" alt=""><span><b>${esc(l.name)}</b>${tally(l.items)}</span>${icon('caret-right')}</button>`).join('')}<h2 class="sec">Situations</h2>` : ''}
   ${data.cats.map(c => `<button class="list" data-go="practice/s-${c.id}"><img src="art/${c.id}.svg" alt="" loading="lazy"><span><b>${esc(c.name)}</b>${tally(c.sections.flatMap(s => s.items))}</span>${icon('caret-right')}</button>`).join('')}`;
 }
@@ -153,7 +269,7 @@ function practice(key) {
   const all = k === 's' ? src.sections.flatMap(s => s.items) : src.items;
   if (deck?.key !== key || deck.at >= deck.items.length) {
     const rank = i => { const d = S.done[i.es]; return !d ? 1 : d.last === 'fail' ? 0 : 2 + d.t / 1e14; };
-    deck = { key, name: src.name, art: k === 's' ? `art/${id}.svg` : cover(src), items: [...all].sort((a, b) => rank(a) - rank(b)).slice(0, 10), at: 0, res: [], open: false };
+    deck = { key, name: src.name, art: k === 's' ? `art/${id}.svg` : cover(src), items: [...all].sort((a, b) => rank(a) - rank(b)).slice(0, 10).map(i => { const v = variants(i); return v[Math.floor(Math.random() * v.length)]; }), at: 0, res: [], open: false };
   }
   drawCard();
 }
@@ -174,18 +290,30 @@ function drawCard() {
 // ---------- phrase detail ----------
 let cur = null;
 const findItem = es => entries.get(es) || S.lists.flatMap(l => l.items).find(i => i.es === es) || { es, en: '' };
+const swapped = i => { let k = 0; return i.swap.es.map((p, n) => n % 2 ? `<button class="swap" data-swap="${k}" aria-label="Change ${esc(p[i.picks[k]])}">${esc(p[i.picks[k++]])}</button>` : esc(p)).join(''); };
+const swapChips = i => slots(i).map((o, k) => `<div class="chips slide" role="group" aria-label="Swap a word">${o.map((w, n) => `<button data-swap="${k}" data-n="${n}" aria-pressed="${i.picks[k] === n}">${esc(w)}</button>`).join('')}</div>`).join('');
 function openDetail(es) {
-  const was = !detail.hidden; cur = findItem(es);
-  const saved = S.lists.some(l => l.items.some(i => i.es === es));
-  detail.innerHTML = `<div class="bar2"><button class="round" data-act="close" aria-label="Close">${icon('x')}</button><span><button class="round" data-act="show" aria-label="Show it full screen">${icon('arrows-out')}</button><button class="round" data-act="keep" aria-label="Save to a list">${icon(saved ? 'bookmark-simple-fill' : 'bookmark-simple')}</button></span></div>
-  <p class="es" lang="es-MX">${esc(cur.es)}</p><span class="ph">${ph(cur.es)}</span><span class="en">${esc(cur.en)}</span>${cur.tip ? `<p class="tip">${esc(cur.tip)}</p>` : ''}
+  const i = findItem(es);
+  showDetail(i, `<p class="es" lang="es-MX">${i.swap ? swapped(i) : esc(i.es)}</p><span class="ph">${ph(i.es)}</span><span class="en">${esc(i.en)}</span>${i.swap ? swapChips(i) : ''}${i.tip ? `<p class="tip">${esc(i.tip)}</p>` : ''}
   <div class="acts" data-say="${esc(es)}"><button class="btn" data-act="listen">${icon('speaker-high')}Listen</button><button class="btn" data-act="slow">${icon('speaker-low')}Slowly</button><button class="btn main" data-act="say">${icon('microphone')}Say it</button></div>
-  ${cur.replies ? `<h2>You might hear back</h2>${cur.replies.map(row).join('')}` : ''}`;
-  detail.hidden = false; detail.scrollTop = 0; document.body.classList.add('split');
+  ${i.replies ? `<h2>You might hear back</h2>${i.replies.map(row).join('')}` : ''}`, i.base || es);
+}
+function swapTo(k, n) {
+  const p = [...cur.picks], o = slots(cur)[k]; p[k] = n === undefined ? (p[k] + 1) % o.length : +n;
+  const y = [...detail.querySelectorAll('.chips')].map(c => c.scrollLeft), es = pick(cur, p).es; speech.cancel(); openDetail(es);
+  detail.querySelectorAll('.chips').forEach((c, j) => { c.scrollLeft = y[j]; }); $(`.chips [data-swap="${k}"][aria-pressed=true]`, detail)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); play(es);
+}
+let dishOpen = null;
+function showDetail(item, html, mark) {
+  const was = !detail.hidden, es = item.es; cur = item; dishOpen = dishes.has(mark) ? mark : null;
+  const saved = S.lists.some(l => l.items.some(i => i.es === es));
+  detail.innerHTML = `<div class="bar2"><button class="round" data-act="close" aria-label="Close">${icon('x')}</button><span><button class="round" data-act="show" aria-label="Show it full screen">${icon('arrows-out')}</button><button class="round" data-act="keep" aria-label="Save to a list">${icon(saved ? 'bookmark-simple-fill' : 'bookmark-simple')}</button></span></div>${html}`;
+  detail.hidden = false; if (!was) detail.scrollTop = 0; document.body.classList.add('split');
   if (!was) history.pushState({ detail: 1 }, '');
-  document.querySelectorAll('#view .row').forEach(r => r.classList.toggle('on', r.dataset.es === es));
+  document.querySelectorAll('#view .row').forEach(r => r.classList.toggle('on', r.dataset.es === mark || r.dataset.es === es));
   if (offline.state.done || offline.has('model')) speech.warm().catch(() => {});
 }
+const reopen = es => dishOpen ? openDish(dishOpen) : openDetail(es);
 function closeDetail(silent) {
   if (detail.hidden) return; speech.cancel(); detail.hidden = true; cur = null; document.body.classList.remove('split');
   document.querySelectorAll('.row.on').forEach(r => r.classList.remove('on'));
@@ -194,7 +322,7 @@ function closeDetail(silent) {
 
 // ---------- say it ----------
 async function sayIt(box) {
-  const es = box.dataset.say, main = $('.btn.main', box); if (!main) return;
+  const opts = box._opts || [box.dataset.say]; let es = opts[0]; const main = $('.btn.main', box); if (!main) return;
   box.querySelector('.res')?.remove();
   const mic = document.createElement('div'); mic.className = 'mic';
   mic.innerHTML = `<div class="wave">${'<i></i>'.repeat(15)}</div><span>Getting ready…</span>`; main.replaceWith(mic);
@@ -202,7 +330,7 @@ async function sayIt(box) {
   let r, err;
   mic.addEventListener('click', () => speech.stop());
   try {
-    r = await speech.listen(es, decoys(es), {
+    r = await speech.listen(opts, decoys(opts), {
       ready: () => { label.textContent = 'Say it now. Tap when done.'; navigator.vibrate?.(30); },
       level: v => { bars.forEach((b, i) => { const m = 1 - Math.abs(i - 7) / 9; b.style.height = 5 + Math.min(38, v * 420 * m * (.7 + Math.random() * .6)) + 'px'; }); },
       thinking: () => { label.textContent = 'Checking…'; },
@@ -217,8 +345,8 @@ async function sayIt(box) {
     if (!(err.message in { denied: 1, silence: 1, nomodel: 1 })) console.error(err);
     res.className = 'res none'; res.innerHTML = `<h3>${why[0]}</h3><p>${why[1]}</p>`;
   } else {
-    const s = score(es, r.limited, r.free, S.set.level), ws = es.replace(/[^a-záéíóúüñ ]/gi, ' ').split(/\s+/).filter(Boolean);
-    const d = S.done[es] ||= { p: 0, f: 0 }; d[s.pass ? 'p' : 'f']++; d.last = s.pass ? 'pass' : 'fail'; d.t = Date.now(); save();
+    const s = opts.map(o => ({ o, ...score(o, r.limited, r.free, S.set.level) })).sort((a, b) => b.total - a.total)[0]; es = box.dataset.say = s.o; const ws = es.replace(/[^a-záéíóúüñ ]/gi, ' ').split(/\s+/).filter(Boolean);
+    const d = S.done[es] ||= { p: 0, f: 0 }; d[s.pass ? 'p' : 'f']++; d.last = s.pass ? 'pass' : 'fail'; d.t = Date.now(); const base = entries.get(es)?.base; if (base && base !== es) { const b = S.done[base] ||= { p: 0, f: 0 }; b[s.pass ? 'p' : 'f']++; b.last = d.last; b.t = d.t; } save(); box._after?.(s, es);
     if (deck && box.dataset.ctx) { deck.res[deck.at] ??= s.pass; }
     res.className = 'res ' + (s.pass ? 'pass' : 'fail');
     const clean = s.words.every(Boolean);
@@ -230,8 +358,8 @@ async function sayIt(box) {
   }
   btn.before(res); res.scrollIntoView({ block: 'nearest' });
 }
-function decoys(es) {
-  const n = es.length, a = [...entries.keys()].filter(k => k !== es && Math.abs(k.length - n) < 6), out = [];
+function decoys(opts) {
+  const n = opts[0].length, a = [...entries.keys()].filter(k => !opts.includes(k) && Math.abs(k.length - n) < 6), out = [];
   for (let i = 0; i < 20 && a.length; i++) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]);
   return out;
 }
@@ -278,23 +406,31 @@ const A = {
   reveal: () => { deck.open = true; drawCard(); }, next: () => { speech.cancel(); deck.at++; deck.open = false; drawCard(); scrollTo(0, 0); },
   again: () => { const k = deck.key; deck = null; practice(k); scrollTo(0, 0); },
   update: () => offline.applyUpdate(),
+  help: () => { speech.cancel(); S.set.help = !S.set.help; save(); drawTalk(); }, peek: () => { tk.peek = true; drawTalk(); }, hint: () => { tk.show = true; drawTalk(); },
+  hearthem: b => play(tk.t.turns[tk.at].hear.es, false, b, other()), skipturn: () => { speech.cancel(); nextTurn(false, tk.t.turns[tk.at].say[0]); },
+  retalk: () => { S.set.help = false; save(); const { t } = tk; tk = null; talk(t.id); },
+  pagain: b => play(pr.items[pr.at].es, false, b, pr.voice), pslow: b => play(pr.items[pr.at].es, true, b, pr.voice), pnext: () => { pr.at++; newPrice(); scrollTo(0, 0); }, reprice: () => price(pr.lv.id),
+  up: () => history.length > 1 ? history.back() : go('find'), mclear: () => { mq = ''; drawMenu(); $('#mq').value = ''; $('#mq').focus(); },
 };
 document.addEventListener('click', e => {
   if (e.target === dialog) return closeDialog();
-  const b = e.target.closest('[data-go],[data-open],[data-play],[data-act],[data-part],[data-group],[data-toggle],[data-set]');
+  const b = e.target.closest('[data-go],[data-swap],[data-dish],[data-price],[data-filter],[data-dgroup],[data-open],[data-play],[data-act],[data-part],[data-group],[data-toggle],[data-set]');
   if (!b) { if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(e.target)) closeDetail(); return; }
   if (innerWidth < 600 && !detail.hidden && dialog.hidden && !detail.contains(b) && !b.closest('#toast')) return closeDetail();
   const d = b.dataset;
   if ('go' in d) { if (location.hash.replace(/^#\/?/, '') === d.go) render(); else go(d.go); }
+  else if (d.swap) swapTo(+d.swap, d.n); else if (d.dish) openDish(d.dish);
+  else if (d.price) { pr.got = +d.price; pr.res[pr.at] = pr.got === pr.items[pr.at].n; navigator.vibrate?.(pr.res[pr.at] ? [40, 60, 40] : 120); drawPrice(); }
+  else if (d.filter) { mf.has(d.filter) ? mf.delete(d.filter) : mf.add(d.filter); drawMenu(); } else if ('dgroup' in d) { const x = b.parentElement.scrollLeft; mg = d.dgroup; drawMenu(); $('.slide').scrollLeft = x; }
   else if (d.open) openDetail(d.open); else if (d.play) play(d.play, false, b);
   else if (d.part) { part[route[1]] = d.part; const top = $('.seg').offsetTop; render(true); if (scrollY > top) scrollTo(0, top); }
   else if ('group' in d) { group = d.group || null; hits(); scrollTo(0, 0); }
   else if (d.toggle) { const l = listById(d.toggle), i = l.items.findIndex(x => x.es === cur.es); if (i >= 0) l.items.splice(i, 1); else l.items.push({ es: cur.es, en: cur.en, ...(cur.tip && { tip: cur.tip }) }); save(); keepDialog(); }
   else if (d.set) { const [k, v] = d.set.split(':'); S.set[k] = v; save(); settings(); if (k === 'voice') play('Buenos días'); if (k === 'style') { const es = cur?.es; render(true); if (es) openDetail(es); } }
-  else if (d.act === 'shut') { const es = cur?.es; closeDialog(); if (es && !detail.hidden) { const r = $('.res', detail); if (!r) openDetail(es); else $('[data-act=keep]', detail).innerHTML = icon(S.lists.some(l => l.items.some(i => i.es === es)) ? 'bookmark-simple-fill' : 'bookmark-simple'); } if (route[0] === 'lists') { const y = es; render(true); if (y) openDetail(y); } }
+  else if (d.act === 'shut') { const es = cur?.es; closeDialog(); if (es && !detail.hidden) { const r = $('.res', detail); if (!r) reopen(es); else $('[data-act=keep]', detail).innerHTML = icon(S.lists.some(l => l.items.some(i => i.es === es)) ? 'bookmark-simple-fill' : 'bookmark-simple'); } if (route[0] === 'lists') { const y = es; render(true); if (y) openDetail(y); } }
   else A[d.act]?.(b);
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (!dialog.hidden) closeDialog(); else closeDetail(); } if (e.key === 'Enter' && e.target.id === 'name') $('.box .btn.dark').click(); if (e.key === 'Enter' && e.target.id === 'q') e.target.blur(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!dialog.hidden) closeDialog(); else closeDetail(); } if (e.key === 'Enter' && e.target.id === 'name') $('.box .btn.dark').click(); if (e.key === 'Enter' && ['q', 'mq'].includes(e.target.id)) e.target.blur(); });
 
 offline.onupdate(() => toast('A new version is ready <button data-act="update">Restart</button>', 0));
 speech.setup(offline);
