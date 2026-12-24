@@ -14,11 +14,11 @@ export async function saved(k) {
 }
 export async function drop(k) { await (await caches.open(CACHE)).delete(at(k)); const o = urls.get(k); if (o) { URL.revokeObjectURL(o.src); urls.delete(k); } }
 
-// Before version 3, pictures on Wikimedia's newer address were skipped, so what was found then is often wrong or missing: start over once.
+// Before version 4, pictures on Wikimedia's newer address were skipped, so what was found then is often wrong or missing: start over once.
 const fresh = (async () => {
-  if (localStorage.getItem('voluta-photos') === '3') return; const c = await caches.open(CACHE);
+  if (localStorage.getItem('voluta-photos') === '4') return; const c = await caches.open(CACHE);
   for (const r of await c.keys()) if (decodeURIComponent(r.url.split('/saved/')[1] || '').startsWith('dish:')) await c.delete(r);
-  localStorage.removeItem('voluta-nophoto'); localStorage.setItem('voluta-photos', '3');
+  localStorage.removeItem('voluta-nophoto'); localStorage.setItem('voluta-photos', '4');
 })().catch(e => console.warn('photos', e.message));
 let pack;
 async function packed(name) {
