@@ -25,6 +25,7 @@ for (const c of data.cats) { c.sections.forEach(s => s.items.forEach(i => addEnt
 data.words.forEach(g => g.items.forEach(i => addEntry(i, null)));
 data.talks.forEach(t => t.turns.forEach(u => [u.hear, ...u.say].forEach(i => addEntry(i, t.art))));
 const dishes = new Map(data.dishes.map(d => [d.es, d]));
+const known = data.dishes.filter(d => !d.gen);
 data.dishes.forEach(d => addEntry({ es: d.order, en: d.order[0] === '¿' ? `Do you have ${d.es}?` : `I'll have the ${d.es}, please` }, 'restaurant'));
 
 const KEY = 'voluta';
@@ -162,7 +163,7 @@ let mq = '', mg = '', mf = new Set();
 const NEAR = (a, b) => { const g = x => { const o = []; for (let i = 0; i < x.length - 1; i++) o.push(x.slice(i, i + 2)); return o; }, A = g(a), B = g(b); let n = 0; const p = [...B]; A.forEach(x => { const i = p.indexOf(x); if (i >= 0) { p.splice(i, 1); n++; } }); return 2 * n / (A.length + B.length || 1); };
 function findDishes(q) {
   const f = fold(q); if (f.length < 3) return [];
-  return data.dishes.map(d => { const n = fold(d.es); return [n === f ? 3 : (' ' + n).includes(' ' + f) ? 2 : f.length > 4 ? Math.max(NEAR(n, f), ...n.split(' ').map(w => w.length > 4 ? NEAR(w, f) : 0)) : 0, d]; }).filter((x, _, all) => x[0] > .62 && (x[0] >= 2 || !all.some(y => y[0] >= 2))).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  return known.map(d => { const n = fold(d.es); return [n === f ? 3 : (' ' + n).includes(' ' + f) ? 2 : f.length > 4 ? Math.max(NEAR(n, f), ...n.split(' ').map(w => w.length > 4 ? NEAR(w, f) : 0)) : 0, d]; }).filter((x, _, all) => x[0] > .62 && (x[0] >= 2 || !all.some(y => y[0] >= 2))).sort((a, b) => b[0] - a[0]).map(x => x[1]);
 }
 const HEAT = ['Not spicy', 'A little heat', 'Spicy', 'Very spicy'];
 const heat = d => `<span class="heat" role="img" aria-label="${HEAT[d.heat]}">${d.heat ? icon('pepper').repeat(d.heat) : ''}</span>`;
@@ -173,8 +174,8 @@ function guide() {
   $('#mq').addEventListener('input', e => { mq = e.target.value; drawMenu(); }); drawMenu();
 }
 function drawMenu() {
-  const groups = [...new Set(data.dishes.map(d => d.group))], ok = d => FILTERS.every(([k, , f]) => !mf.has(k) || f(d));
-  const list = mq.trim().length > 2 ? findDishes(mq).filter(ok) : data.dishes.filter(d => ok(d) && (!mg || d.group === mg));
+  const groups = [...new Set(known.map(d => d.group))], ok = d => FILTERS.every(([k, , f]) => !mf.has(k) || f(d));
+  const list = mq.trim().length > 2 ? findDishes(mq).filter(ok) : known.filter(d => ok(d) && (!mg || d.group === mg));
   $('#dishes').innerHTML = `<div class="chips">${FILTERS.map(([k, t]) => `<button data-filter="${k}" aria-pressed="${mf.has(k)}">${t}</button>`).join('')}</div>${mq.trim().length > 2 ? '' : `<div class="chips slide">${['', ...groups].map(g => `<button data-dgroup="${esc(g)}" aria-pressed="${mg === g}">${esc(g || 'All dishes')}</button>`).join('')}</div>`}
   ${list.length ? list.map(dishRow).join('') : `<div class="empty"><img src="art/menu.svg" alt=""><p>No match. Try fewer letters, or ask: <button data-open="¿Qué trae este platillo?" style="color:var(--say);font-weight:700;text-decoration:underline">¿Qué trae este platillo?</button></p></div>`}<p class="note">Usual ingredients. Recipes vary, so ask if something matters.</p>`;
 }
@@ -198,7 +199,7 @@ function menu() {
   <div class="snap"><img src="art/menu.svg" alt=""><div><p>Photograph the menu and see every dish on it: what it is, what's likely in it, and what it may look like.</p>
   <div class="stack"><label class="btn main">${icon('camera')}Take a photo<input type="file" accept="image/*" capture="environment" data-pics></label><label class="btn">${icon('images')}Choose photos<input type="file" accept="image/*" multiple data-pics></label></div><p class="note">Works offline. Hold the phone flat over the menu, fill the screen and avoid glare.</p></div></div>
   ${S.menus.length ? `<h2 class="sec">Your menus</h2>${S.menus.map(m => `<button class="list" data-go="menu/${m.id}"><img data-pic="menu:${m.id}:0" src="art/menu.svg" alt=""><span><b>${count(m.dishes.length)}</b>${when(m.at)}</span>${icon('caret-right')}</button>`).join('')}` : ''}
-  <button class="list" data-go="menu/guide" style="margin-top:20px;border:0"><span><b>Dish guide</b>Look up ${data.dishes.length} dishes by name</span>${icon('caret-right')}</button>`;
+  <button class="list" data-go="menu/guide" style="margin-top:20px;border:0"><span><b>Dish guide</b>Look up ${known.length} dishes by name</span>${icon('caret-right')}</button>`;
   pics(view); ocr.warm().catch(() => {});
 }
 const pics = el => el.querySelectorAll('img[data-pic]').forEach(async i => { const p = await photos.saved(i.dataset.pic).catch(() => null); if (p) i.src = p.src; });
@@ -213,17 +214,18 @@ async function takePics(files) {
   save(); go('menu/' + m.id); readMenu(m);
 }
 const dropPics = m => { for (let i = 0; i < m.pics; i++) photos.drop(`menu:${m.id}:${i}`); };
+const READER = 2; // raise it when reading improves: menus read before are read again when opened
 async function readMenu(m) {
-  if (job === m) return; job = m; m.dishes = []; m.part = 'other'; save(); drawFound(m);
+  if (job === m) return; job = m; const before = m.dishes; m.dishes = []; m.part = 'other'; drawFound(m);
   try {
     understand ||= maker(data);
     for (let i = 0; i < m.pics; i++) {
       const { src } = await photos.saved(`menu:${m.id}:${i}`), blob = await (await fetch(src)).blob();
-      for (const d of understand(await ocr.lines(blob))) if (!m.dishes.some(x => x.es === d.es && x.price === d.price)) m.dishes.push(d);
+      for (const d of understand(await ocr.lines(blob))) if (!m.dishes.some(x => x.es === d.es && x.price === d.price && x.section === d.section)) m.dishes.push(d);
       if (i < m.pics - 1) drawFound(m);
     }
-    delete m.part;
-  } catch (e) { console.warn(e); m.part = WHY[e.message] ? e.message : 'other'; }
+    delete m.part; m.v = READER;
+  } catch (e) { console.warn(e); m.part = WHY[e.message] ? e.message : 'other'; if (before.length) { m.dishes = before; delete m.part; } }
   if (job === m) job = null; save(); drawFound(m);
 }
 const menuById = id => S.menus.find(m => m.id === id);
@@ -231,14 +233,16 @@ function oneMenu(id) {
   const m = menuById(id); if (!m) return go('menu');
   view.innerHTML = `<div class="top"><button class="round f" data-act="menus" aria-label="Back to menus">${icon('caret-left')}</button><h1>The menu</h1><button class="round" data-act="dropmenu" aria-label="Delete this menu">${icon('trash')}</button></div>
   <div class="pages">${Array.from({ length: m.pics }, (_, i) => `<button data-page="menu:${m.id}:${i}" aria-label="See your photo${m.pics > 1 ? ' ' + (i + 1) : ''}"><img data-pic="menu:${m.id}:${i}" alt=""></button>`).join('')}<p id="count" role="status"></p></div><div id="found"></div>`;
-  pics(view); drawFound(m);
+  pics(view); drawFound(m); freshen();
 }
+// Reads a menu from an older version again, once the reader's files are known to be on the phone.
+function freshen() { const m = route[0] === 'menu' && menuById(route[1]); if (m && m.v !== READER && !m.part && !job && ocr.ready()) readMenu(m); }
 const caps = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const plate = k => k ? `<span class="plate" data-photo="${esc(k.es)}"><img src="art/menu.svg" alt=""></span>` : '';
 // What to say about a line: the list's description, or a word-by-word reading when the dish isn't on the list.
 function about(d) {
   const k = dishes.get(d.dish), n = dishes.get(d.near), printed = d.printed.filter(x => !k?.made.some(y => y.includes(x)));
-  return { k, what: k ? k.en : n ? `Comes with ${n.es}: ${n.en[0].toLowerCase() + n.en.slice(1)}` : '', gloss: d.en ? caps(d.en) : k ? '' : 'A house name I don\'t know', has: [...printed, ...(k?.made || [])] };
+  return { k, what: k ? k.en : n ? `Comes with ${n.es}: ${n.en[0].toLowerCase() + n.en.slice(1)}` : '', gloss: d.en ? caps(d.en) : k ? '' : 'A house name I don\'t know', has: [...printed, ...(k?.made || []).filter(x => !(d.printed.includes('vegetarian') && /meat|beef|pork|chicken|ham|chorizo|fish|shrimp/.test(x)))].filter(x => x !== 'vegetarian') };
 }
 // Google search for a dish. "Pastor" under a Tacos heading is searched as "tacos pastor"; a house name goes with what the menu prints under it.
 function google(es, k, section, more = '') {
@@ -259,17 +263,19 @@ function drawFound(m) {
 }
 const watch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { watch.unobserve(e.target); fillPlate(e.target); } }), { rootMargin: '500px' });
 async function fillPlate(p) {
-  let f = null; try { f = await photos.dish(dishes.get(p.dataset.photo)); } catch (e) { console.warn(e); }
+  const d = dishes.get(p.dataset.photo), kin = data.dishes.find(x => x.gen && d.es.startsWith(x.es + ' ')); let f = null;
+  try { f = await photos.dish(d); } catch (e) { console.warn(e); }
+  if (!f && kin) f = await photos.dish(kin).then(x => x && { ...x, kin: true }).catch(() => null);
   if (f) { $('img', p).src = f.src; p.classList.add('real'); }
   return f;
 }
 const hero = k => k ? `<figure class="hero">${plate(k)}<figcaption></figcaption></figure>` : '';
 function fillHero() {
-  const p = $('.hero .plate', detail); if (p) fillPlate(p).then(f => { const c = p.nextElementSibling; c.innerHTML = f ? `A typical version. Photo: <a href="${esc(f.page)}" target="_blank" rel="noopener">${esc([f.by, f.lic].filter(Boolean).join(', ') || 'Wikimedia Commons')}</a>${f.page && navigator.onLine ? ' <button data-act="otherpic">Wrong dish? Try another</button>' : ''}` : navigator.onLine ? 'No example photo found.' : 'The example photo needs signal the first time.'; });
+  const p = $('.hero .plate', detail); if (p) fillPlate(p).then(f => { const c = p.nextElementSibling; c.innerHTML = f ? `${f.kin ? 'A similar dish.' : 'A typical version.'} Photo: <a href="${esc(f.page)}" target="_blank" rel="noopener">${esc([f.by, f.lic].filter(Boolean).join(', ') || 'Wikimedia Commons')}</a>${f.page && navigator.onLine ? ' <button data-act="otherpic">Wrong dish? Try another</button>' : ''}` : navigator.onLine ? 'No example photo found.' : 'The example photo needs signal the first time.'; });
 }
 function openScan(i) {
   const d = menuById(route[1])?.dishes[i]; if (!d) return;
-  const { k, what, gloss, has } = about(d), order = k && !d.en ? entries.get(k.order) : { es: `¿Me da ${d.es[0].toLowerCase() + d.es.slice(1)}, por favor?`, en: 'Could I have this one, please?' };
+  const { k, what, gloss, has } = about(d), order = k && !d.en && !k.gen ? entries.get(k.order) : { es: `¿Me da ${d.es[0].toLowerCase() + d.es.slice(1)}, por favor?`, en: 'Could I have this one, please?' };
   showDetail(order, `${hero(k)}<p class="es" lang="es-MX">${esc(d.es)}</p><span class="ph">${ph(d.es)}</span>${gloss ? `<span class="en">${esc(gloss)}</span>` : ''}${what ? `<p style="margin-top:12px;font-size:17px">${esc(what)}</p>` : ''}
   ${google(d.es, k, d.section, k || d.en ? '' : d.note)}
   ${d.note ? `<p class="tip"><b>The menu says:</b> <span lang="es-MX">${esc(d.note)}</span></p>` : ''}
@@ -539,5 +545,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!dialog.hidden)
 
 offline.onupdate(() => toast('A new version is ready <button data-act="update">Restart</button>', 0));
 speech.setup(offline);
+offline.onchange(freshen);
 offline.onchange(() => { if (offline.state.done) setTimeout(() => photos.fill(data.dishes), 4000); });
 render(); offline.start();

@@ -14,6 +14,12 @@ export async function saved(k) {
 }
 export async function drop(k) { await (await caches.open(CACHE)).delete(at(k)); const o = urls.get(k); if (o) { URL.revokeObjectURL(o.src); urls.delete(k); } }
 
+// Before version 2, pictures on Wikimedia's newer address were skipped, so what was found then is often wrong or missing: start over once.
+const fresh = (async () => {
+  if (localStorage.getItem('voluta-photos') === '2') return; const c = await caches.open(CACHE);
+  for (const r of await c.keys()) if (decodeURIComponent(r.url.split('/saved/')[1] || '').startsWith('dish:')) await c.delete(r);
+  localStorage.removeItem('voluta-nophoto'); localStorage.setItem('voluta-photos', '2');
+})().catch(e => console.warn('photos', e.message));
 let pack;
 async function packed(name) {
   pack ||= fetch('photos.json').then(r => r.json()).catch(() => ({})); const p = (await pack)[name]; if (!p || !offline.has('photos')) return null;
@@ -21,19 +27,21 @@ async function packed(name) {
   return urls.get(k);
 }
 const busy = new Map();
+// A picture the person swapped in wins, then the checked one from the pack, then whatever this phone found.
 export function dish({ es, seek }) {
   const k = 'dish:' + es;
-  if (!busy.has(k)) busy.set(k, (async () => await packed(es) || await saved(k) || (navigator.onLine ? await look(k, seek || es) : null))().finally(() => busy.delete(k)));
+  if (!busy.has(k)) busy.set(k, (async () => { await fresh; const own = await saved(k); return own?.mine ? own : await packed(es) || own || (navigator.onLine ? await look(k, seek || es) : null); })().finally(() => busy.delete(k)));
   return busy.get(k);
 }
 // Saves the rest one by one while the phone is online, so they show with no signal too. Stops at the first refusal and picks up next time.
 let filling = false;
 export async function fill(list) {
-  if (filling || navigator.connection?.saveData || navigator.connection?.type === 'cellular') return; filling = true;
+  if (filling || navigator.connection?.saveData || navigator.connection?.type === 'cellular') return; filling = true; await fresh;
   const none = new Set(JSON.parse(localStorage.getItem('voluta-nophoto') || '[]')), have = new Set((await (await caches.open(CACHE)).keys()).map(r => decodeURIComponent(r.url.split('/saved/')[1])));
   try {
+    pack ||= fetch('photos.json').then(r => r.json()).catch(() => ({}));
     for (const d of list) {
-      if (have.has('dish:' + d.es) || none.has(d.es) || !navigator.onLine) continue;
+      if (have.has('dish:' + d.es) || (await pack)?.[d.es] || none.has(d.es) || !navigator.onLine) continue;
       if (!await dish(d)) { none.add(d.es); localStorage.setItem('voluta-nophoto', JSON.stringify([...none])); }
       await new Promise(r => setTimeout(r, 700));
     }
@@ -41,14 +49,15 @@ export async function fill(list) {
   filling = false;
 }
 // Swaps a picture that shows the wrong thing for the next one found.
-export async function other({ es, seek }) { const k = 'dish:' + es, old = await saved(k); return look(k, seek || es, (old?.n ?? -1) + 1); }
-async function look(k, t, skip = 0) {
+export async function other({ es, seek }) { const k = 'dish:' + es, old = await saved(k); return look(k, seek || es, (old?.n ?? -1) + 1, true); }
+async function look(k, t, skip = 0, mine = false) {
   const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', generator: 'search', gsrnamespace: 6, gsrlimit: 10, gsrsearch: `${t} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 500, iiextmetadatafilter: 'Artist|LicenseShortName' });
   const r = await fetch(API + q); if (!r.ok) throw new Error('HTTP ' + r.status);
-  const all = ((await r.json()).query?.pages || []).sort((a, b) => a.index - b.index).map(x => x.imageinfo?.[0]).filter(x => x?.thumburl?.startsWith('https://upload.wikimedia.org/') && x.descriptionurl?.startsWith('https://commons.wikimedia.org/')), n = skip % (all.length || 1), p = all[n];
+  const j = await r.json(); if (j.error) throw new Error(j.error.code); // "search is too busy" comes with a 200: not the same as no photo
+  const all = (j.query?.pages || []).sort((a, b) => a.index - b.index).map(x => x.imageinfo?.[0]).filter(x => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x?.thumburl) && x.descriptionurl?.startsWith('https://commons.wikimedia.org/')), n = skip % (all.length || 1), p = all[n];
   if (!p) return null;
-  const img = await fetch(p.thumburl); if (!img.ok) return null;
-  await keep(k, await img.blob(), { by: plain(p.extmetadata?.Artist?.value).slice(0, 60), lic: plain(p.extmetadata?.LicenseShortName?.value), page: p.descriptionurl, n });
+  const img = await fetch(p.thumburl); if (!img.ok) throw new Error('HTTP ' + img.status); // refused for now, so try again another time
+  await keep(k, await img.blob(), { by: plain(p.extmetadata?.Artist?.value).slice(0, 60), lic: plain(p.extmetadata?.LicenseShortName?.value), page: p.descriptionurl, n, mine });
   urls.delete(k); return saved(k);
 }
 // Large enough to read small print.

@@ -14,7 +14,7 @@ const SAME = .75;
 // Words that may come before the dish's own name: "pastel de tres leches", "filete de robalo".
 const LEAD = new Set(['pastel', 'plato', 'copa', 'vaso', 'tarro', 'jarra', 'media', 'filete', 'corte', 'delicioso', 'deliciosa']);
 // Headings, with what to put in front of a bare "Pastor" or "Jamaica" listed under them.
-const HEADS = { taco: ['Tacos', 'tacos'], tamal: ['Tamales', 'tamal'], torta: ['Sandwiches', 'torta'], quesadilla: ['Quesadillas', 'quesadilla'], tostada: ['Tostadas', 'tostada'], enchilada: ['Enchiladas', 'enchiladas'], huevo: ['Eggs', 'huevos'], tlayuda: ['Tlayudas', 'tlayuda'], mole: ['Moles', 'mole'], ceviche: ['Ceviches', 'ceviche'], camaron: ['Shrimp', 'camarones'], pescado: ['Fish', 'pescado'], pulpo: ['Octopus', 'pulpo'], coctel: ['Cocktails', 'coctel'], cocteleria: ['Cocktails'], agua: ['Waters', 'agua'], 'agua fresca': ['Fruit waters', 'agua'], sopa: ['Soups', 'sopa'], caldo: ['Soups', 'caldo'], jugo: ['Juices', 'jugo'], pastel: ['Cakes', 'pastel'], chilaquil: ['Chilaquiles', 'chilaquiles'], empanada: ['Turnovers', 'empanada'],
+const HEADS = { taco: ['Tacos', 'tacos'], tamal: ['Tamales', 'tamal'], torta: ['Sandwiches', 'torta'], quesadilla: ['Quesadillas', 'quesadilla'], tostada: ['Tostadas', 'tostada'], enchilada: ['Enchiladas', 'enchiladas'], huevo: ['Eggs', 'huevos'], tlayuda: ['Tlayudas', 'tlayuda'], sincronizada: ['Sincronizadas', 'sincronizada'], gringa: ['Gringas', 'gringas'], hamburguesa: ['Burgers', 'hamburguesa'], burrito: ['Burritos', 'burrito'], sope: ['Sopes', 'sope'], huarache: ['Huaraches', 'huarache'], gordita: ['Gorditas', 'gordita'], memela: ['Memelas', 'memelas'], alambre: ['Alambres', 'alambre'], pizza: ['Pizzas', 'pizza'], crepa: ['Crepes', 'crepas'], sandwich: ['Sandwiches', 'sándwich'], baguette: ['Baguettes', 'baguette'], mole: ['Moles', 'mole'], ceviche: ['Ceviches', 'ceviche'], camaron: ['Shrimp', 'camarones'], pescado: ['Fish', 'pescado'], pulpo: ['Octopus', 'pulpo'], coctel: ['Cocktails', 'coctel'], cocteleria: ['Cocktails'], agua: ['Waters', 'agua'], 'agua fresca': ['Fruit waters', 'agua'], sopa: ['Soups', 'sopa'], caldo: ['Soups', 'caldo'], jugo: ['Juices', 'jugo'], pastel: ['Cakes', 'pastel'], chilaquil: ['Chilaquiles', 'chilaquiles'], empanada: ['Turnovers', 'empanada'],
   entrada: ['Starters'], antojito: ['Small plates'], botana: ['Snacks'], ensalada: ['Salads', 'ensalada'], desayuno: ['Breakfast'], almuerzo: ['Brunch'], comida: ['Lunch'], cena: ['Dinner'], 'plato fuerte': ['Mains'], fuerte: ['Mains'], principal: ['Mains'], especialidad: ['Specialties'], marisco: ['Seafood'], carne: ['Meats'], corte: ['Steaks'], ave: ['Poultry'], pollo: ['Chicken'], pasta: ['Pasta'], guarnicion: ['Sides'], complemento: ['Sides'], extra: ['Extras'], salsa: ['Salsas', 'salsa'], postre: ['Desserts'], bebida: ['Drinks'], refresco: ['Soft drinks'], cafe: ['Coffee', 'café'], cerveza: ['Beer'], vino: ['Wine', 'vino'], mezcal: ['Mezcal'], licor: ['Spirits'], 'del mar': ['From the sea'], mar: ['From the sea'], tierra: ['From the land'], parrilla: ['From the grill'], brasa: ['From the grill'] };
 
 export function maker({ dishes, gloss }) {
@@ -29,7 +29,7 @@ export function maker({ dishes, gloss }) {
       let score = 0, ok = c.w.length > 0, at = l.length > 1 && LEAD.has(l[0]) && c.w[0] !== l[0] ? 1 : 0; const first = at, used = new Set();
       for (const [i, w] of c.w.entries()) { let top = 0, k = -1; for (let j = at; j < Math.min(l.length, i ? at + 3 : first + 1); j++) { const s = alike(w, l[j]); if (s > top) { top = s; k = j; } } if (top < SAME) { ok = false; break; } score += top; at = k + 1; used.add(l[k]); }
       if (!ok && c.glued.length > 6 && alike(c.glued, glued) > .85) { ok = true; score = c.w.length * .9; l.forEach(w => used.add(w)); }
-      if (ok) { const s = score - .1 * Math.max(0, l.length - c.w.length); if (!best || s > best.s) best = { d: c.d, s, used: first ? used.add(l[0]) : used, extra: Math.max(0, l.length - c.w.length) }; }
+      if (ok) { const s = score - .1 * Math.max(0, l.length - c.w.length); if (!best || s > best.s || (s === best.s && best.d.gen && !c.d.gen)) best = { d: c.d, s, used: first ? used.add(l[0]) : used, extra: Math.max(0, l.length - c.w.length) }; }
     }
     return best;
   }
@@ -52,7 +52,8 @@ export function maker({ dishes, gloss }) {
 
   function heading(text) {
     const l = words(text).slice(0, 4); if (!l.length) return null;
-    const k = Object.keys(HEADS).filter(h => { const w = h.split(' ').filter(x => !SMALL.has(x)); return w.every((x, i) => alike(x, l[i] || '') >= SAME); }).sort((a, b) => b.length - a.length)[0];
+    const sum = h => h.split(' ').filter(x => !SMALL.has(x)).reduce((t, x, i) => t + alike(x, l[i] || ''), 0); // "sopas" is closer to sopa than to sope
+    const k = Object.keys(HEADS).filter(h => { const w = h.split(' ').filter(x => !SMALL.has(x)); return w.every((x, i) => alike(x, l[i] || '') >= SAME); }).sort((a, b) => b.length - a.length || sum(b) - sum(a))[0];
     return k && l.length <= k.split(' ').length + 1 ? { en: HEADS[k][0], front: HEADS[k][1] } : null;
   }
 
@@ -73,12 +74,17 @@ export function maker({ dishes, gloss }) {
     const add = (n, p) => { n.price = n.price ? `${n.price} / ${nums(p.text)}` : nums(p.text); p.used = 1; };
     for (const [, l, p] of pairs.sort((a, b) => a[0] - b[0])) if (!p.used && !l.price) add(l, p);
     for (const p of prices) if (!p.used) { const n = pairs.find(x => x[2] === p)?.[1] || names.filter(l => !l.price && p.y > l.y && p.y - l.y < 3.2 * l.h && p.l < l.r && p.r > l.l).sort((a, b) => b.y - a.y)[0]; if (n) add(n, p); }
+    // A "$" misread as a digit makes one price ten times the rest: "5110" for "$110".
+    const typical = names.flatMap(l => l.price ? l.price.split(' / ') : []).sort((a, b) => a - b), middle = +typical[typical.length >> 1] || 0;
+    for (const l of names) if (l.price) l.price = l.price.split(' / ').map(p => p.length === 4 && /^[58]/.test(p) && middle < 500 ? p.slice(1) : p).join(' / ');
     const priced = names.filter(l => l.price).length > 2;
     // Reading order: columns left to right, each from top to bottom.
     // Priced lines set the columns, so a centered title or a long description can't start one of its own.
     const width = Math.max(...names.map(x => x.r)) - Math.min(...names.map(x => x.l)), cols = [];
     for (const l of (priced ? names.filter(x => x.price) : [...names]).sort((a, b) => a.l - b.l)) { const k = cols.at(-1); if (k && (l.l - k.l < width * .16 || (l.l + l.r) / 2 < k.edge)) { k.push(l); k.edge = Math.max(k.edge, Math.min(l.r, k.l + width * .4)); } else cols.push(Object.assign([l], { l: l.l, edge: Math.min(l.r, l.l + width * .4) })); }
     if (priced) for (const l of names) if (!l.price) (cols.filter(k => k.l < l.l + width * .06).at(-1) || cols[0]).push(l);
+    // In a taco place, "orden de bistec" next to "orden de tacos al pastor" is an order of tacos too.
+    const tacos = names.some(l => /^\W*orden de tacos/.test(fold(l.text)));
     const items = []; let head = null, last = null;
     for (const col of cols) {
       last = null;
@@ -87,8 +93,10 @@ export function maker({ dishes, gloss }) {
         const lower = /^[a-záéíóúñ(]/.test(l.text), smaller = last && l.h < last.h * .86;
         if (near && !l.price && (lower || smaller || (last.note && l.h < last.h * .95) || (priced && last.price && !h && match(l.text)?.extra !== 0))) { last.note = (last.note ? last.note + ' ' : '') + l.text; last.end = l.y; continue; }
         if (h && !(near && last.price && l.h <= last.h * 1.05)) { const m = match(l.text); if (!m || words(l.text).length < 2 || m.d.es.split(' ').length < 2) { head = h; last = null; continue; } }
-        let m = match(l.text); if (head?.front && (!m || m.s < 1.5)) { const f = match(`${head.front} ${l.text}`); if (f && f.s > (m?.s || 0) + .6 && f.d.es.split(' ').length > 1) m = f; }
-        const ex = explain(m ? l.text.replace(/[^\s,;()]+/g, w => m.used.has(one(fold(w))) ? '' : w).replace(/^[\s,]+|^\s*(de|del|la|el)\s+/gi, '') : l.text); if (!m && !l.price && !(ex.known && ex.foods.length && ex.missed <= ex.known)) continue;
+        // "Bistec" under a Tlayudas heading is a tlayuda, unless the line names a dish of its own.
+        const front = head?.front || (tacos && /^\W*orden de /.test(fold(l.text)) ? 'tacos' : ''), own = l.text.replace(/\s*\(?\b\d+\s*(tacos|piezas|pzas?)\.?\)?/gi, '');
+        let m = match(own); if (front && (!m || m.d.gen || m.s < 1.5) && !(m && fold(m.d.es).startsWith(fold(front).slice(0, 4)))) { const f = match(`${front} ${own.replace(/^\W*orden de /i, '')}`); if (f && (!m || m.d.gen || (f.s > m.s + .6 && !f.d.gen))) m = f; }
+        const ex = explain(m ? own.replace(/[^\s,;()]+/g, w => m.used.has(one(fold(w))) ? '' : w).replace(/^[\s,]+|^\s*(de|del|la|el)\s+/gi, '') : own); if (!m && !l.price && !(ex.known && ex.foods.length && ex.missed <= ex.known)) continue;
         last = { es: tidy(l.text), price: l.price || '', head: head?.en || '', m, ex, h: l.h, end: l.y, note: '' }; items.push(last);
       }
     }
@@ -98,4 +106,4 @@ export function maker({ dishes, gloss }) {
     });
   };
 }
-const tidy = t => { const s = t.replace(/\s*\(\s*\d+[^)]*\)/g, '').replace(/^[\s*•·\-–.]+|[\s*•·\-–.,:]+$/g, '').replace(/,(?=\S)/g, ', '); const low = s === s.toUpperCase() ? s.toLowerCase() : s; return low ? low[0].toUpperCase() + low.slice(1) : low; };
+const tidy = t => { const s = t.replace(/^\W+/, '').replace(/\s*\(\s*\d+[^)]*\)/g, '').replace(/^[\s*•·\-–.]+|[\s*•·\-–.,:]+$/g, '').replace(/,(?=\S)/g, ', '); const low = s === s.toUpperCase() ? s.toLowerCase() : s; return low ? low[0].toUpperCase() + low.slice(1) : low; };

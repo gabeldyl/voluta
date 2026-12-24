@@ -77,3 +77,45 @@ chuleta de cerdo|pork chop plate
 pechuga de pollo|grilled chicken breast plate
 pechuga rellena|stuffed chicken breast
 pechuga empanizada|breaded chicken breast
+tacos|tacos corn tortilla Mexico
+tostada|tostadas Mexican food
+tamal|tamales Mexico
+enchiladas|enchiladas plate Mexico
+empanada|empanadas mexicanas
+ensalada|green salad plate
+sopa|sopa mexicana bowl
+crema de|cream soup bowl
+caldo|caldo mexicano
+mole|mole Mexican chicken plate
+pescado|grilled fish plate
+filete|beef fillet plate
+camarones|shrimp plate
+pulpo|octopus plate
+coctel|Mexican shrimp cocktail
+pollo|grilled chicken plate
+bistec|bistec plate
+chuleta|pork chop plate
+costillas|pork ribs plate
+rib eye|rib eye steak plate
+new york|strip steak plate
+pastor|trompo al pastor
+chorizo|chorizo cooked plate
+huevos|fried eggs plate Mexico
+pasta|pasta plate
+espagueti|spaghetti plate
+pizza|pizza
+sándwich|sandwich plate
+baguette|baguette sandwich
+arroz|Mexican rice
+frijoles|refried beans Mexico
+papas|french fries plate
+pastel|cake slice plate
+pay|pie slice plate
+crepas|crepes plate
+agua|aguas frescas Mexico
+jugo|fruit juice glass
+café|coffee cup Mexico
+té|cup of tea
+vino|glass of wine
+tacos de chuleta|tacos chuleta
+alitas|chicken wings plate

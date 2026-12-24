@@ -312,3 +312,49 @@ vino blanco|un vino blanco|White wine|vegetarian|0|Drinks|grapes
 sangría|una sangría|Red wine with lime or fruit|vegetarian|0|Drinks|red wine, lime, sugar, fruit
 coco frío|un coco frío|Cold coconut to drink from, then eat|vegetarian|0|Drinks|coconut
 tascalate|un tascalate|Cold drink of toasted corn, cacao and achiote, from Chiapas|vegetarian|0|Drinks|toasted corn, cacao, achiote, cinnamon, sugar
+tacos de pollo|unos tacos de pollo|Grilled or shredded chicken in soft corn tortillas|chicken|0|Tacos|chicken, corn tortilla, onion, cilantro, lime
+tacos de chuleta|unos tacos de chuleta|Chopped griddled pork chop in soft corn tortillas|pork|0|Tacos|pork chop, corn tortilla, onion, cilantro, lime
+tacos de camarones empanizados|unos tacos de camarones empanizados|Breaded, fried shrimp in tortillas with cabbage and creamy sauce|shellfish, wheat, egg|0|Tacos|shrimp, breadcrumbs, cabbage, chipotle mayonnaise, tortilla
+alitas|unas alitas|Chicken wings, fried and sauced|chicken|1|Starters|chicken wings, hot sauce or barbecue sauce, butter
+club sándwich|un club sándwich|Triple-decker toasted sandwich with chicken, ham and cheese|chicken, pork, wheat, dairy, egg|0|Street food|toast, chicken, ham, cheese, lettuce, tomato, mayonnaise
+# General entries, marked ~: used when the menu names a kind of dish the list doesn't have, such as "tlayuda de bistec". Not shown in the dish guide.
+~tacos|unos tacos|Small soft tortillas with a filling, onion, cilantro and salsa|beef|0|Tacos|corn tortilla, onion, cilantro, lime, salsa
+~tostada|una tostada|Flat, crisp tortilla piled with toppings|dairy|0|Street food|crisp tortilla, beans, lettuce, cream, cheese
+~tamal|un tamal|Corn dough with a filling, steamed in a corn husk or banana leaf|lard|0|Street food|corn dough, lard, corn husk
+~enchiladas|unas enchiladas|Filled, rolled tortillas covered in sauce|dairy|1|Mains|corn tortilla, chili sauce, cream, cheese, onion
+~empanada|una empanada|Folded, filled dough, fried or cooked on a griddle|wheat|0|Street food|corn or wheat dough
+~ensalada|una ensalada|Salad|vegetarian|0|Starters|lettuce, tomato, cucumber
+~sopa|una sopa|Soup|chicken|0|Soups|broth, vegetables
+~crema de|una crema|Smooth, creamy soup|dairy|0|Soups|cream, broth, onion
+~caldo|un caldo|Broth with meat and vegetables|chicken|0|Soups|broth, vegetables, cilantro, lime
+~mole|un mole|Rich sauce of chilies, spices, nuts and seeds, over meat|nuts, sesame|1|Mains|dried chilies, sesame, nuts, spices
+~pescado|un pescado|Fish, usually the catch of the day|fish|0|Seafood|fish, garlic, lime
+~filete|un filete|Fillet of beef or fish|beef|0|Mains|beef or fish fillet
+~camarones|unos camarones|Shrimp|shellfish|0|Seafood|shrimp, garlic, lime
+~pulpo|un pulpo|Octopus|shellfish|0|Seafood|octopus, garlic, lime
+~coctel|un coctel|Cold seafood in tomato sauce, or a mixed drink|shellfish|1|Seafood|tomato sauce, onion, cilantro, avocado, lime
+~pollo|un pollo|Chicken|chicken|0|Mains|chicken
+~bistec|un bistec|Thin beef steak from the griddle|beef|0|Mains|beef
+~chuleta|una chuleta|Griddled pork chop|pork|0|Mains|pork chop
+~costillas|unas costillas|Ribs, usually pork|pork|0|Mains|pork ribs
+~rib eye|un rib eye|Grilled rib eye steak|beef|0|Mains|rib eye beef, salt
+~new york|un new york|Grilled strip steak|beef|0|Mains|strip steak, salt
+~pastor|un pastor|Marinated pork shaved off a spit, with pineapple|pork|1|Tacos|pork, dried chili, achiote, pineapple
+~chorizo|un chorizo|Spiced pork sausage|pork|1|Starters|pork sausage, dried chili, vinegar
+~huevos|unos huevos|Eggs|egg|0|Breakfast|eggs, beans, tortillas
+~pasta|una pasta|Pasta|wheat|0|Mains|pasta
+~espagueti|un espagueti|Spaghetti|wheat|0|Mains|spaghetti
+~pizza|una pizza|Pizza|wheat, dairy|0|Mains|wheat dough, tomato sauce, cheese
+~sándwich|un sándwich|Sandwich on sliced bread|wheat|0|Street food|sliced bread, mayonnaise
+~baguette|un baguette|Sandwich on a crusty roll|wheat|0|Street food|crusty bread
+~arroz|un arroz|Rice|vegetarian|0|Sides|rice
+~frijoles|unos frijoles|Beans|vegetarian|0|Sides|beans, onion
+~papas|unas papas|Potatoes, often fries|vegetarian|0|Sides|potato, salt
+~pastel|un pastel|Slice of cake|wheat, egg, dairy|0|Sweets|flour, egg, sugar, butter
+~pay|un pay|Slice of pie|wheat, dairy|0|Sweets|crumb crust, cream
+~crepas|unas crepas|Thin pancakes with a filling|wheat, egg, dairy|0|Sweets|flour, egg, milk
+~agua|un agua|Water, or cold fruit water when it names a fruit|vegetarian|0|Drinks|water
+~jugo|un jugo|Fresh juice|vegetarian|0|Drinks|fruit
+~café|un café|Coffee|vegetarian|0|Drinks|coffee
+~té|un té|Hot tea|vegetarian|0|Drinks|tea, hot water
+~vino|un vino|Wine|vegetarian|0|Drinks|grapes
