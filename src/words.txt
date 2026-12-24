@@ -1,0 +1,894 @@
+# Look-up library. English | Spanish. Several English words can share a line, separated by commas.
+## People and family
+I, me|yo
+you|usted
+you (informal)|tú
+he|él
+she|ella
+we|nosotros
+they|ellos
+man|el hombre
+woman|la mujer
+boy|el niño
+girl|la niña
+baby|el bebé
+child, kid|el niño
+friend|el amigo
+friend (woman)|la amiga
+husband|el esposo
+wife|la esposa
+boyfriend|el novio
+girlfriend|la novia
+mother, mom|la mamá
+father, dad|el papá
+brother|el hermano
+sister|la hermana
+son|el hijo
+daughter|la hija
+grandmother|la abuela
+grandfather|el abuelo
+family|la familia
+people|la gente
+person|la persona
+couple|la pareja
+name|el nombre
+last name|el apellido
+sir, mister|señor
+ma'am|señora
+miss|señorita
+young man, waiter|joven
+tourist|el turista
+neighbor|el vecino
+boss, owner|el dueño
+## Questions and small words
+what|qué
+who|quién
+where|dónde
+when|cuándo
+why|por qué
+because|porque
+how|cómo
+how much|cuánto
+how many|cuántos
+which|cuál
+and|y
+or|o
+but|pero
+with|con
+without|sin
+for|para
+from, of|de
+to|a
+in, on|en
+if|si
+also, too|también
+neither|tampoco
+more|más
+less|menos
+very|muy
+a lot, much|mucho
+a little|un poco
+enough|suficiente
+too much|demasiado
+nothing|nada
+something|algo
+everything, all|todo
+nobody|nadie
+someone|alguien
+always|siempre
+never|nunca
+sometimes|a veces
+maybe|tal vez
+only|sólo
+almost|casi
+again|otra vez
+already|ya
+not yet|todavía no
+together|juntos
+separate|separado
+same|igual
+different|diferente
+other, another|otro
+this|este
+that|ese
+here|aquí
+there|ahí
+over there|allá
+## Time
+today|hoy
+tomorrow|mañana
+yesterday|ayer
+now|ahora
+later|más tarde
+soon|pronto
+before|antes
+after|después
+early|temprano
+late|tarde
+morning|la mañana
+afternoon|la tarde
+night|la noche
+tonight|esta noche
+noon|el mediodía
+midnight|la medianoche
+minute|el minuto
+hour, time|la hora
+day|el día
+week|la semana
+weekend|el fin de semana
+month|el mes
+year|el año
+Monday|lunes
+Tuesday|martes
+Wednesday|miércoles
+Thursday|jueves
+Friday|viernes
+Saturday|sábado
+Sunday|domingo
+January|enero
+February|febrero
+March|marzo
+April|abril
+May|mayo
+June|junio
+July|julio
+August|agosto
+September|septiembre
+October|octubre
+November|noviembre
+December|diciembre
+Christmas|la Navidad
+New Year|el Año Nuevo
+Happy New Year|feliz año nuevo
+Merry Christmas|feliz Navidad
+birthday|el cumpleaños
+anniversary|el aniversario
+holiday|el día festivo
+vacation|las vacaciones
+clock, watch|el reloj
+## Numbers and amounts
+zero|cero
+one|uno
+two|dos
+three|tres
+four|cuatro
+five|cinco
+six|seis
+seven|siete
+eight|ocho
+nine|nueve
+ten|diez
+seventeen|diecisiete
+eighteen|dieciocho
+nineteen|diecinueve
+six hundred|seiscientos
+eight hundred|ochocientos
+first|primero
+second|segundo
+third|tercero
+last|último
+half|medio
+quarter|cuarto
+dozen|una docena
+pair|un par
+double|doble
+kilo|el kilo
+liter|el litro
+number|el número
+## Doing things
+to be able, can|poder
+to want|querer
+to need|necesitar
+to have|tener
+to go|ir
+to come|venir
+to leave, go out|salir
+to arrive|llegar
+to enter|entrar
+to return, come back|regresar
+to stay|quedarse
+to wait|esperar
+to stop|parar
+to walk|caminar
+to run|correr
+to swim|nadar
+to surf|surfear
+to dance|bailar
+to sing|cantar
+to drive|manejar
+to ride, get on|subir
+to get off|bajar
+to eat|comer
+to drink|tomar
+to cook|cocinar
+to order, ask for|pedir
+to pay|pagar
+to charge|cobrar
+to buy|comprar
+to sell|vender
+to rent|rentar
+to try, taste|probar
+to share|compartir
+to carry, take|llevar
+to bring|traer
+to give|dar
+to put|poner
+to take, grab|agarrar
+to look for|buscar
+to find|encontrar
+to lose|perder
+to open|abrir
+to close|cerrar
+to turn on|prender
+to turn off|apagar
+to use|usar
+to fix|arreglar
+to clean|limpiar
+to wash|lavar
+to help|ayudar
+to call|llamar
+to speak, talk|hablar
+to say, tell|decir
+to ask|preguntar
+to answer|contestar
+to listen|escuchar
+to hear|oír
+to see|ver
+to look, watch|mirar
+to read|leer
+to write|escribir
+to learn|aprender
+to understand|entender
+to know|saber
+to know (a person or place)|conocer
+to think|pensar
+to believe|creer
+to remember|recordar
+to forget|olvidar
+to like|gustar
+to love|amar
+to feel|sentir
+to sleep|dormir
+to wake up|despertar
+to rest|descansar
+to sit down|sentarse
+to stand up|pararse
+to shower|bañarse
+to work|trabajar
+to study|estudiar
+to travel|viajar
+to visit|visitar
+to live|vivir
+to play|jugar
+to begin, start|empezar
+to finish|terminar
+to change, exchange|cambiar
+to send|mandar
+to receive|recibir
+to show|mostrar
+to follow|seguir
+to fall|caerse
+to break|romper
+to smoke|fumar
+to laugh|reír
+to cry|llorar
+to celebrate|celebrar
+to take a photo|tomar una foto
+to charge (a phone)|cargar
+to sign|firmar
+to meet|conocer
+to recommend|recomendar
+to cross|cruzar
+## Describing
+good|bueno
+bad|malo
+better|mejor
+worse|peor
+big|grande
+small|chico
+tall|alto
+short|bajo
+long|largo
+new|nuevo
+old|viejo
+young|joven
+pretty, beautiful|bonito
+handsome|guapo
+ugly|feo
+hot|caliente
+cold|frío
+warm|tibio
+fresh, cool|fresco
+clean|limpio
+dirty|sucio
+dry|seco
+wet|mojado
+full|lleno
+empty|vacío
+open|abierto
+closed|cerrado
+fast|rápido
+slow|lento
+easy|fácil
+difficult, hard|difícil
+safe|seguro
+dangerous|peligroso
+quiet, calm|tranquilo
+loud|ruidoso
+cheap|barato
+expensive|caro
+free (no cost)|gratis
+free, available|libre
+busy, occupied|ocupado
+ready|listo
+tired|cansado
+hungry|con hambre
+thirsty|con sed
+happy|contento
+sad|triste
+angry|enojado
+scared|asustado
+sick|enfermo
+hurt, injured|herido
+drunk|borracho
+lost|perdido
+important|importante
+interesting|interesante
+boring|aburrido
+funny|chistoso
+strange|raro
+famous|famoso
+friendly, kind|amable
+strong|fuerte
+soft, smooth|suave
+heavy|pesado
+light (weight)|ligero
+broken|roto
+true, correct|correcto
+wrong|equivocado
+delicious|delicioso
+tasty|rico
+sweet|dulce
+salty|salado
+sour|agrio
+bitter|amargo
+spicy|picoso
+raw|crudo
+ripe|maduro
+fried|frito
+grilled|asado
+handmade|hecho a mano
+real|de verdad
+perfect|perfecto
+## Colors
+color|el color
+red|rojo
+orange (color)|anaranjado
+yellow|amarillo
+green|verde
+blue|azul
+purple|morado
+pink|rosa
+brown|café
+black|negro
+white|blanco
+gray|gris
+gold|dorado
+silver (color)|plateado
+## Food and drink
+food|la comida
+breakfast|el desayuno
+lunch|la comida
+dinner|la cena
+snack|la botana
+appetizer|la entrada
+main course|el plato fuerte
+bread|el pan
+butter|la mantequilla
+egg, eggs|el huevo
+scrambled eggs|huevos revueltos
+fried eggs|huevos estrellados
+bacon|el tocino
+ham|el jamón
+sausage|la salchicha
+steak|el bistec
+beef|la carne de res
+pork|el puerco
+chicken|el pollo
+turkey|el pavo
+fish|el pescado
+tuna|el atún
+salmon|el salmón
+shrimp|los camarones
+lobster|la langosta
+oysters|los ostiones
+seafood|los mariscos
+ceviche|el ceviche
+rice|el arroz
+pasta|la pasta
+potato|la papa
+french fries|las papas fritas
+tomato|el jitomate
+onion|la cebolla
+garlic|el ajo
+cilantro|el cilantro
+lettuce|la lechuga
+cucumber|el pepino
+carrot|la zanahoria
+mushroom|el champiñón
+corn truffle|el huitlacoche
+squash blossom|la flor de calabaza
+cactus|el nopal
+fruit|la fruta
+apple|la manzana
+banana|el plátano
+orange|la naranja
+strawberry|la fresa
+grapes|las uvas
+lime, lemon|el limón
+coconut|el coco
+pineapple|la piña
+passion fruit|el maracuyá
+guava|la guayaba
+cheese|el queso
+milk|la leche
+cream|la crema
+yogurt|el yogur
+ice cream|el helado
+popsicle|la paleta
+cake|el pastel
+cookie|la galleta
+chocolate|el chocolate
+sugar|el azúcar
+honey|la miel
+salt|la sal
+pepper|la pimienta
+hot sauce, salsa|la salsa
+oil|el aceite
+vinegar|el vinagre
+nuts|las nueces
+peanut|el cacahuate
+soup|la sopa
+broth|el caldo
+hominy stew|el pozole
+chilaquiles|los chilaquiles
+enchiladas|las enchiladas
+taco|el taco
+burrito|el burrito
+hamburger|la hamburguesa
+sandwich|el sándwich
+pizza|la pizza
+water|el agua
+bottle of water|una botella de agua
+coffee|el café
+tea|el té
+juice|el jugo
+beer|la cerveza
+draft beer|la cerveza de barril
+wine|el vino
+tequila|el tequila
+mezcal|el mezcal
+rum|el ron
+vodka|el vodka
+cocktail|el coctel
+ice|el hielo
+bottle|la botella
+can|la lata
+cup|la taza
+glass|el vaso
+wine glass|la copa
+plate, dish|el plato
+bowl|el tazón
+napkin|la servilleta
+menu|la carta
+check, bill|la cuenta
+tip|la propina
+waiter|el mesero
+waitress|la mesera
+table|la mesa
+chair|la silla
+restaurant|el restaurante
+bar|el bar
+bakery|la panadería
+café|la cafetería
+vegetarian|vegetariano
+vegan|vegano
+## Getting around
+airport|el aeropuerto
+plane|el avión
+bus|el autobús
+bus station|la terminal de autobuses
+metro, subway|el metro
+train|el tren
+taxi|el taxi
+car|el coche
+bicycle, bike|la bicicleta
+motorcycle|la moto
+scooter|la motoneta
+boat|el barco
+helmet|el casco
+driver|el chofer
+driver's license|la licencia de manejar
+gas station|la gasolinera
+parking|el estacionamiento
+road, highway|la carretera
+street|la calle
+corner|la esquina
+block|la cuadra
+bridge|el puente
+traffic light|el semáforo
+map|el mapa
+address|la dirección
+left|izquierda
+right|derecha
+straight|derecho
+up|arriba
+down|abajo
+inside|adentro
+outside|afuera
+near, close|cerca
+far|lejos
+in front|enfrente
+behind|atrás
+next to|al lado
+between|entre
+north|el norte
+south|el sur
+east|el este
+west|el oeste
+ticket|el boleto
+round trip|viaje redondo
+one way|viaje sencillo
+seat|el asiento
+trip|el viaje
+luggage, bags|el equipaje
+suitcase|la maleta
+backpack|la mochila
+## Places
+city|la ciudad
+town, village|el pueblo
+downtown|el centro
+neighborhood|la colonia
+square, plaza|la plaza
+park|el parque
+museum|el museo
+church|la iglesia
+cathedral|la catedral
+market|el mercado
+supermarket|el supermercado
+convenience store|la tienda
+mall|la plaza comercial
+bookstore|la librería
+bank|el banco
+ATM|el cajero automático
+post office|el correo
+pharmacy|la farmacia
+hospital|el hospital
+police station|la estación de policía
+embassy|la embajada
+hotel|el hotel
+house|la casa
+apartment|el departamento
+bathroom, restroom|el baño
+kitchen|la cocina
+pool|la alberca
+gym|el gimnasio
+laundry|la lavandería
+nightclub|el antro
+movie theater|el cine
+theater|el teatro
+stadium|el estadio
+wrestling|la lucha libre
+zoo|el zoológico
+garden|el jardín
+beach|la playa
+mountain|la montaña
+river|el río
+lake|el lago
+lagoon|la laguna
+forest|el bosque
+jungle|la selva
+island|la isla
+country|el país
+Mexico|México
+Mexico City|Ciudad de México
+United States|Estados Unidos
+## Hotel and home
+room|el cuarto
+bed|la cama
+pillow|la almohada
+blanket|la cobija
+sheets|las sábanas
+towel|la toalla
+soap|el jabón
+shampoo|el champú
+toilet|la taza del baño
+toilet paper|el papel de baño
+shower|la regadera
+sink|el lavabo
+mirror|el espejo
+door|la puerta
+window|la ventana
+key|la llave
+lock|la cerradura
+light|la luz
+lamp|la lámpara
+fan|el ventilador
+air conditioning|el aire acondicionado
+heat|la calefacción
+outlet, plug|el enchufe
+charger|el cargador
+adapter|el adaptador
+battery|la pila
+phone|el teléfono
+cell phone|el celular
+computer|la computadora
+internet|el internet
+wifi|el wifi
+password|la contraseña
+television|la televisión
+refrigerator|el refrigerador
+trash|la basura
+stairs|las escaleras
+elevator|el elevador
+floor, story|el piso
+balcony|el balcón
+roof, rooftop|la azotea
+noise|el ruido
+hammock|la hamaca
+mosquito net|el mosquitero
+## Shopping and money
+money|el dinero
+cash|el efectivo
+card|la tarjeta
+credit card|la tarjeta de crédito
+change|el cambio
+bill (money)|el billete
+coin|la moneda
+peso|el peso
+dollar|el dólar
+price|el precio
+discount|el descuento
+sale|la oferta
+receipt|el recibo
+bag|la bolsa
+box|la caja
+gift, present|el regalo
+souvenir|el recuerdo
+postcard|la postal
+stamp|el timbre
+book|el libro
+newspaper|el periódico
+magazine|la revista
+clothes|la ropa
+shirt|la camisa
+t-shirt|la playera
+pants|los pantalones
+shorts|los shorts
+dress|el vestido
+skirt|la falda
+sweater|el suéter
+jacket|la chamarra
+underwear|la ropa interior
+socks|los calcetines
+shoes|los zapatos
+sandals|los huaraches
+boots|las botas
+hat|el sombrero
+cap|la gorra
+belt|el cinturón
+sunglasses|los lentes de sol
+glasses|los lentes
+umbrella|el paraguas
+ring|el anillo
+necklace|el collar
+earrings|los aretes
+bracelet|la pulsera
+purse|la bolsa
+wallet|la cartera
+leather|el cuero
+cotton|el algodón
+wool|la lana
+wood|la madera
+clay|el barro
+glass (material)|el vidrio
+rug|el tapete
+painting|la pintura
+art|el arte
+crafts|las artesanías
+size|la talla
+cigarettes|los cigarros
+lighter|el encendedor
+## Body and health
+body|el cuerpo
+head|la cabeza
+face|la cara
+eye|el ojo
+ear|la oreja
+nose|la nariz
+mouth|la boca
+tooth|el diente
+tongue|la lengua
+throat|la garganta
+neck|el cuello
+shoulder|el hombro
+arm|el brazo
+elbow|el codo
+hand|la mano
+finger|el dedo
+chest|el pecho
+stomach|el estómago
+back|la espalda
+leg|la pierna
+knee|la rodilla
+ankle|el tobillo
+foot|el pie
+skin|la piel
+heart|el corazón
+hair|el pelo
+blood|la sangre
+pain|el dolor
+fever|la fiebre
+cold (illness)|la gripa
+cough|la tos
+allergy|la alergia
+infection|la infección
+wound, cut|la herida
+burn|la quemadura
+sunburn|la quemadura de sol
+bite, sting|la picadura
+nausea|la náusea
+diarrhea|la diarrea
+dizzy|mareado
+pregnant|embarazada
+medicine|la medicina
+pill|la pastilla
+antibiotic|el antibiótico
+aspirin|la aspirina
+bandage|la venda
+band-aid|la curita
+prescription|la receta
+condoms|los condones
+tampons|los tampones
+pads|las toallas femeninas
+diapers|los pañales
+sunscreen|el bloqueador
+bug spray, repellent|el repelente
+toothbrush|el cepillo de dientes
+toothpaste|la pasta de dientes
+razor|el rastrillo
+doctor|el doctor
+dentist|el dentista
+nurse|la enfermera
+ambulance|la ambulancia
+insurance|el seguro
+## Nature, weather and beach
+sun|el sol
+moon|la luna
+star|la estrella
+sky|el cielo
+rain|la lluvia
+wind|el viento
+storm|la tormenta
+hurricane|el huracán
+earthquake|el temblor
+weather|el clima
+heat (weather)|el calor
+sea, ocean|el mar
+wave|la ola
+sand|la arena
+shade|la sombra
+shell|la concha
+rock|la roca
+tide|la marea
+surfboard|la tabla
+snorkel|el esnórquel
+fins|las aletas
+life jacket|el chaleco salvavidas
+lifeguard|el salvavidas
+sunrise|el amanecer
+sunset|la puesta del sol
+flower|la flor
+tree|el árbol
+palm tree|la palmera
+dog|el perro
+cat|el gato
+bird|el pájaro
+fish (alive)|el pez
+turtle|la tortuga
+dolphin|el delfín
+whale|la ballena
+shark|el tiburón
+jellyfish|la medusa
+crocodile|el cocodrilo
+iguana|la iguana
+snake|la víbora
+spider|la araña
+scorpion|el alacrán
+mosquito|el mosquito
+cockroach|la cucaracha
+butterfly|la mariposa
+horse|el caballo
+## Fun and culture
+party|la fiesta
+music|la música
+band|la banda
+song|la canción
+concert|el concierto
+movie|la película
+game|el juego
+soccer|el futbol
+ball|la pelota
+photo, picture|la foto
+camera|la cámara
+tour|el recorrido
+guide|el guía
+history|la historia
+pyramid|la pirámide
+ruins|las ruinas
+artist|el artista
+skull|la calavera
+mask|la máscara
+candle|la vela
+fireworks|los fuegos artificiales
+wedding|la boda
+honeymoon|la luna de miel
+## Safety and paperwork
+help|ayuda
+danger|peligro
+caution|cuidado
+police|la policía
+thief|el ladrón
+fire|el fuego
+accident|el accidente
+emergency|la emergencia
+passport|el pasaporte
+ID|la identificación
+visa|la visa
+customs|la aduana
+form|el formulario
+signature|la firma
+problem|el problema
+question|la pregunta
+answer|la respuesta
+reservation|la reservación
+appointment|la cita
+line (to wait)|la fila
+rule|la regla
+forbidden|prohibido
+push|empuje
+pull|jale
+entrance|la entrada
+exit|la salida
+## Useful extras
+thing|la cosa
+word|la palabra
+language|el idioma
+Spanish|español
+English|inglés
+work, job|el trabajo
+school|la escuela
+idea|la idea
+plan|el plan
+place|el lugar
+side|el lado
+end|el final
+beginning|el principio
+luck|la suerte
+good luck|buena suerte
+congratulations|felicidades
+of course|claro
+okay|está bien
+agreed, deal|de acuerdo
+really|de veras
+exactly|exacto
+don't worry|no se preocupe
+be careful|tenga cuidado
+straw|el popote
+pen|la pluma
+pencil|el lápiz
+paper|el papel
+scissors|las tijeras
+knife|el cuchillo
+rope|la cuerda
+tool|la herramienta

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voluta</title>
+<meta name="description" content="A Mexican Spanish phrasebook that works offline, with phonetics, audio and a speaking check.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170d1e" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="view" tabindex="-1"></main>
+<nav id="tabs" aria-label="Main"></nav>
+<aside id="detail" aria-label="Phrase" hidden></aside>
+<div id="dialog" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Voluta needs JavaScript turned on.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

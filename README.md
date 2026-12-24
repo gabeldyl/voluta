@@ -1,0 +1,23 @@
+# Voluta
+
+An installable Mexican Spanish phrasebook that works with no signal: pick a situation, see phrases with easy phonetics, hear them, say them and get a pass or "not yet".
+
+- `src/phrases.txt`, `src/words.txt`: all the Spanish. Edit these to change content.
+- `src/lib/phonetics.js`: writes "KWAHN-toh KWEHS-tah". Styles and exceptions are at the top.
+- `src/lib/score.js`: how forgiving the speaking check is.
+- `tools/art.mjs`: draws the block prints. `PALETTE` recolours them.
+- `src/static/app.css`: the look.
+- `docs/`: the finished app, served by GitHub Pages.
+
+After an edit, run `node tools/build.mjs`. New Spanish lines also need recordings:
+
+    node tools/content.mjs list > es.json
+    python tools/voices.py es.json <piper voice folder> wav/<voice folder name>     # for both voices
+    # convert each .wav to .mp3 next to it (mono, 22.05 kHz, 40 kbps), then
+    node tools/build.mjs wav
+
+Everything runs on the phone. Lists, progress and recordings are never sent anywhere.
+
+## Credits
+
+Speech recognition: [Vosk](https://github.com/alphacep/vosk-api) small Spanish model and [vosk-browser](https://github.com/lichess-org/vosk-browser) (Apache 2.0). Voices: [Piper](https://github.com/OHF-Voice/piper1-gpl) `es_MX-claude-high` and `es_MX-ald-medium`. Icons: [Phosphor](https://phosphoricons.com) (MIT). Type: Gabarito and Figtree (SIL Open Font License).

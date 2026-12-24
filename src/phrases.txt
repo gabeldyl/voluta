@@ -1,0 +1,805 @@
+# Phrases by situation. Edit freely, then run `npm run build`.
+# @id | Name | icon | color | one-line hint
+# ## Section name
+# Spanish = English ; optional tip
+# < Spanish = English        something you may HEAR back
+# * Spanish = English        a single useful word
+# > Spanish = English        a likely reply to the phrase right above it
+
+@essentials | Essentials | hand-waving | pink | The ones you'll use every hour
+## Every day
+Hola = Hello
+Buenos días = Good morning ; Until about noon. Greet people before you ask for anything.
+Buenas tardes = Good afternoon ; From noon until dark.
+Buenas noches = Good evening, good night
+Por favor = Please
+Gracias = Thank you
+Muchas gracias = Thank you very much
+De nada = You're welcome
+Sí = Yes
+No = No
+Con permiso = Excuse me (passing by) ; To get past someone, or when leaving a table.
+Disculpe = Excuse me (getting attention)
+Perdón = Sorry
+## When you're stuck
+No entiendo = I don't understand
+Hablo poquito español = I speak a little Spanish
+¿Habla inglés? = Do you speak English?
+> Un poquito = A little
+> No, lo siento = No, sorry
+¿Puede hablar más despacio, por favor? = Can you speak more slowly, please?
+¿Me lo puede repetir? = Can you repeat that?
+¿Cómo se dice esto en español? = How do you say this in Spanish? ; Point at the thing.
+¿Me lo puede escribir? = Can you write it down for me?
+¿Qué significa? = What does it mean?
+No sé = I don't know
+## Quick needs
+¿Dónde está el baño? = Where is the bathroom?
+> Al fondo a la derecha = In the back, on the right
+> Está ocupado = It's occupied
+> Es sólo para clientes = It's for customers only
+¿Cuánto cuesta? = How much does it cost?
+> Cincuenta pesos = Fifty pesos
+> Ciento veinte pesos = A hundred and twenty pesos
+¿Me puede ayudar? = Can you help me?
+> Claro que sí = Of course
+> ¿Qué necesita? = What do you need?
+Quiero esto, por favor = I want this, please
+Está bien = That's fine
+No, gracias = No, thank you ; Said with a smile, this is all a street vendor needs.
+Un momento, por favor = One moment, please
+¡Vámonos! = Let's go!
+< ¿Mande? = Pardon? What was that? ; Very Mexican, and polite.
+< Ahorita = In a bit ; Could mean now, soon, or never.
+< Pásele = Come on in, go ahead
+
+@smalltalk | Small talk | chats-circle | violet | Meeting people and being friendly
+## Saying hello
+¿Cómo está? = How are you? ; Polite. With someone your age, ¿Cómo estás?
+> Bien, gracias a Dios = Well, thank God
+> Muy bien, ¿y usted? = Very well, and you?
+¿Qué tal? = How's it going?
+Muy bien, ¿y usted? = Very well, and you?
+Mucho gusto = Nice to meet you
+¿Cómo se llama? = What's your name?
+Me llamo... = My name is... ; Add your name at the end.
+Le presento a mi esposa = This is my wife
+Le presento a mi esposo = This is my husband
+## About you
+Somos de Estados Unidos = We're from the United States
+Estamos de vacaciones = We're on vacation
+Es nuestra primera vez en México = It's our first time in Mexico
+Nos encanta México = We love Mexico
+Vamos a Puerto Escondido = We're going to Puerto Escondido
+Nos quedamos una semana = We're staying a week
+Estamos aprendiendo español = We're learning Spanish
+Estamos casados = We're married
+## Keeping it going
+¿De dónde es usted? = Where are you from?
+¿Es de aquí? = Are you from here?
+> Sí, soy de aquí = Yes, I'm from here
+> No, soy de Oaxaca = No, I'm from Oaxaca
+¿A qué se dedica? = What do you do for work?
+¿Tiene hijos? = Do you have children?
+¿Qué lugar nos recomienda? = What place do you recommend?
+> Tienen que ir al centro = You have to go downtown
+¿Cuál es su comida favorita? = What's your favorite food?
+¡Qué bonito! = How beautiful!
+¡Qué padre! = How cool! ; Everyday Mexican slang.
+¿En serio? = Really?
+Qué lástima = That's a shame
+Hace mucho calor hoy = It's very hot today
+¿Nos puede tomar una foto? = Can you take a photo of us?
+¡Salud! = Cheers! ; Also what you say after a sneeze.
+## Saying goodbye
+Fue un placer conocerle = It was a pleasure meeting you
+Hasta luego = See you later
+Que tenga buen día = Have a good day
+Cuídese mucho = Take care
+Nos vemos mañana = See you tomorrow
+< ¿De dónde son? = Where are you two from?
+< ¿Les gusta México? = Do you like Mexico?
+< ¿Cuánto tiempo se quedan? = How long are you staying?
+< Bienvenidos = Welcome
+< Están en su casa = Make yourselves at home
+< Que les vaya bien = Hope it goes well for you ; The usual friendly goodbye.
+
+@restaurant | Restaurant | fork-knife | red | Getting a table, ordering, paying
+## Getting a table
+Una mesa para dos, por favor = A table for two, please
+> ¿Adentro o afuera? = Inside or outside?
+> ¿Tienen reservación? = Do you have a reservation?
+> Síganme, por favor = Follow me, please
+Tenemos una reservación = We have a reservation
+¿Podemos sentarnos afuera? = Can we sit outside?
+¿Cuánto tiempo hay que esperar? = How long is the wait?
+> Como veinte minutos = About twenty minutes
+¿A qué hora cierran? = What time do you close?
+## Ordering
+¿Nos trae la carta, por favor? = Could you bring us the menu, please?
+¿Qué nos recomienda? = What do you recommend?
+¿Cuál es la especialidad de la casa? = What's the house specialty?
+¿Qué es esto? = What is this?
+Para mí, los tacos de pescado = For me, the fish tacos
+Me da un agua mineral, por favor = I'll have a sparkling water, please ; "Me da" is the normal, polite way to order.
+Vamos a compartir = We're going to share
+Todavía no estamos listos = We're not ready yet
+Ya estamos listos para pedir = We're ready to order
+¿Qué trae este platillo? = What comes in this dish?
+¿Es muy picoso? = Is it very spicy? ; Picoso is the Mexican word for spicy-hot.
+> No, no pica = No, it isn't spicy
+> Sí, pica bastante = Yes, it's quite spicy
+> Pica un poquito = It's a little spicy
+Sin chile, por favor = No chili, please
+Con la salsa aparte, por favor = With the salsa on the side, please
+Lo mismo para mí = The same for me
+Término medio, por favor = Medium, please ; For steak.
+## Food needs
+Tengo alergia a los cacahuates = I'm allergic to peanuts
+Tengo alergia a los mariscos = I'm allergic to shellfish
+Tengo alergia a las nueces = I'm allergic to nuts
+¿Esto tiene gluten? = Does this have gluten?
+¿Esto lleva lácteos? = Does this have dairy?
+No como carne = I don't eat meat
+¿Tiene opciones vegetarianas? = Do you have vegetarian options?
+¿Está hecho con manteca? = Is it made with lard? ; Beans and tortillas sometimes are.
+## During the meal
+Está delicioso = It's delicious
+¿Nos trae más tortillas? = Could you bring us more tortillas?
+Otra cerveza, por favor = Another beer, please
+¿Me trae un tenedor? = Could you bring me a fork?
+Más servilletas, por favor = More napkins, please
+Esto no es lo que pedí = This isn't what I ordered
+Provecho = Enjoy your meal ; Say it to nearby tables as you come and go.
+## Paying
+La cuenta, por favor = The check, please ; It won't come until you ask.
+> ¿Todo junto o separado? = All together or separate?
+> Enseguida = Right away
+> ¿Efectivo o tarjeta? = Cash or card?
+¿Aceptan tarjeta? = Do you take cards?
+> Sí, claro = Yes, of course
+> Sólo efectivo = Cash only
+¿Está incluida la propina? = Is the tip included?
+> No, no está incluida = No, it isn't included
+> Sí, ya está incluida = Yes, it's already included
+Todo junto, por favor = All together, please
+¿Me puede cobrar con el quince por ciento? = Can you charge it with fifteen percent? ; Tips go on the card before it's charged. Ten to fifteen percent is usual.
+Quédese con el cambio = Keep the change
+¿Nos lo pone para llevar? = Can you box it up to go?
+## Words
+* el desayuno = breakfast
+* la comida = lunch, the main meal
+* la cena = dinner
+* el pollo = chicken
+* la carne de res = beef
+* el puerco = pork
+* el pescado = fish
+* los camarones = shrimp
+* el pulpo = octopus
+* el arroz = rice
+* los frijoles = beans
+* el queso = cheese
+* el huevo = egg
+* la verdura = vegetables
+* la ensalada = salad
+* la sopa = soup
+* el postre = dessert
+* la sal = salt
+* el tenedor = fork
+* el cuchillo = knife
+* la cuchara = spoon
+* el vaso = glass
+< ¿Cuántas personas? = How many people?
+< ¿Listos para ordenar? = Ready to order?
+< ¿Qué van a tomar? = What will you have to drink?
+< ¿Algo más? = Anything else?
+< ¿Todo bien? = Is everything okay?
+< ¿Les retiro? = May I clear your plates?
+< ¿Débito o crédito? = Debit or credit?
+< ¿Gusta dejar propina? = Would you like to leave a tip?
+
+@street | Tacos & markets | pepper | orange | Street stands, stalls and mercados
+## At the taco stand
+Me da dos de pastor, por favor = Two al pastor, please ; Order by number and filling. Nobody says "tacos."
+> ¿Con todo? = With everything?
+> ¿Con piña? = With pineapple?
+Tres de suadero = Three suadero ; Slow-cooked beef, a Mexico City favorite.
+Uno de cada uno = One of each
+Con todo = With everything ; Onion and cilantro.
+Sin cebolla = No onion
+Sin cilantro = No cilantro
+Con queso = With cheese
+¿Cuál salsa pica menos? = Which salsa is less spicy?
+> La verde = The green one
+> La roja = The red one
+¿Cuál es la más picosa? = Which is the spiciest?
+¿Me da otro? = Can I have another?
+¿Cuánto le debo? = How much do I owe you? ; At taco stands you eat first and pay after.
+> ¿Qué comieron? = What did you eat?
+> Son ochenta pesos = That's eighty pesos
+¿Me cobra, por favor? = Can I pay, please?
+Fueron cinco tacos y dos refrescos = It was five tacos and two sodas
+## At the market
+¿A cómo el kilo? = How much per kilo?
+Medio kilo, por favor = Half a kilo, please
+¿Puedo probar? = Can I try some?
+¿Está maduro? = Is it ripe?
+Un jugo de naranja, por favor = An orange juice, please
+¿Está hecho con agua purificada? = Is it made with purified water?
+¿Es hielo purificado? = Is it purified ice?
+Sin hielo, por favor = No ice, please
+¿Es de hoy? = Is it from today?
+## Words
+* el elote = corn on the cob
+* el esquite = corn in a cup
+* la quesadilla = quesadilla ; In Mexico City, ask for it con queso.
+* el tlacoyo = stuffed blue-corn oval
+* la torta = Mexican sandwich
+* el tamal = tamale
+* la tlayuda = giant crisp Oaxacan tortilla
+* el quesillo = Oaxacan string cheese
+* las carnitas = slow-fried pork
+* la barbacoa = pit-cooked lamb
+* el chorizo = chorizo
+* los chapulines = toasted grasshoppers
+* el mole = mole sauce
+* el aguacate = avocado
+* el limón = lime
+* el mango = mango
+* la sandía = watermelon
+* la piña = pineapple
+* la papaya = papaya
+* los churros = churros
+* el pan dulce = sweet bread
+< ¿Con todo? = With everything?
+< ¿Cuántos le doy? = How many should I give you?
+< ¿De qué le doy? = Which kind would you like?
+< ¿Con verdura? = With onion and cilantro?
+< ¿Qué va a llevar? = What will you have?
+< Pica un poquito = It's a little spicy ; Believe it, and then some.
+
+@drinks | Coffee & drinks | martini | teal | Cafés, cantinas and mezcal
+## At the café
+Un café americano, por favor = A black coffee, please
+Un café con leche = A coffee with milk
+Dos cafés para llevar = Two coffees to go
+> ¿De qué tamaño? = What size?
+> ¿Con leche? = With milk?
+Con leche de avena = With oat milk
+Sin azúcar = No sugar
+Descafeinado, por favor = Decaf, please
+Un café de olla = A spiced clay-pot coffee ; Cinnamon and raw sugar. Try it.
+¿Cuál es la clave del wifi? = What's the wifi password?
+## At the bar
+Dos cervezas, por favor = Two beers, please
+Una margarita sin sal = A margarita with no salt
+¿Qué mezcal me recomienda? = Which mezcal do you recommend?
+Quiero algo suave = I want something smooth
+¿Qué cervezas tiene? = What beers do you have?
+Una michelada, por favor = A michelada, please ; Beer with lime, salt and chili.
+Algo sin alcohol = Something without alcohol
+Otra ronda = Another round
+Yo invito = It's on me
+¿Dejo la cuenta abierta? = Should I leave the tab open?
+Ya no quiero más, gracias = I don't want any more, thanks
+## Words
+* el agua = water
+* el agua sin gas = still water
+* el agua fresca = fruit water
+* la jamaica = hibiscus drink
+* la horchata = sweet rice drink
+* el tamarindo = tamarind
+* el jugo = juice
+* el refresco = soda
+* el hielo = ice
+* el popote = straw
+* el té = tea
+* el vino tinto = red wine
+* el vino blanco = white wine
+* el pulque = fermented agave drink
+* el chocolate caliente = hot chocolate
+< ¿Para tomar aquí o para llevar? = For here or to go?
+< ¿Caliente o frío? = Hot or cold?
+< ¿Clara u oscura? = Light or dark beer?
+< ¿De qué tamaño? = What size?
+
+@taxi | Taxi & rides | taxi | yellow | Drivers, fares and stops
+## Getting going
+¿Está libre? = Are you available?
+> Sí, súbanse = Yes, get in
+> No, estoy ocupado = No, I'm taken
+A esta dirección, por favor = To this address, please ; Show it on your phone.
+Al aeropuerto, por favor = To the airport, please
+Vamos a la Roma Norte = We're going to Roma Norte
+¿Cuánto cobra al centro? = How much do you charge to downtown? ; In Puerto Escondido there are no meters. Agree before you get in.
+> Cien pesos = A hundred pesos
+> ¿A qué parte? = To which part?
+¿Puede usar el taxímetro? = Can you use the meter?
+¿Cuánto tarda en llegar? = How long does it take to get there?
+> Como media hora = About half an hour
+> Depende del tráfico = It depends on traffic
+¿Es usted Carlos? = Are you Carlos? ; Check the driver's name and plates before getting into an app ride.
+¿Dónde hay un sitio de taxis? = Where is there a taxi stand? ; A sitio is an official stand, safer than hailing.
+## On the way
+¿Puede abrir la cajuela? = Can you open the trunk?
+¿Puede poner el aire acondicionado? = Can you turn on the air conditioning?
+¿Puede bajar la ventana? = Can you roll down the window?
+Más despacio, por favor = Slower, please
+Tenemos prisa = We're in a hurry
+¿Puede esperarnos aquí? = Can you wait for us here?
+## Getting out
+Aquí está bien, gracias = Here is fine, thanks
+En la esquina, por favor = At the corner, please
+¿Nos puede dejar en la entrada? = Can you drop us at the entrance?
+¿Cuánto es? = How much is it?
+¿Tiene cambio de quinientos? = Do you have change for five hundred?
+¿Me da un recibo? = Can I have a receipt?
+¿Nos puede recoger a las nueve? = Can you pick us up at nine?
+## Words
+* la calle = street
+* la avenida = avenue
+* la cuadra = block
+* el tráfico = traffic
+* la caseta = toll booth
+* el colectivo = shared taxi or van ; Cheap rides along the coast road.
+< ¿A dónde van? = Where are you going?
+< ¿Por dónde me voy? = Which way should I go?
+< Hay mucho tráfico = There's a lot of traffic
+< No traigo cambio = I don't have change
+< ¿Aquí los dejo? = Should I drop you here?
+< Ya llegamos = We're here
+
+@directions | Getting around | signpost | blue | On foot, metro and buses
+## Finding it
+¿Cómo llego al centro? = How do I get downtown?
+> Siga derecho = Keep going straight
+> Tome el metro = Take the metro
+¿Dónde está el metro? = Where is the metro?
+¿Está lejos? = Is it far?
+> No, está cerquita = No, it's really close
+> Sí, mejor tome un taxi = Yes, better take a taxi
+¿Se puede ir caminando? = Can you walk there?
+¿Es seguro caminar por aquí? = Is it safe to walk around here?
+¿Es seguro de noche? = Is it safe at night?
+Me perdí = I'm lost
+¿Me puede mostrar en el mapa? = Can you show me on the map?
+Estoy buscando esta calle = I'm looking for this street
+## Metro and bus
+Una tarjeta del metro, por favor = A metro card, please
+¿Qué línea tomo? = Which line do I take?
+¿Dónde me bajo? = Where do I get off?
+Dos boletos a Puerto Escondido = Two tickets to Puerto Escondido
+¿A qué hora sale el autobús? = What time does the bus leave?
+¿Este autobús va al centro? = Does this bus go downtown?
+¡Bajan! = Getting off! ; Call it out on small buses and vans.
+¿Está ocupado este asiento? = Is this seat taken?
+## Words
+* a la derecha = to the right
+* a la izquierda = to the left
+* derecho = straight ahead ; Easy to mix up with derecha, right.
+* la esquina = corner
+* cerca = near
+* lejos = far
+* aquí = here
+* allá = over there
+* la entrada = entrance
+* la salida = exit
+* el semáforo = traffic light
+* el puente = bridge
+* la estación = station
+* la parada = stop
+< Siga derecho = Keep going straight
+< Dé vuelta a la izquierda = Turn left
+< Dé vuelta a la derecha = Turn right
+< Está a dos cuadras = It's two blocks away
+< Está a la vuelta = It's just around the corner
+< Está enfrente = It's across the way
+
+@shopping | Shopping | handbag | magenta | Shops, crafts and bargaining
+## Looking
+Sólo estoy viendo, gracias = I'm just looking, thanks
+¿Cuánto cuesta este? = How much is this one?
+> Trescientos pesos = Three hundred pesos
+> Ese está en oferta = That one's on sale
+¿Tiene otros colores? = Do you have other colors?
+¿Tiene una talla más grande? = Do you have a bigger size?
+¿Tiene una talla más chica? = Do you have a smaller size?
+¿Me lo puedo probar? = Can I try it on?
+¿Dónde está el probador? = Where's the fitting room?
+Me queda bien = It fits me well
+Me queda grande = It's too big on me
+Estoy buscando un regalo = I'm looking for a gift
+## Crafts and bargaining
+¿Está hecho a mano? = Is it handmade?
+¿Usted lo hizo? = Did you make it?
+¿De qué está hecho? = What is it made of?
+Es hermoso = It's gorgeous
+Es un poco caro para mí = It's a little expensive for me
+¿Es lo menos? = Is that your lowest price? ; Fine at markets. Go gently with artisans, whose prices are often fair.
+> Es lo menos = That's the lowest
+> Se lo dejo en doscientos = I'll let you have it for two hundred
+¿Me hace un descuento si llevo dos? = Will you give me a discount if I take two?
+Le doy doscientos pesos = I'll give you two hundred pesos
+## Buying
+Me lo llevo = I'll take it
+¿Puedo pagar con tarjeta? = Can I pay by card?
+¿Me da una bolsa? = Can I have a bag?
+¿Lo puede envolver bien? = Can you wrap it well?
+¿Lo puedo cambiar? = Can I exchange it?
+Lo voy a pensar, gracias = I'll think about it, thanks
+## Words
+* la talla = clothing size
+* la camisa = shirt
+* el vestido = dress
+* los zapatos = shoes
+* el sombrero = hat
+* el rebozo = woven shawl
+* el barro negro = black clay pottery ; Made near Oaxaca City.
+* el alebrije = painted wooden creature
+* la plata = silver
+* la joyería = jewelry
+* barato = cheap
+* caro = expensive
+< ¿Qué buscaba? = What were you looking for?
+< Pregunte sin compromiso = Ask away, no obligation
+< ¿Qué talla busca? = What size are you looking for?
+< Se lo dejo en trescientos = I'll let you have it for three hundred
+< ¿Es para regalo? = Is it a gift?
+
+@money | Money & numbers | money-wavy | green | Prices, cash and counting
+## Cash and cards
+¿Dónde hay un cajero automático? = Where is there an ATM? ; Use one inside a bank. Decline the machine's own exchange rate.
+> Hay uno en la esquina = There's one on the corner
+> En el banco = At the bank
+¿Me puede cambiar este billete? = Can you break this bill?
+¿Tiene billetes más chicos? = Do you have smaller bills?
+No tengo cambio = I don't have change
+¿Puedo pagar en efectivo? = Can I pay in cash?
+¿Cobran comisión? = Do you charge a fee?
+¿A cómo está el dólar? = What's the dollar rate?
+No pasó la tarjeta = The card didn't go through
+Creo que hay un error = I think there's a mistake
+En pesos, por favor = In pesos, please
+El cajero se tragó mi tarjeta = The ATM swallowed my card
+## Numbers
+* uno = 1
+* dos = 2
+* tres = 3
+* cuatro = 4
+* cinco = 5
+* seis = 6
+* siete = 7
+* ocho = 8
+* nueve = 9
+* diez = 10
+* once = 11
+* doce = 12
+* trece = 13
+* catorce = 14
+* quince = 15
+* dieciséis = 16
+* veinte = 20
+* veinticinco = 25
+* treinta = 30
+* cuarenta = 40
+* cincuenta = 50
+* sesenta = 60
+* setenta = 70
+* ochenta = 80
+* noventa = 90
+* cien = 100
+* ciento cincuenta = 150
+* doscientos = 200
+* trescientos = 300
+* cuatrocientos = 400
+* quinientos = 500
+* setecientos = 700
+* novecientos = 900
+* mil = 1,000
+* dos mil = 2,000
+< Son ciento veinte pesos = That's a hundred and twenty pesos
+< Sólo efectivo = Cash only
+< ¿No tiene más chico? = Don't you have anything smaller?
+< Inserte su tarjeta = Insert your card
+< Su firma, por favor = Your signature, please
+
+@hotel | Hotel | bed | indigo | Checking in, fixing things, checking out
+## Checking in
+Tengo una reservación = I have a reservation
+> ¿A nombre de quién? = Under what name?
+> ¿Me permite su pasaporte? = May I have your passport?
+¿A qué hora es la entrada? = What time is check-in?
+Llegamos temprano = We arrived early
+¿Podemos dejar las maletas? = Can we leave our bags?
+¿Está incluido el desayuno? = Is breakfast included?
+> Sí, de siete a diez = Yes, from seven to ten
+> No, es aparte = No, that's separate
+¿A qué hora es el desayuno? = What time is breakfast?
+Una cama matrimonial, por favor = One double bed, please
+¿Tiene un cuarto más tranquilo? = Do you have a quieter room?
+¿Tiene un cuarto con vista al mar? = Do you have a room with an ocean view?
+¿Cuál es la contraseña del wifi? = What's the wifi password?
+¿Se puede tomar el agua de la llave? = Can you drink the tap water? ; The safe answer is no. Use the jug or bottles.
+## Fixing things
+El aire acondicionado no funciona = The air conditioning doesn't work
+No hay agua caliente = There's no hot water
+No sirve el wifi = The wifi isn't working
+El baño está tapado = The toilet is clogged
+Hay mucho ruido = There's a lot of noise
+Perdí mi llave = I lost my key
+¿Nos puede dar más toallas? = Can you give us more towels?
+¿Nos da más papel de baño? = Can we have more toilet paper?
+¿Pueden limpiar el cuarto? = Can you clean the room?
+¿Tiene un ventilador? = Do you have a fan?
+## Checking out
+¿A qué hora hay que salir? = What time is checkout?
+> A las doce = At twelve
+> A las once = At eleven
+¿Podemos salir más tarde? = Can we check out later?
+¿Nos puede pedir un taxi? = Can you call us a taxi?
+¿Puede guardar nuestras maletas? = Can you hold our bags?
+Todo estuvo excelente = Everything was excellent
+## Words
+* la llave = key ; Also a water faucet.
+* el cuarto = room
+* la recepción = front desk
+* el piso = floor
+* el elevador = elevator
+* la regadera = shower
+* la toalla = towel
+* la almohada = pillow
+* la cobija = blanket
+* el jabón = soap
+* la alberca = pool
+* la caja fuerte = safe
+< ¿A nombre de quién? = Under what name?
+< ¿Me permite su pasaporte? = May I have your passport?
+< ¿Cuántas noches? = How many nights?
+< Su cuarto todavía no está listo = Your room isn't ready yet
+< Firme aquí, por favor = Sign here, please
+< Está en el tercer piso = It's on the third floor
+
+@airport | Airport | airplane-tilt | sky | Immigration, bags and flights
+## Arriving
+Venimos de vacaciones = We're here on vacation
+Nos quedamos diez días = We're staying ten days
+Venimos juntos = We're together
+Aquí está mi pasaporte = Here is my passport
+¿Dónde se recogen las maletas? = Where do we pick up our bags?
+Mi maleta no llegó = My suitcase didn't arrive
+No tengo nada que declarar = I have nothing to declare
+¿Dónde tomo un taxi autorizado? = Where do I get an authorized taxi?
+¿Dónde puedo comprar un chip? = Where can I buy a SIM card?
+## Departing
+¿Dónde documento mi maleta? = Where do I check my bag?
+¿De qué puerta sale el vuelo? = What gate does the flight leave from?
+¿El vuelo está retrasado? = Is the flight delayed?
+Perdimos nuestro vuelo = We missed our flight
+¿Nos podemos sentar juntos? = Can we sit together?
+Ventana, por favor = Window, please
+Pasillo, por favor = Aisle, please
+## Words
+* el vuelo = flight
+* el pase de abordar = boarding pass
+* la puerta = gate, door
+* la maleta = suitcase
+* la aduana = customs
+* la terminal = terminal
+* la llegada = arrival
+< ¿Cuál es el motivo de su viaje? = What's the purpose of your trip?
+< ¿Cuántos días se quedan? = How many days are you staying?
+< ¿Dónde se van a hospedar? = Where will you be staying?
+< ¿Lleva líquidos? = Do you have any liquids?
+< Quítese los zapatos = Take off your shoes
+< Pase por aquí = Come through here
+
+@beach | Beach | waves | aqua | Sun, swimming and boat tours
+## On the sand
+¿Cuánto cuesta rentar una sombrilla? = How much to rent an umbrella?
+¿Hay consumo mínimo? = Is there a minimum spend? ; Beach clubs often let you use a chair if you order enough.
+¿Están ocupados estos camastros? = Are these lounge chairs taken?
+¿Nos puede cuidar las cosas? = Can you watch our things?
+¿Dónde está la regadera? = Where's the shower?
+¿A qué hora es la puesta del sol? = What time is sunset?
+Un coco frío, por favor = A cold coconut, please
+## In the water
+¿Se puede nadar aquí? = Can you swim here? ; Zicatela has very strong currents. Ask first, every time.
+> Sí, está tranquilo = Yes, it's calm
+> No, es muy peligroso = No, it's very dangerous
+> Sólo en la orilla = Only near the shore
+¿Hay corriente fuerte? = Is there a strong current?
+¿Es peligroso? = Is it dangerous?
+¿Cómo está el mar hoy? = How's the ocean today?
+¿Hay medusas? = Are there jellyfish?
+¿Hay salvavidas? = Is there a lifeguard?
+## Tours and wildlife
+¿Hay tours para ver delfines? = Are there tours to see dolphins?
+Queremos ver la bioluminiscencia = We want to see the bioluminescence ; At Manialtepec lagoon, best on dark, moonless nights.
+¿Podemos ayudar a liberar tortugas? = Can we help release turtles? ; Baby turtles are released at Playa Bacocho.
+¿A qué hora salimos? = What time do we leave?
+¿Qué debemos llevar? = What should we bring?
+## Words
+* la playa = beach
+* el mar = sea
+* la ola = wave
+* la arena = sand
+* la sombra = shade
+* el bloqueador = sunscreen
+* el repelente = bug repellent
+* el traje de baño = swimsuit
+* las chanclas = flip-flops
+* la lancha = small boat
+* la tortuga = turtle
+* la ballena = whale
+< Hoy el mar está picado = The sea is rough today
+< No se metan aquí = Don't go in here
+< Está tranquilo = It's calm
+< Bandera roja = Red flag ; Stay out of the water.
+@surf | Surf lesson | waves | cobalt | Booking it, and what the instructor shouts
+## Booking
+Queremos una clase de surf = We'd like a surf lesson
+Somos principiantes = We're beginners
+> No hay problema = No problem
+> ¿Saben nadar? = Do you know how to swim?
+Nunca hemos surfeado = We've never surfed
+¿Cuánto cuesta la clase? = How much is the lesson?
+¿Cuánto dura? = How long does it last?
+¿Está incluida la tabla? = Is the board included?
+¿Rentan tablas? = Do you rent boards?
+¿Qué playa es mejor para principiantes? = Which beach is best for beginners? ; Usually Carrizalillo. Zicatela is for experts.
+¿Dónde nos vemos? = Where do we meet?
+## In the water
+¿Está profundo? = Is it deep?
+¿Cuándo me paro? = When do I stand up?
+¿Me puede empujar? = Can you push me?
+Otra vez, por favor = Again, please
+Necesito descansar = I need to rest
+Estoy cansado = I'm tired (a man speaking)
+Estoy cansada = I'm tired (a woman speaking)
+Me pegué con la tabla = I hit myself with the board
+¿Viste eso? = Did you see that?
+¡Lo logré! = I did it!
+## Words
+* la tabla = surfboard
+* la ola = wave
+* la licra = rash guard
+* la correa = leash
+* la cera = wax
+* la espuma = whitewater, foam
+* la corriente = current
+* la marea alta = high tide
+* la marea baja = low tide
+* las rocas = rocks
+* el instructor = instructor
+< ¡Rema, rema! = Paddle, paddle!
+< ¡Párate! = Stand up!
+< ¡Ahora! = Now!
+< Espera = Wait
+< Dobla las rodillas = Bend your knees
+< Mira hacia adelante = Look ahead
+< Acuéstate en la tabla = Lie down on the board
+< Agarra la tabla = Hold on to the board
+< ¿Saben nadar? = Do you know how to swim?
+
+@museum | Museum & tours | bank | violet | Tickets, guides and exhibits
+## Tickets
+Dos boletos, por favor = Two tickets, please
+> ¿Son estudiantes? = Are you students?
+> Son doscientos pesos = That's two hundred pesos
+¿Cuánto cuesta la entrada? = How much is admission?
+¿A qué hora abren? = What time do you open?
+¿A qué hora cierran? = What time do you close?
+Tenemos boletos en línea = We have online tickets
+¿Hay visitas guiadas en inglés? = Are there guided tours in English?
+¿A qué hora empieza la visita? = What time does the tour start?
+¿Tienen audioguía? = Do you have an audio guide?
+¿Dónde puedo dejar mi mochila? = Where can I leave my backpack?
+## Inside
+¿Se pueden tomar fotos? = Are photos allowed?
+> Sí, sin flash = Yes, without flash
+> No está permitido = It's not allowed
+¿Dónde empieza la exposición? = Where does the exhibition start?
+¿De qué época es? = What period is it from?
+¿Quién lo pintó? = Who painted it?
+¿Qué representa? = What does it represent?
+¿Cuántos años tiene? = How old is it?
+Es impresionante = It's impressive
+¿Hay una tienda de recuerdos? = Is there a gift shop?
+¿Hay elevador? = Is there an elevator?
+## Words
+* el museo = museum
+* la taquilla = ticket office
+* el boleto = ticket
+* la sala = gallery, room
+* la pintura = painting
+* la escultura = sculpture
+* el mural = mural
+* la máscara = mask
+* la pirámide = pyramid
+* el templo = temple
+* la piedra = stone
+* el guía = guide
+* gratis = free
+< Los lunes está cerrado = It's closed on Mondays ; Most Mexico City museums close on Mondays.
+< Sin flash, por favor = No flash, please
+< No tocar = Do not touch
+< Dejen sus cosas en paquetería = Leave your things at the bag check
+< El recorrido empieza en diez minutos = The tour starts in ten minutes
+< Síganme, por favor = Follow me, please
+
+@health | Pharmacy & doctor | first-aid-kit | coral | Feeling sick and getting help
+## At the pharmacy
+¿Dónde hay una farmacia? = Where is there a pharmacy? ; Many have a low-cost doctor next door.
+> A dos cuadras = Two blocks away
+¿Tiene algo para el dolor de estómago? = Do you have something for a stomachache?
+¿Tiene algo para la diarrea? = Do you have something for diarrhea?
+¿Tiene algo para el dolor de cabeza? = Do you have something for a headache?
+¿Tiene algo para la quemadura de sol? = Do you have something for sunburn?
+¿Tiene algo para las picaduras? = Do you have something for insect bites?
+Suero oral, por favor = Rehydration drink, please ; Best thing for an upset stomach in the heat.
+¿Cada cuánto lo tomo? = How often do I take it?
+¿Necesito receta? = Do I need a prescription?
+## Telling a doctor
+Necesito un doctor = I need a doctor
+> ¿Qué le pasa? = What's wrong?
+> ¿Dónde le duele? = Where does it hurt?
+Me siento mal = I feel sick
+Mi esposa se siente mal = My wife feels sick
+Mi esposo se siente mal = My husband feels sick
+Me duele aquí = It hurts here ; Point.
+Tengo fiebre = I have a fever
+Tengo náuseas = I feel nauseous
+Vomité = I threw up
+Me picó algo = Something stung me
+Comí algo que me hizo daño = I ate something that made me sick
+Tengo alergia a la penicilina = I'm allergic to penicillin
+Estoy tomando este medicamento = I'm taking this medication
+Estoy embarazada = I'm pregnant
+Tenemos seguro de viaje = We have travel insurance
+## Words
+* la cabeza = head
+* el estómago = stomach
+* la garganta = throat
+* la espalda = back
+* el pie = foot
+* el oído = ear
+* el dolor = pain
+* la gripa = a cold ; Gripa means a cold or flu in Mexico.
+* la tos = cough
+* la curita = band-aid
+* la pastilla = pill
+* el alacrán = scorpion
+< ¿Qué le duele? = What hurts?
+< ¿Desde cuándo? = Since when?
+< ¿Es alérgico a algo? = Are you allergic to anything?
+< Una cada ocho horas = One every eight hours
+< Tómelo con comida = Take it with food
+
+@emergency | Emergency | siren | crimson | Call 911 anywhere in Mexico
+## Get help now
+¡Ayuda! = Help!
+¡Llame al nueve once! = Call 911! ; 911 works across Mexico, including from a foreign phone.
+¡Es una emergencia! = It's an emergency!
+Necesitamos una ambulancia = We need an ambulance
+¡Llame a la policía! = Call the police!
+¿Dónde está el hospital? = Where is the hospital?
+No puede respirar = He or she can't breathe
+Hubo un accidente = There's been an accident
+¡Fuego! = Fire!
+¡Déjeme en paz! = Leave me alone!
+## Something's wrong
+Me robaron = I've been robbed
+Me robaron el teléfono = My phone was stolen
+Perdí mi pasaporte = I lost my passport
+Perdí mi cartera = I lost my wallet
+No encuentro a mi esposa = I can't find my wife
+No encuentro a mi esposo = I can't find my husband
+Quiero hacer una denuncia = I want to file a report
+Necesito llamar a mi embajada = I need to call my embassy
+¿Hay alguien que hable inglés? = Is there anyone who speaks English?
+¿Está temblando? = Is it an earthquake? ; If the siren sounds in Mexico City, go outside or to a marked safe zone.
+< Tranquilo, ya vienen = Stay calm, they're on their way
+< ¿Dónde se encuentra? = Where are you right now?
+< ¿Qué pasó? = What happened?
+< ¿Está herido? = Are you hurt?
+< Alerta sísmica = Earthquake alert ; You'll hear this with the siren. Move calmly to a safe zone.
