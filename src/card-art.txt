@@ -1,0 +1,659 @@
+# Which picture goes on the back of each flashcard. "picture | Spanish | Spanish …"
+# Pictures are Fluent Emoji shapes (Microsoft, MIT license) cut as linocuts by src/lib/print.js. "*name" is drawn in tools/cards.mjs, "#12" prints the number.
+#% | ¿Cobran comisión?
+#0 | cero
+#1 | uno
+#1,000 | mil
+#10 | diez
+#100 | cien
+#11 | once
+#12 | doce
+#13 | trece
+#14 | catorce
+#15 | quince
+#150 | ciento cincuenta
+#16 | dieciséis
+#17 | diecisiete
+#18 | dieciocho
+#19 | diecinueve
+#2 | dos
+#2,000 | dos mil
+#20 | veinte
+#200 | doscientos
+#25 | veinticinco
+#3 | tres
+#30 | treinta
+#300 | trescientos
+#4 | cuatro
+#40 | cuarenta
+#400 | cuatrocientos
+#5 | cinco
+#50 | cincuenta
+#500 | quinientos
+#6 | seis
+#60 | sesenta
+#600 | seiscientos
+#7 | siete
+#70 | setenta
+#700 | setecientos
+#8 | ocho
+#80 | ochenta
+#800 | ochocientos
+#9 | nueve
+#90 | noventa
+#900 | novecientos
+*fan | ¿Tiene un ventilador? | el ventilador
+*fridge | el refrigerador
+*hammock | la hamaca
+*napkin | Más servilletas, por favor | la servilleta
+*oval | el tlacoyo
+*pillow | la almohada
+*plate | el plato | los chilaquiles
+*pod | el tamarindo
+*rug | el rebozo | la cobija | el tapete
+*skirt | la falda
+*surfboard | la tabla | ¿Rentan tablas? | ¿Está incluida la tabla?
+*table | Una mesa para dos, por favor | la mesa
+*towel | ¿Nos puede dar más toallas? | la toalla
+1st-place-medal | primero
+2nd-place-medal | segundo | la plata | plateado
+3rd-place-medal | tercero
+adhesive-bandage | la curita | la venda
+admission-tickets | Dos boletos a Puerto Escondido | Dos boletos, por favor | ¿Cuánto cuesta la entrada? | Tenemos boletos en línea | el boleto | la taquilla | el pase de abordar
+airplane | Al aeropuerto, por favor | el vuelo | el avión | ¿De qué puerta sale el vuelo? | Perdimos nuestro vuelo | viajar
+airplane-arrival | la llegada | llegar
+airplane-departure | la terminal | venir | el aeropuerto
+alarm-clock | Llegamos temprano | ¿A qué hora hay que salir? | ¿Podemos salir más tarde? | temprano | despertar | ayer
+ambulance | Necesitamos una ambulancia | la ambulancia | la emergencia
+amphora | las artesanías | el barro negro | el barro
+anatomical-heart | el estómago | el pecho
+angry-face | ¡Déjeme en paz! | enojado
+artist | el artista
+artist-palette | ¿Tiene otros colores? | el color | el arte | ¿Quién lo pintó?
+astonished-face | ¿En serio? | Es impresionante | de veras | raro
+atm-sign | ¿Dónde hay un cajero automático? | el cajero automático
+automobile | el tráfico | el coche | manejar
+avocado | ¿Está maduro? | el aguacate
+baby | el bebé
+baby-symbol | los pañales
+backhand-index-pointing-down | Quiero esto, por favor | aquí | este
+backhand-index-pointing-left | mostrar | allá | ese
+backhand-index-pointing-up | ahí
+backpack | ¿Qué debemos llevar? | ¿Dónde puedo dejar mi mochila? | la mochila | llevar
+bacon | el tocino | el jamón
+bagel | la panadería
+balance-scale | ¿A cómo el kilo? | Medio kilo, por favor | el kilo
+banana | el plátano
+bank | el banco
+basket | la lavandería
+battery | cargar | el cargador | la pila
+beach-with-umbrella | Estamos de vacaciones | ¿Podemos sentarnos afuera? | ¿Cuánto cuesta rentar una sombrilla? | la playa | la sombra | las vacaciones | ¿Están ocupados estos camastros? | el día festivo | julio | Venimos de vacaciones
+beans | los frijoles
+bear | café
+bed | Una cama matrimonial, por favor | el cuarto | la cama | las sábanas | quedarse
+beer-mug | Otra cerveza, por favor | ¿Qué cervezas tiene? | la cerveza | la cerveza de barril
+beverage-box | Un jugo de naranja, por favor | el jugo
+bicycle | la bicicleta
+billed-cap | la gorra
+bird | el pájaro
+birthday-cake | el cumpleaños
+black-cat | negro | el gato
+black-square-button | la cuadra
+blue-heart | azul
+books | Estamos aprendiendo español | aprender | estudiar
+bottle-with-popping-cork | la botella
+bouquet | mayo
+bowl-with-spoon | Con la salsa aparte, por favor | el mole | el tazón | la crema | el yogur | el salmón
+boy | el niño | el hijo
+brain | recordar
+bread | ¿Esto tiene gluten? | el pan | la oferta
+bridge-at-night | el puente
+briefcase | ¿A qué se dedica? | trabajar | el trabajo | el dueño
+briefs | la ropa interior
+broccoli | ¿Tiene opciones vegetarianas? | la verdura | vegetariano
+broken-heart | romper | roto
+broom | ¿Pueden limpiar el cuarto? | limpiar
+brown-mushroom | el champiñón
+bubbles | Me da un agua mineral, por favor | el agua sin gas
+bullseye | encontrar
+burrito | las enchiladas | el burrito | Con todo
+bus | ¿Este autobús va al centro? | ¿Dónde me bajo? | ¡Bajan! | el autobús | bajar | ¿A qué hora sale el autobús? | la terminal de autobuses
+bus-stop | la parada
+bust-in-silhouette | ¿Puede esperarnos aquí? | el chofer | la persona | alguien | yo | atrás
+busts-in-silhouette | Lo mismo para mí | nosotros | ellos | la gente | la fila
+butter | la mantequilla
+butterfly | la mariposa
+cactus | México | el pulque | el nopal
+calendar | Nos quedamos una semana | la semana | el fin de semana | el mes | el año | Nos quedamos diez días | la talla | ¿Es de hoy? | a veces
+call-me-hand | ¿Qué tal? | ¡Qué padre!
+camera | el turista | la cámara
+camera-with-flash | Es nuestra primera vez en México | ¿Nos puede tomar una foto? | tomar una foto | ¿Se pueden tomar fotos?
+candle | la cera | la vela
+candy | Sin azúcar | el azúcar | dulce
+canned-food | la lata
+canoe | el lago
+carrot | la zanahoria
+chair | la silla
+chart-decreasing | el descuento
+check-mark | suficiente | ya
+check-mark-button | Me lo llevo | fácil | correcto | de verdad | saber | claro | terminar
+cheese-wedge | el queso | Con queso | el quesillo
+chequered-flag | último | el final
+cherries | la fruta
+cherry-blossom | abril
+chestnut | las nueces
+chicken | el pollo
+children-crossing | ¿Tiene hijos?
+chocolate-bar | el chocolate caliente | el chocolate
+christmas-tree | la Navidad | feliz Navidad
+church | la iglesia
+cigarette | fumar | los cigarros
+cityscape | ¿Cuánto cobra al centro? | Vamos a la Roma Norte | la ciudad | el centro | Ciudad de México
+classical-building | el museo | las ruinas
+clinking-beer-mugs | ¡Salud! | Dos cervezas, por favor | Otra ronda | Yo invito | ¿Dejo la cuenta abierta?
+clinking-glasses | el amigo | la amiga
+clipboard | Ya estamos listos para pedir | pedir | listo | el plan
+clockwise-vertical-arrows | ¿Me lo puede repetir? | Otra vez, por favor | otra vez | regresar
+cloud-with-lightning | la tormenta
+clutch-bag | el cuero
+coat | el suéter | la chamarra
+cockroach | la cucaracha
+cocktail-glass | el coctel | el bar
+coconut | Un coco frío, por favor | el coco
+coin | ¿Está incluida la propina? | Quédese con el cambio | ¿Tiene cambio de quinientos? | la propina | la moneda | el cambio | el peso | No tengo cambio | la caseta
+collision | Hubo un accidente | el accidente | ¿Está temblando? | el temblor
+compass | el norte | el este | el oeste
+convenience-store | vender | el mercado | la tienda
+cook | ¿Cuál es la especialidad de la casa? | cocinar
+cooked-rice | el arroz | la horchata
+cookie | la galleta
+cooking | huevos estrellados | la cocina
+couch-and-lamp | la lámpara
+crab | los mariscos
+credit-card | ¿Aceptan tarjeta? | ¿Me puede cobrar con el quince por ciento? | ¿Puedo pagar con tarjeta? | No pasó la tarjeta | El cajero se tragó mi tarjeta | la tarjeta | la tarjeta de crédito | Una tarjeta del metro, por favor
+crescent-moon | Buenas noches | la noche | la luna
+cricket | los chapulines
+crocodile | el cocodrilo
+croissant | el pan dulce | ¿Está incluido el desayuno? | ¿A qué hora es el desayuno?
+cross-mark | Esto no es lo que pedí | Creo que hay un error | malo | equivocado | peor
+cross-mark-button | tampoco | nunca | todavía no
+crossed-fingers | la suerte | buena suerte
+crossed-flags | Necesito llamar a mi embajada | la embajada | septiembre
+crying-face | No encuentro a mi esposa | No encuentro a mi esposo | llorar | perder
+cucumber | el pepino
+cup-with-straw | el vaso | el popote | el refresco | el agua fresca | Una michelada, por favor | tomar
+curly-loop | o
+custard | el postre
+customs | No tengo nada que declarar | la aduana
+cut-of-meat | No como carne | la carne de res | el bistec | las carnitas
+cyclone | el huracán
+deciduous-tree | el árbol
+desert | seco
+desert-island | la arena | la isla
+detective | quién
+disappointed-face | Qué lástima | triste
+diving-mask | ¿Está profundo? | el esnórquel
+dog | el perro
+dollar-banknote | ¿Me cobra, por favor? | ¿Me puede cambiar este billete? | ¿Tiene billetes más chicos? | ¿Puedo pagar en efectivo? | ¿A cómo está el dólar? | el billete | el dólar | En pesos, por favor | Le doy doscientos pesos
+dolphin | ¿Hay tours para ver delfines? | el delfín
+door | la puerta | ¿Nos puede dejar en la entrada? | la entrada | entrar | abierto | salir | el mosquitero | la salida | visitar
+double-exclamation-mark | muy | importante
+dove | blanco
+down-arrow | caerse | abajo | el sur | la marea baja
+dragon | el alebrije
+dress | el vestido
+drooling-face | con hambre
+drop-of-blood | la sangre
+droplet | ¿Está hecho con agua purificada? | el agua | No hay agua caliente | el litro | ¿Se puede tomar el agua de la llave? | una botella de agua
+ear | el oído | la oreja
+ear-of-corn | el elote | el esquite | el huitlacoche
+egg | el huevo
+electric-plug | el enchufe | el adaptador
+elephant | pesado | Me queda grande | grande | gris
+elevator | el elevador | ¿Hay elevador?
+envelope-with-arrow | mandar
+evergreen-tree | el bosque
+ewe | la barbacoa
+exclamation-question-mark | por qué
+exploding-head | difícil
+eye | el ojo
+eyes | ¿Nos puede cuidar las cosas? | ver | mirar | ¿Viste eso?
+face-savoring-food | Está delicioso | delicioso | rico | probar | ¿Puedo probar?
+face-vomiting | Vomité
+face-with-head-bandage | Me pegué con la tabla | Me duele aquí | el dolor | herido | la herida | la cabeza
+face-with-medical-mask | enfermo | la gripa
+face-with-spiral-eyes | Me perdí | perdido | mareado
+face-with-tears-of-joy | reír | chistoso
+face-with-thermometer | Tengo fiebre | la fiebre
+fast-forward-button | después
+fast-reverse-button | antes
+fearful-face | asustado
+feather | ligero
+film-projector | el cine | la película
+fire | ¿Me puede empujar? | la quemadura | el fuego | ¡Fuego! | tibio
+firecracker | el encendedor
+fireworks | el Año Nuevo | feliz año nuevo | los fuegos artificiales | enero
+fish | el pescado | el pez | el atún
+flamingo | rosa
+flatbread | ¿Nos trae más tortillas? | la tlayuda | la quesadilla
+flexed-biceps | poder | fuerte | el brazo | el codo
+flying-disc | ¿Qué playa es mejor para principiantes?
+folded-hands | Por favor | Gracias | De nada
+foot | el pie | las aletas
+footprints | seguir | el tobillo
+fork-and-knife | ¿Me trae un tenedor? | el tenedor
+fork-and-knife-with-plate | Provecho | el desayuno | la comida | la cena | comer | el restaurante | el plato fuerte
+fountain | la plaza
+fountain-pen | la pluma
+framed-picture | ¿Dónde empieza la exposición? | la pintura | el mural | la sala
+free-button | gratis | libre
+french-fries | las papas fritas
+fried-shrimp | frito
+fuel-pump | la gasolinera
+garlic | el ajo
+gem-stone | la joyería | los aretes
+ghost | nadie
+giraffe | alto
+girl | la niña | la hija
+glass-of-milk | ¿Esto lleva lácteos? | la leche
+globe-showing-americas | ¿De dónde es usted? | el país | el viaje
+globe-with-meridians | ¿Hay alguien que hable inglés? | el idioma | español | inglés
+glowing-star | mejor
+goblin | feo
+grapes | morado | las uvas
+green-salad | la ensalada
+grimacing-face | amargo
+grinning-face | la cara
+guitar | la banda | el concierto
+hair-pick | el pelo
+hamburger | la hamburguesa
+hammer-and-wrench | usar | arreglar | la herramienta | hecho a mano
+hand-with-fingers-splayed | Un momento, por favor | parar
+handshake | Mucho gusto | Fue un placer conocerle | de acuerdo | amable | con
+headphone | ¿Tienen audioguía? | escuchar
+health-worker | Necesito un doctor
+heart-hands | amar | la luna de miel | Cuídese mucho
+heart-with-arrow | el novio | la novia | la pareja
+hibiscus | la jamaica | la flor | la flor de calabaza
+hiking-boot | las botas
+hindu-temple | el templo
+hole | nada | vacío
+honey-pot | la miel
+hook | jale
+horse | el caballo
+hospital | ¿Dónde está el hospital? | el hospital
+hot-beverage | Un café americano, por favor | Un café con leche | Dos cafés para llevar | Un café de olla | Descafeinado, por favor | el café | la cafetería | la taza
+hot-dog | el chorizo | la salchicha
+hot-face | caliente | la calefacción | la quemadura de sol
+hot-pepper | ¿Es muy picoso? | ¿Cuál salsa pica menos? | ¿Cuál es la más picosa? | picoso | Término medio, por favor | la salsa
+hotel | la recepción | el hotel
+hourglass-not-done | ¿Cuánto tiempo hay que esperar? | esperar | ¿Cuánto dura?
+house | la casa | la azotea | vivir
+house-with-garden | ¿Es de aquí? | el pueblo | la colonia
+houses | el vecino
+hundred-points | ¿Me hace un descuento si llevo dos? | perfecto | exacto
+ice | ¿Es hielo purificado? | Sin hielo, por favor | el hielo
+identification-card | la identificación | la licencia de manejar
+inbox-tray | en | adentro | poner
+index-pointing-at-the-viewer | usted
+index-pointing-up | Para mí, los tacos de pescado | Uno de cada uno | sólo
+infinity | todo | siempre
+input-latin-letters | la contraseña
+input-numbers | cuántos | el número
+jack-o-lantern | octubre
+jar | el aceite
+jeans | los pantalones
+jellyfish | ¿Hay medusas? | la medusa
+key | abrir | Perdí mi llave | la llave | rentar
+kitchen-knife | el cuchillo
+knot | la correa | la cuerda
+label | ¿Es lo menos? | el precio | barato
+ladder | las escaleras
+laptop | la computadora
+last-quarter-moon | medio
+latin-cross | la catedral
+leafy-green | fresco | el cilantro | la lechuga
+ledger | la regla
+left-arrow | a la izquierda | izquierda | de
+left-right-arrow | entre | ¿Lo puedo cambiar? | cambiar | el lado | al lado
+leftwards-hand | la mano
+leg | la pierna
+lemon | agrio | amarillo
+light-bulb | porque | la idea | la luz | prender
+lime | el limón | verde
+lion | el zoológico
+lizard | la iguana
+lobster | la langosta
+locked | cerrar | cerrado | la cerradura
+lollipop | la paleta
+lotion-bottle | el bloqueador | la picadura
+love-letter | la postal
+luggage | la maleta | ¿Puede abrir la cajuela? | ¿Podemos dejar las maletas? | ¿Puede guardar nuestras maletas? | ¿Dónde se recogen las maletas? | Mi maleta no llegó | el equipaje | ¿Dónde documento mi maleta?
+lungs | No puede respirar
+magnet | cerca
+magnifying-glass-tilted-left | ¿Qué es esto? | buscar | Sólo estoy viendo, gracias | Estoy buscando esta calle | ¿Qué trae este platillo? | ¿Qué representa?
+man | Le presento a mi esposo | el esposo | el hombre | Mi esposo se siente mal | señor | joven
+man-feeding-baby | el papá
+man-in-lotus-position | el cuerpo
+man-standing | él | el hermano
+man-tipping-hand | el mesero
+mango | el mango | maduro
+mantelpiece-clock | ¿A qué hora cierran? | ¿A qué hora es la entrada? | ¿A qué hora abren? | ¿A qué hora empieza la visita?
+martial-arts-uniform | el cinturón
+meat-on-bone | asado
+mechanical-leg | la rodilla
+medical-symbol | ¿Dónde hay una farmacia? | la farmacia
+megaphone | el recorrido | ¿Hay visitas guiadas en inglés?
+melon | la papaya | la guayaba | el maracuyá
+metro | ¿Dónde está el metro? | ¿Qué línea tomo? | el metro
+microbe | la infección
+microphone | cantar | la canción
+microscope | interesante
+minibus | el colectivo
+minus | sin | menos | bajo
+mirror | ¿Dónde está el probador? | el espejo
+mirror-ball | el antro
+moai | la escultura
+mobile-phone | ¿Dónde puedo comprar un chip? | Me robaron el teléfono | el celular
+mobile-phone-off | apagar
+money-bag | ¿Hay consumo mínimo? | el dinero | el efectivo | mucho
+money-with-wings | ¿Cuánto cuesta? | cuánto | Es un poco caro para mí | caro | pagar
+mosquito | el repelente | el mosquito | Me picó algo
+motor-scooter | subir | la motoneta
+motorcycle | la moto
+motorway | la calle | la avenida | la carretera
+mountain | la pirámide | la montaña
+mouth | la boca | la garganta
+musical-notes | la música
+name-badge | ¿Cómo se llama? | Me llamo... | el nombre | el apellido
+national-park | afuera | el parque
+nauseated-face | ¿Tiene algo para el dolor de estómago? | Tengo náuseas | Comí algo que me hizo daño | la náusea | Me siento mal
+nerd-face | entender | conocer | los lentes
+nest-with-eggs | una docena
+night-with-stars | ¿Es seguro de noche? | la medianoche | esta noche
+nine-oclock | ¿Nos puede recoger a las nueve? | la hora | el reloj
+ninja | Me robaron | el ladrón
+no-entry | No, gracias
+no-one-under-eighteen | Algo sin alcohol
+no-pedestrians | cruzar
+nose | la nariz
+notebook-with-decorative-cover | Tenemos una reservación | Tengo una reservación | la reservación | la cita
+octopus | el pulpo
+office-building | el piso | el departamento
+old-key | viejo
+old-man | el abuelo
+old-woman | la abuela
+oncoming-fist | empuje
+oncoming-taxi | ¿Es usted Carlos?
+one-piece-swimsuit | el traje de baño
+onion | Sin cebolla | la cebolla
+open-book | leer | el libro | la revista | la librería
+open-mailbox-with-raised-flag | recibir
+oyster | los ostiones
+p-button | el estacionamiento
+package | la caja | traer | algo | la cosa | los condones
+page-with-curl | ¿Necesito receta? | la receta | Tenemos seguro de viaje | el formulario | Quiero hacer una denuncia | el papel
+palm-tree | la selva | la palmera
+palms-up-together | ¿Está hecho a mano? | ¿Usted lo hizo? | tener
+party-popper | celebrar | la fiesta
+passport-control | Aquí está mi pasaporte | Perdí mi pasaporte | el pasaporte | la visa
+peanuts | Tengo alergia a los cacahuates | el cacahuate
+pencil | el lápiz
+people-hugging | Vamos a compartir | Venimos juntos | juntos | Todo junto, por favor | la familia
+performing-arts | la máscara | el teatro
+person-bowing | Perdón
+person-getting-massage | la espalda | el cuello | el hombro
+person-lifting-weights | el gimnasio
+person-raising-hand | Disculpe | ¿Me puede ayudar? | ayudar
+person-rowing-boat | el río | la laguna
+person-running | ¡Vámonos! | correr
+person-shrugging | No sé | tal vez
+person-surfing | Vamos a Puerto Escondido | surfear | Queremos una clase de surf | ¿Cuánto cuesta la clase?
+person-swimming | la alberca | ¿Se puede nadar aquí? | nadar
+person-taking-bath | la piel
+person-tipping-hand | Con permiso | la mesera
+person-walking | ¿Se puede ir caminando? | caminar | Pasillo, por favor | ir
+person-wrestling | la lucha libre
+pie | cuarto | el pastel
+pig | ¿Está hecho con manteca? | el puerco
+pile-of-poo | sucio | la diarrea
+pill | ¿Cada cuánto lo tomo? | Estoy tomando este medicamento | la pastilla | la medicina | el antibiótico | la aspirina
+pinched-fingers | el dedo
+pinching-hand | un poco | casi | chico
+pineapple | la piña
+pizza | compartir | la pizza
+play-button | empezar | el principio
+pleading-face | necesitar
+plus | ¿Me da otro? | más | Ya no quiero más, gracias | también | y
+police-car | la estación de policía
+police-officer | ¡Llame a la policía! | la policía
+popcorn | la botana
+post-office | el correo | el timbre
+pot-of-food | huevos revueltos
+potable-water | el lavabo
+potato | la papa
+potted-plant | vegano | el balcón
+pouring-liquid | lleno
+prayer-beads | el collar | la pulsera
+pregnant-woman | Estoy embarazada | embarazada
+pretzel | los churros
+prohibited | No | prohibido | Sin chile, por favor
+purse | la cartera
+puzzle-piece | otro | diferente
+raised-fist | agarrar
+raised-hand | preguntar | pero
+raising-hands | ¡Lo logré! | felicidades
+razor | el rastrillo
+receipt | La cuenta, por favor | ¿Cuánto le debo? | ¿Me da un recibo? | la cuenta | el recibo | cobrar
+red-apple | la manzana
+red-heart | Muchas gracias | Nos encanta México | el corazón
+red-question-mark | ¿Cómo se dice esto en español? | ¿Qué significa? | qué | cómo | la pregunta | cuál
+relieved-face | sentir | no se preocupe
+rescue-workers-helmet | el casco
+right-arrow | a | a la derecha | derecha | viaje sencillo
+right-arrow-curving-down | la esquina | viaje redondo
+ring | Estamos casados | el anillo | el aniversario
+ring-buoy | ¿Hay salvavidas? | el salvavidas | el chaleco salvavidas
+rock | la roca | las rocas | la piedra
+roll-of-paper | el papel de baño
+rolled-up-newspaper | el periódico
+round-pushpin | A esta dirección, por favor | En la esquina, por favor | dónde | la dirección | el lugar | ¿Dónde nos vemos?
+running-shoe | los zapatos
+sailboat | la lancha | el barco
+sake | el vinagre
+salt | la sal | Una margarita sin sal | salado | la pimienta
+sandwich | la torta | el sándwich
+santa-claus | diciembre
+school | la escuela
+scissors | separado | las tijeras
+scorpion | el alacrán
+scroll | ¿Nos trae la carta, por favor? | la carta | la historia | ¿De qué época es? | ¿Cuántos años tiene?
+seat | ¿Está ocupado este asiento? | ¿Nos podemos sentar juntos? | el asiento | sentarse
+selfie | la foto
+shark | el tiburón
+sheaf-of-rice | Con leche de avena
+shield | ¿Es seguro caminar por aquí? | la caja fuerte | seguro | el seguro
+shopping-bags | ¿Cuánto cuesta este? | ¿Me da una bolsa? | la plaza comercial | la bolsa | ¿Hay una tienda de recuerdos?
+shopping-cart | comprar | el supermercado
+shorts | los shorts
+shower | la regadera | ¿Dónde está la regadera? | bañarse
+shrimp | los camarones | el ceviche
+shushing-face | tranquilo
+skull | la calavera | noviembre
+skull-and-crossbones | peligro
+sleeping-face | dormir
+sleepy-face | Necesito descansar | Estoy cansado | Estoy cansada | cansado | descansar
+smiling-face-with-halo | creer
+smiling-face-with-heart-eyes | ¡Qué bonito! | Es hermoso | bonito
+smiling-face-with-smiling-eyes | ¿Cómo está? | contento | gustar
+smiling-face-with-sunglasses | guapo
+snail | ¿Puede hablar más despacio, por favor? | Más despacio, por favor | lento
+snake | la víbora
+sneezing-face | Tengo alergia a la penicilina | la alergia | la tos
+snowflake | ¿Puede poner el aire acondicionado? | El aire acondicionado no funciona | el aire acondicionado | frío
+soap | el jabón | lavar | el champú
+soccer-ball | el futbol | la pelota
+socks | un par | los calcetines
+soft-ice-cream | el helado
+soon-arrow | pronto
+sos-button | ¡Ayuda! | ¡Es una emergencia! | ayuda
+spaghetti | la pasta
+sparkles | limpio | Todo estuvo excelente | nuevo | Queremos ver la bioluminiscencia
+speaker-high-volume | Hay mucho ruido | ruidoso | el ruido | oír
+speaking-head | Hablo poquito español | hablar | decir
+speech-balloon | ¿Habla inglés? | la respuesta | la palabra
+spider | la araña
+spiral-calendar | cuándo | hoy | mañana | ahora | el día
+spiral-shell | la concha
+spoon | la cuchara
+stadium | el estadio
+star | ¿Qué nos recomienda? | la estrella | recomendar
+star-struck | querer | famoso
+station | la estación | el tren
+statue-of-liberty | Somos de Estados Unidos | Estados Unidos
+steaming-bowl | la sopa | el caldo | el pozole
+stethoscope | el doctor
+stop-sign | Aquí está bien, gracias
+stopwatch | Tenemos prisa | ¿Puede usar el taxímetro? | ¿Cuánto tarda en llegar? | el minuto | rápido
+straight-ruler | largo
+strawberry | la fresa
+sun | Buenas tardes | Hace mucho calor hoy | la tarde | el sol | el calor | el mediodía
+sun-behind-cloud | el cielo | marzo | el clima
+sun-with-face | Buenos días | Que tenga buen día
+sunflower | agosto
+sunglasses | los lentes de sol
+sunrise | el amanecer | la mañana
+sunset | ¿A qué hora es la puesta del sol? | la puesta del sol
+sushi | crudo
+sweat-droplets | con sed
+t-shirt | ¿Me lo puedo probar? | la camisa | la licra | la playera | Me queda bien | el algodón
+taco | ¿Cuál es su comida favorita? | Me da dos de pastor, por favor | Fueron cinco tacos y dos refrescos | el taco
+takeout-box | ¿Nos lo pone para llevar?
+tamale | el tamal
+tangerine | anaranjado | la naranja
+taxi | ¿Está libre? | ¿Dónde hay un sitio de taxis? | ¿Cuánto es? | ¿Nos puede pedir un taxi? | el taxi | ¿Dónde tomo un taxi autorizado?
+teacher | el instructor | el guía
+teacup-without-handle | el té
+tear-off-calendar | lunes | martes | miércoles | jueves | viernes | sábado | domingo
+teddy-bear | suave
+telephone | el teléfono | contestar
+telephone-receiver | ¡Llame al nueve once! | llamar
+telescope | ¿Está lejos? | lejos
+television | la televisión
+ten-oclock | ¿A qué hora salimos?
+thinking-face | No entiendo | Lo voy a pensar, gracias | pensar | si
+thong-sandal | las chanclas | los huaraches
+thought-balloon | olvidar
+thread | ¿De qué está hecho?
+three-oclock | ¿El vuelo está retrasado? | tarde
+thumbs-up | Sí | Está bien | Muy bien, ¿y usted? | bueno | ocupado | está bien
+timer-clock | Todavía no estamos listos | más tarde
+toilet | ¿Dónde está el baño? | El baño está tapado | el baño | la taza del baño
+tomato | rojo | el jitomate
+tongue | la lengua
+tooth | el diente | el dentista
+toothbrush | el cepillo de dientes | la pasta de dientes
+top-arrow | ¿Tiene una talla más grande?
+trophy | dorado
+tropical-drink | Quiero algo suave | Suero oral, por favor
+tulip | el jardín
+tumbler-glass | ¿Qué mezcal me recomienda? | el mezcal | el tequila | el ron | el vodka | el vidrio
+turkey | el pavo
+turtle | ¿Podemos ayudar a liberar tortugas? | la tortuga
+two-hearts | igual | doble | febrero
+umbrella | el paraguas
+umbrella-with-rain-drops | mojado | junio | la lluvia
+up-arrow | derecho | arriba | pararse | ¿Cuándo me paro? | la marea alta | enfrente
+vertical-traffic-light | el semáforo
+video-game | jugar | el juego
+volcano | demasiado
+warning | ¿Es peligroso? | peligroso | cuidado | tenga cuidado | el problema
+wastebasket | la basura
+water-wave | ¿Tiene un cuarto con vista al mar? | ¿Cómo está el mar hoy? | el mar | la ola | ¿Hay corriente fuerte? | la corriente | Somos principiantes | Nunca hemos surfeado | la espuma | la marea
+watermelon | la sandía
+waving-hand | Hola | Hasta luego | Nos vemos mañana | tú
+wedding | la boda
+whale | la ballena
+wind-face | el viento
+window | ¿Puede bajar la ventana? | Ventana, por favor | la ventana
+wine-glass | el vino tinto | el vino blanco | el vino | la copa
+wireless | ¿Cuál es la clave del wifi? | ¿Cuál es la contraseña del wifi? | No sirve el wifi | el internet | el wifi
+woman | Le presento a mi esposa | la esposa | la mujer | Mi esposa se siente mal | señora | señorita
+woman-dancing | bailar
+woman-feeding-baby | la mamá
+woman-health-worker | la enfermera
+woman-raising-hand | la hermana
+woman-standing | ella
+womans-clothes | la ropa
+womans-hat | el sombrero
+womens-room | los tampones | las toallas femeninas
+wood | la madera
+woozy-face | borracho
+world-map | ¿Qué lugar nos recomienda? | ¿Me puede mostrar en el mapa? | el mapa | ¿Cómo llego al centro?
+wrapped-gift | dar | Estoy buscando un regalo | ¿Lo puede envolver bien? | el regalo | el recuerdo | para
+writing-hand | ¿Me lo puede escribir? | escribir | la firma | firmar
+yarn | la lana
+yawning-face | aburrido
+zzz | ¿Tiene un cuarto más tranquilo?
+
+## Dishes
+*mushroom | huitlacoche | quesadilla de huitlacoche | sopa de hongos | tacos de hongos
+*pod | agua de tamarindo
+*oval | tlacoyo | memelas | huarache
+lobster | langosta
+*totopo | nachos | totopos
+avocado | tostada de aguacate | guacamole
+banana | plátanos fritos
+beans | frijoles refritos | frijoles charros | frijoles de la olla
+beer-mug | michelada | cerveza | chelada
+beverage-box | jugo verde
+bone | tuétano
+bowl-with-spoon | arroz con leche | avena
+burrito | flautas | alambre | burrito
+cheese-wedge | quesillo | queso fundido | queso asado | choriqueso | pay de queso
+chocolate-bar | champurrado | chocolate de agua | chocolate caliente | chocolateatole
+cocktail-glass | paloma | margarita | mezcalita | carajillo | sangría
+coconut | coco frío
+cooked-rice | arroz a la mexicana
+cooking | huevos rancheros | huevos divorciados | huevos a la mexicana | higaditos | huevos revueltos | huevos estrellados | huevos motuleños | huevos al gusto | huevos con jamón | huevos con chorizo | huevos ahogados | machaca con huevo | omelette
+crab | vuelve a la vida | campechana | cazuela de mariscos | arroz con mariscos | sopa de mariscos
+cricket | chapulines | tostada de chapulines | escamoles | gusanos de maguey
+croissant | conchas | marquesita | pan de yema | pan francés | pan dulce | capirotada | rosca de reyes
+cup-with-straw | horchata | agua fresca | agua mineral | limonada | naranjada | licuado | refresco | clamato
+custard | flan | gelatina
+cut-of-meat | tasajo | arrachera | milanesa | albóndigas | parrillada | filete empanizado | carne asada | carne a la tampiqueña | puntas de filete | bistec a la mexicana | cecina | tostada de pata
+dumpling | empanada de amarillo | empanadas de camarón
+ear-of-corn | elote | esquites | crema de elote | esquites con tuétano | pastel de elote
+ewe | barbacoa | mixiote | birria
+fish | tacos de pescado | tostada de atún | pescado a la talla | pescado zarandeado | pescado al mojo de ajo | pescado frito | mojarra frita | huachinango | pescado a la veracruzana | pescado empapelado | filete de pescado | tiritas de pescado | atún sellado | sashimi de atún | dorado | robalo | ceviche de pescado | bacalao
+flatbread | quesadilla | sope | gordita | tlayuda | sincronizada | quesadilla de flor de calabaza | tlayuda con tasajo | tlayuda mixta | garnachas | tetelas | molotes | piedrazos
+french-fries | papas a la francesa | tortitas de papa
+green-salad | nopales | ensalada de nochebuena | calabacitas | verdolagas | ensalada césar | ensalada mixta | ensalada de nopales
+hamburger | hamburguesa
+hibiscus | agua de jamaica
+hot-beverage | tejate | atole | café de olla | café americano | café con leche | capuchino | té de manzanilla | ponche | tascalate
+hot-dog | hot dogs
+hot-pepper | aguachile | chile relleno | chiles en nogada | salsa macha | salsa de habanero | salsa verde | chile de agua relleno | rajas con crema | chile relleno de queso
+lollipop | paleta
+octopus | pulpo a las brasas | tacos de pulpo | coctel de pulpo | ceviche de pulpo | pulpo enamorado | pulpo al ajillo
+onion | cebollitas cambray
+oyster | ostiones | almejas
+pancakes | hot cakes | crepas de cajeta
+peanuts | cacahuates
+pig | cochinita pibil | chicharrón | costilla enchilada | chuleta de cerdo | costillas de cerdo | costillas en salsa verde | puerco en salsa verde | carnitas
+pineapple | piña rellena | fruta con granola | plato de fruta
+poultry-leg | tostada de tinga | tostada de pollo | tinga de pollo | pollo asado | pechuga de pollo | pechuga rellena | pechuga empanizada | pollo a la mexicana | fajitas | caldo de pollo | alitas
+pretzel | churros | buñuelos
+sandwich | torta | torta ahogada | cemita | guajolota | molletes | pambazo | torta cubana | torta de milanesa | torta de pierna | torta de chilaquiles | club sándwich
+shallow-pan-of-food | mole negro | mole coloradito | mole amarillo | chilaquiles verdes | chilaquiles rojos | enfrijoladas | enchiladas verdes | enchiladas suizas | enmoladas | molcajete | mole rojo | mole verde | mole poblano | mole chichilo | manchamanteles | estofado | segueza | cecina enchilada | chilaquiles | enchiladas potosinas | entomatadas | enchiladas de mole | enchiladas rojas | pipián | romeritos
+shortcake | tres leches | pastel de chocolate | pay de limón
+shrimp | tacos de camarón | ceviche | coctel de camarón | camarones a la diabla | camarones al coco | caldo de camarón | camarones al ajillo | camarones al mojo de ajo | camarones a la mantequilla | camarones empanizados | camarones momia | camarones para pelar | camarones zarandeados | langostinos | ceviche de camarón | tacos de camarones empanizados
+soft-ice-cream | nieve | helado
+steaming-bowl | caldo de piedra | pozole | sopa de tortilla | sopa azteca | caldo tlalpeño | menudo | consomé | sopa de guías | sopa de fideo | fideo seco | sopa de lima | caldo de res | mole de olla | crema de calabaza | pancita
+taco | tacos al pastor | tacos de suadero | tacos de carnitas | tacos de barbacoa | tacos de canasta | tacos de lengua | tacos de tripa | tacos de cecina | gringas | tacos de bistec | tacos de arrachera | tacos de chorizo | tacos campechanos | tacos de cabeza | tacos de birria | tacos dorados | tacos de guisado | tacos de cochinita | tacos árabes | tacos gobernador | tacos de chicharrón | tacos de longaniza | tacos de rib eye | tacos de rajas | tacos de papa | costra de queso | volcán | tacos de pollo | tacos de chuleta
+tamale | tamal oaxaqueño | tamal de rajas | tamal de mole | tamal verde | tamal de dulce | tamal de chepil
+tangerine | jugo de naranja
+tomato | pico de gallo
+tropical-drink | piña colada | mojito
+tumbler-glass | mezcal | pulque | tequila
+wine-glass | vino tinto | vino blanco

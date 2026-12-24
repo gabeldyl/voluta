@@ -108,6 +108,25 @@ a{color:var(--say)}
 .show{position:fixed;inset:0;background:#ffb31a;color:#1c1024;display:grid;place-content:center;padding:24px;text-align:center;cursor:pointer}.show .es{font-size:clamp(40px,13vw,92px);font-weight:700}.show p{margin-top:22px;font-size:17px}
 #toast{position:fixed;z-index:12;left:50%;bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 16px);transform:translate(-50%,20px);background:var(--btn);color:var(--btnink);border-radius:24px;padding:12px 20px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100% - 32px)}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:inherit;text-decoration:underline;margin-left:10px;font-weight:700}
 /* Fold inner screen, tablets, computers: rail on the left, phrase beside the list */
+/* flashcards */
+.top .one{font-size:26px;line-height:1.2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.piles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.piles button{border-radius:12px;padding:12px 6px 12px 12px;font-size:14px;font-weight:600;line-height:1.2;background:var(--fill);border-top:6px solid var(--c)}.piles b{display:block;font:700 30px/1.1 var(--title);margin-bottom:2px}
+.p1{--c:#e2371f}.p2{--c:#ffb31a}.p3{--c:#0aa57c}.p0{--c:var(--line)}
+.meter{display:flex;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.meter i{display:block;background:var(--c);transition:width .3s}.deck .meter{margin-top:8px}
+.set+.opt{margin-bottom:4px}
+.tally{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--soft);max-width:440px;margin:0 auto 14px}.tally .meter{flex:1}.tag{border-radius:12px;padding:3px 10px;color:var(--ink);box-shadow:inset 0 0 0 2px var(--c)}
+.flash{--h:clamp(280px,calc(100dvh - var(--tab) - 226px),560px);height:var(--h);max-width:440px;margin:auto;perspective:1400px;touch-action:pan-y;transition:transform .18s;user-select:none;-webkit-user-select:none}
+.turn{position:relative;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.2,1)}.open .turn{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;width:100%;height:100%;border-radius:18px;background:#fffaf0;color:#1c1024;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px #1c102422}
+.front{display:grid;place-content:center;text-align:center;padding:52px 34px}.front::before{content:"";position:absolute;inset:12px;border:2.5px solid #1c1024;border-radius:9px;pointer-events:none}
+.front>svg{position:absolute;width:46px;height:46px;fill:#1c1024;background:#fffaf0;border-radius:9px 0 26px 0}.front>svg .c{fill:#ea1a82}.front>svg:nth-of-type(1){top:9px;left:9px}.front>svg:nth-of-type(2){top:9px;right:9px;transform:scaleX(-1)}.front>svg:nth-of-type(3){bottom:9px;left:9px;transform:scaleY(-1)}.front>svg:nth-of-type(4){bottom:9px;right:9px;transform:scale(-1)}
+.front .q{font-family:var(--title);font-weight:700;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}.q.l{font-size:40px}.q.m{font-size:31px}.q.s{font-size:24px}.front small{position:absolute;left:0;right:0;bottom:30px;font-size:14px;color:#6a5d72}
+.backs{transform:rotateY(180deg);display:flex;flex-direction:column;padding:12px}.pic{flex:1;min-height:0;border:2.5px solid #1c1024;border-radius:9px;overflow:hidden}.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.cap{display:flex;align-items:center;gap:8px;padding:12px 2px 2px 8px}.cap>div{flex:1;min-width:0}.cap .es{font-size:27px;font-weight:700}.cap .es.s{font-size:21px}.cap .ph{color:#b70d61}.cap .en{color:#6a5d72}.cap .round{background:#1c10240f}
+.flash[data-lean=got] .side{box-shadow:0 0 0 5px #0aa57c}.flash[data-lean=miss] .side{box-shadow:0 0 0 5px #e2371f}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:14px auto 0}.btn.miss{background:#c92c16;color:#fff}.btn.got{background:#067a5a;color:#fff}
+@media(max-height:560px){.backs{flex-direction:row}.cap{width:46%}}
+@media(max-width:370px){#tabs button{font-size:12px}}
 @media(min-width:600px){
 :root{--g:24px}
 body{padding-left:84px}main{padding-bottom:40px}

@@ -25,3 +25,6 @@ Everything runs on the phone. Lists, progress, recordings and menu photos are ne
 ## Credits
 
 Speech recognition: [Vosk](https://github.com/alphacep/vosk-api) small Spanish model and [vosk-browser](https://github.com/lichess-org/vosk-browser) (Apache 2.0). Voices: [Piper](https://github.com/OHF-Voice/piper1-gpl) `es_MX-claude-high` and `es_MX-ald-medium`. Menu reader: [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) PP-OCRv6 tiny (Apache 2.0) on [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT). Dish photos: Wikimedia Commons, credited in the app. Icons: [Phosphor](https://phosphoricons.com) (MIT). Type: Gabarito and Figtree (SIL Open Font License).
+
+## Flashcards
+`src/lib/cards.js` decides which cards come up and when they return. `src/card-art.txt` says which picture goes on each card; `src/lib/print.js` prints it in the linocut style. Shapes: `src/card-shapes.json`, from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, © Microsoft), plus a few drawn in `tools/cards.mjs`.

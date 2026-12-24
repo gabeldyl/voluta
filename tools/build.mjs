@@ -1,13 +1,14 @@
 // Builds the finished app into docs/. usage: node tools/build.mjs [folder with rendered voices] [vosk model .tar.gz] [npm folder]
 // Without arguments the voice and model files already in docs/ are kept, so text and design edits need nothing else.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { load, allSpanish } from './content.mjs'; import { render, grounds } from './art.mjs';
+import { load, allSpanish } from './content.mjs'; import { render, grounds } from './art.mjs'; import { cardArt } from './cards.mjs';
 const args = process.argv.slice(2), opt = n => { const i = args.indexOf('--' + n); return i < 0 ? null : args.splice(i, 2)[1]; }, ocr = opt('ocr'), shots = opt('photos');
 const [wavs, model, npm] = args, out = 'docs', hash = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 10);
 fs.mkdirSync(out + '/art', { recursive: true }); fs.mkdirSync(out + '/lib', { recursive: true });
 const w = (f, d) => fs.writeFileSync(path.join(out, f), d);
 const all = load(), { cats, words, talks, dishes, gloss } = all; cats.forEach(c => { c.color = grounds[c.id]; });
 w('data.json', JSON.stringify({ cats, words, talks, dishes, gloss }));
+w('card-art.json', JSON.stringify(cardArt()));
 for (const k in grounds) w(`art/${k}.svg`, render(k));
 for (const f of fs.readdirSync('src/static')) fs.copyFileSync('src/static/' + f, `${out}/${f}`);
 for (const f of ['app.js', 'icons.js', 'vosk.js', 'ort.js', 'ocr-chars.json']) if (fs.existsSync('src/' + f)) fs.copyFileSync('src/' + f, `${out}/${f}`);
